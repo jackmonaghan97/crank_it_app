@@ -1,0 +1,207 @@
+id	check	source	matched text
+b01	ok	1 Samuel 17:50, King James Version (1611/1769)	So David prevailed over the Philistine with a sling and with a stone, and smote the Philistine, and slew him; but there was no sword in the 
+b02	ok	Matthew 2:1, King James Version (1611/1769)	Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,
+b03	ok	Psalm 23:1, King James Version (1611/1769)	The LORD is my shepherd; I shall not want.
+b04	ok	Jonah 1:17, King James Version (1611/1769)	Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.
+b05	ok	Daniel 6:16, King James Version (1611/1769)	Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom 
+b06	ok	Matthew 26:75, King James Version (1611/1769)	And Peter remembered the word of Jesus, which said unto him, Before the cock crow, thou shalt deny me thrice. And he went out, and wept bitt
+b07	ok	Matthew 10:2, King James Version (1611/1769)	Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James the son of Zebedee, and
+b08	ok	Ruth 1:16, King James Version (1611/1769)	And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodge
+b09	ok	John 2:11, King James Version (1611/1769)	This beginning of miracles did Jesus in Cana of Galilee, and manifested forth his glory; and his disciples believed on him.
+b10	ok	Matthew 14:17, King James Version (1611/1769)	And they say unto him, We have here but five loaves, and two fishes.
+b11	ok	Matthew 27:24, King James Version (1611/1769)	When Pilate saw that he could prevail nothing, but that rather a tumult was made, he took water, and washed his hands before the multitude, 
+b12	ok	Isaiah 6:8, King James Version (1611/1769)	Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me.
+b13	ok	Acts 9:3, King James Version (1611/1769)	And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:
+b14	ok	Ecclesiastes 1:2, King James Version (1611/1769)	Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity.
+b15	ok	Judges 16:17, King James Version (1611/1769)	That he told her all his heart, and said unto her, There hath not come a razor upon mine head; for I have been a Nazarite unto God from my m
+b16	ok	KJV table of contents	book exists
+b17	ok	KJV table of contents	[39, 40, 41, 42]
+b18	ok	Daniel 5:25, King James Version (1611/1769)	And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN.
+b19	ok	Judges 3:15, King James Version (1611/1769)	But when the children of Israel cried unto the LORD , the LORD raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthand
+b20	ok	John 11:35, King James Version (1611/1769)	Jesus wept.
+b21	ok	Acts 26:28, King James Version (1611/1769)	Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian.
+b22	ok	2 Kings 2:11, King James Version (1611/1769)	And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire, and horses of fire, and parted them 
+b23	ok	Psalm 119, King James Version (1611/1769)	176 verses
+b24	ok	Revelation 1:11, King James Version (1611/1769)	Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are i
+b25	ok	Judges 4:4-5, King James Version (1611/1769)	And she dwelt under the palm tree of Deborah between Ramah and Beth-el in mount Ephraim: and the children of Israel came up to her for judgm
+b26	ok	Acts 13:22, King James Version (1611/1769)	And when he had removed him, he raised up unto them David to be their king; to whom also he gave testimony, and said, I have found David the
+t01	ok	Genesis 1:3, JPS Tanakh 1917	And God said: 'Let there be light.' And there was light.
+t02	ok	Genesis 6:14, JPS Tanakh 1917	Make thee an ark of gopher wood; with rooms shalt thou make the ark, and shalt pitch it within and without with pitch.
+t03	ok	Genesis 18:12, JPS Tanakh 1917	And Sarah laughed within herself, saying: 'After I am waxed old shall I have pleasure, my lord being old also?'
+t04	ok	Genesis 37:3, JPS Tanakh 1917	Now Israel loved Joseph more than all his children, because he was the son of his old age; and he made him a coat of many colours.
+t05	ok	Genesis 3:3, JPS Tanakh 1917	but of the fruit of the tree which is in the midst of the garden, God hath said: Ye shall not eat of it, neither shall ye touch it, lest ye 
+t06	ok	Genesis 19:26, JPS Tanakh 1917	But his wife looked back from behind him, and she became a pillar of salt.
+t07	ok	Genesis 7:12, JPS Tanakh 1917	And the rain was upon the earth forty days and forty nights.
+t08	ok	Genesis 4:9, JPS Tanakh 1917	And the LORD said unto Cain: 'Where is Abel thy brother?' And he said: 'I know not; am I my brother's keeper?'
+t09	ok	Genesis 25:33-34, JPS Tanakh 1917	And Jacob said: 'Swear to me first'; and he swore unto him; and he sold his birthright unto Jacob.
+t10	ok	Exodus 7:20, 8:2, 9:23, 12:29, JPS Tanakh 1917	And Moses and Aaron did so, as the LORD commanded; and he li; And Aaron stretched out his hand over the waters of Egypt; a; And Moses stretc
+t11	ok	Exodus 32:4, JPS Tanakh 1917	And he received it at their hand, and fashioned it with a graving tool, and made it a molten calf; and they said: 'This is thy god, O Israel
+t12	ok	Genesis 35:22, JPS Tanakh 1917	And it came to pass, while Israel dwelt in that land, that Reuben went and lay with Bilhah his father's concubine; and Israel heard of it. N
+t13	ok	Numbers 22:28, JPS Tanakh 1917	And the LORD opened the mouth of the ass, and she said unto Balaam: 'What have I done unto thee, that thou hast smitten me these three times
+t14	ok	Exodus 16:31, JPS Tanakh 1917	And the house of Israel called the name thereof Manna; and it was like coriander seed, white; and the taste of it was like wafers made with 
+t15	ok	Exodus 5:1, JPS Tanakh 1917	And afterward Moses and Aaron came, and said unto Pharaoh: 'Thus saith the LORD, the God of Israel: Let My people go, that they may hold a f
+t16	ok	Deuteronomy 6:4, JPS Tanakh 1917	HEAR, O ISRAEL: THE LORD OUR GOD, THE LORD IS ONE.
+t17	ok	Leviticus 19:18, JPS Tanakh 1917	Thou shalt not take vengeance, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am th
+t18	ok	Deuteronomy 34:7, JPS Tanakh 1917	And Moses was a hundred and twenty years old when he died: his eye was not dim, nor his natural force abated.
+t19	ok	Exodus 3:1, JPS Tanakh 1917	Now Moses was keeping the flock of Jethro his father-in-law, the priest of Midian; and he led the flock to the farthest end of the wildernes
+t20	ok	Genesis 28:19, JPS Tanakh 1917	And he called the name of that place Beth-el, but the name of the city was Luz at the first.
+t21	ok	Numbers 14:6, JPS Tanakh 1917	And Joshua the son of Nun and Caleb the son of Jephunneh, who were of them that spied out the land, rent their clothes.
+t22	ok	Genesis 5:27, JPS Tanakh 1917	And all the days of Methuselah were nine hundred sixty and nine years; and he died.
+t23	ok	Exodus 34:28, JPS Tanakh 1917	And he was there with the LORD forty days and forty nights; he did neither eat bread, nor drink water. And he wrote upon the tables the word
+t24	ok	JPS 1917 contents	book exists
+t25	ok	Numbers 14:33, JPS Tanakh 1917	And your children shall be wanderers in the wilderness forty years, and shall bear your strayings, until your carcasses be consumed in the w
+q01	ok	Pickthall, The Meaning of the Glorious Koran (1930)	114 suras
+q02	ok	Quran 11:37, Pickthall, The Meaning of the Glorious Koran (1930)	Build the ship under Our eyes and by Our inspiration, and speak not unto Me on behalf of those who do wrong. Lo! they will be drowned
+q03	ok	Quran 19:16, Pickthall, The Meaning of the Glorious Koran (1930)	And make mention of Mary in the Scripture, when she had withdrawn from her people to a chamber looking East
+q04	ok	Pickthall, The Meaning of the Glorious Koran (1930)	7 verses
+q05	ok	Quran 97:3, Pickthall, The Meaning of the Glorious Koran (1930)	The Night of Power is better than a thousand months
+q06	ok	Pickthall, The Meaning of the Glorious Koran (1930)	286 verses
+q07	ok	Quran 112:1, Pickthall, The Meaning of the Glorious Koran (1930)	Say: He is Allah, the One
+q08	ok	Quran 12:4, Pickthall, The Meaning of the Glorious Koran (1930)	When Joseph said unto his father: O my father! Lo! I saw in a dream eleven planets and the sun and the moon, I saw them prostrating themselv
+q09	ok	Quran 4:163, Pickthall, The Meaning of the Glorious Koran (1930)	Lo! We inspire thee as We inspired Noah and the prophets after him, as We inspired Abraham and Ishmael and Isaac and Jacob and the tribes, a
+q10	ok	Quran 18:9, Pickthall, The Meaning of the Glorious Koran (1930)	Or deemest thou that the People of the Cave and the Inscription are a wonder among Our portents
+q11	ok	Quran 5:46, Pickthall, The Meaning of the Glorious Koran (1930)	And We caused Jesus, son of Mary, to follow in their footsteps, confirming that which was (revealed) before him in the Torah, and We bestowe
+q12	ok	Quran 2:256, Pickthall, The Meaning of the Glorious Koran (1930)	There is no compulsion in religion. The right direction is henceforth distinct from error. And he who rejecteth false deities and believeth 
+q13	ok	Quran 37:142, Pickthall, The Meaning of the Glorious Koran (1930)	And the fish swallowed him while he was blameworthy
+q14	ok	Quran 1:1-7, Pickthall, The Meaning of the Glorious Koran (1930)	7 verses
+q15	ok	Quran 2:255, Pickthall, The Meaning of the Glorious Koran (1930)	Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him. Unto Him belongeth whatsoever is in the
+q16	ok	Quran 7:73, Pickthall, The Meaning of the Glorious Koran (1930)	And to (the tribe of) Thamud (We sent) their brother Salih. He said: O my people! Serve Allah. Ye have no other Allah save Him. A wonder fro
+q17	ok	Quran 7:12, Pickthall, The Meaning of the Glorious Koran (1930)	He said: What hindered thee that thou didst not fall prostrate when I bade thee? (Iblis) said: I am better than him. Thou createdst me of fi
+q18	ok	Quran 89:6-7, Pickthall, The Meaning of the Glorious Koran (1930)	With many-columned Iram
+q19	ok	Quran 5:32, Pickthall, The Meaning of the Glorious Koran (1930)	For that cause We decreed for the Children of Israel that whosoever killeth a human being for other than manslaughter or corruption in the e
+q20	ok	Quran 18:94-96, Pickthall, The Meaning of the Glorious Koran (1930)	They said: O Dhu'l-Qarneyn! Lo! Gog and Magog are spoiling the land. So may we pay thee tribute on condition that thou set a barrier between
+q21	ok	Quran 55, Pickthall, The Meaning of the Glorious Koran (1930)	31 times
+q22	ok	Quran 108, Pickthall, The Meaning of the Glorious Koran (1930)	3 verses
+q23	unchecked	Sura titles, Pickthall, The Meaning of the Glorious Koran (1930)	cited, not machine-checked
+q24	ok	Quran 11:42-43, Pickthall, The Meaning of the Glorious Koran (1930)	He said: I shall betake me to some mountain that will save me from the water. (Noah) said: This day there is none that saveth from the comma
+q25	ok	Name counts in the Arabic text; Pickthall, The Meaning of the Glorious Koran (1930)	{'Moses': 137, 'Abraham': 70, 'Noah': 43, 'Jesus': 25, 'Joseph': 27, 'Adam': 25, 'David': 16, 'Solomon': 17, 'Lot': 27} (Pickthall, brackete
+g01	ok	Hesiod, Theogony 188-195, tr. H. G. Evelyn-White (1914)	a white foam spread around them
+g02	ok	Hesiod, Theogony 565-567, tr. H. G. Evelyn-White (1914)	unwearying fire in a hollow fennel stalk
+g03	ok	Homer, Odyssey 1, tr. Samuel Butler (1898/1900)	go back to Ithaca
+g04	ok	Hesiod, Theogony 71-73, tr. H. G. Evelyn-White (1914)	overcome by might his father Cronos
+g05	ok	Homer, Iliad 1.1, tr. Samuel Butler (1898/1900)	Sing, O goddess, the anger
+g06	ok	Hesiod, Theogony 485, tr. H. G. Evelyn-White (1914)	a great stone wrapped in swaddling clothes
+g07	ok	Hesiod, Works and Days 80-82, tr. H. G. Evelyn-White (1914)	he called this woman Pandora
+g08	ok	Hesiod, Works and Days 96-98, tr. H. G. Evelyn-White (1914)	Only Hope remained there
+g09	ok	Homeric Hymn to Demeter 8, tr. H. G. Evelyn-White (1914)	the narcissus
+g10	ok	Homeric Hymn to Demeter 371-372, tr. H. G. Evelyn-White (1914)	gave her sweet pomegranate seed
+g11	ok	Hesiod, Theogony 1-23, tr. H. G. Evelyn-White (1914)	holy mount of Helicon
+g12	ok	Hesiod, Theogony 79-80, tr. H. G. Evelyn-White (1914)	Calliope, who is the chiefest of them all
+g13	ok	Homer, Odyssey 7.259, tr. Samuel Butler (1898/1900)	I stayed with Calypso seven years
+g14	ok	Hesiod, Theogony 154-210, 453-506, tr. H. G. Evelyn-White (1914)	the earlier king of the gods
+g15	ok	Homer, Odyssey 9.366, tr. Samuel Butler (1898/1900)	my name is Noman
+g16	ok	Homer, Odyssey 17.291-327, tr. Samuel Butler (1898/1900)	This was Argos
+g17	ok	Hesiod, Theogony 924, tr. H. G. Evelyn-White (1914)	from his own head to bright-eyed Tritogeneia
+g18	ok	Hesiod, Theogony 116-117, tr. H. G. Evelyn-White (1914)	at first Chaos came to be
+g19	ok	Hesiod, Theogony 147-153, 820-822, tr. H. G. Evelyn-White (1914)	Cottus and Briareos and Gyes
+g20	ok	Homer, Odyssey 2.94-110, tr. Samuel Butler (1898/1900)	a shroud for the hero Laertes
+g21	ok	Apollodorus, Library 2.5.1, tr. J. G. Frazer (1921)	bring the skin of the Nemean lion
+g22	ok	Apollodorus, Library 2.4.12, tr. J. G. Frazer (1921)	perform the ten labours
+g23	ok	Homer, Odyssey 2.1, tr. Samuel Butler (1898/1900)	rosy-fingered Dawn
+g24	ok	Homer, Odyssey 8.492-493, tr. Samuel Butler (1898/1900)	wooden horse which Epeios made
+r02	ok	Livy, History of Rome 1.4, tr. D. Spillan (1853)	a thirsty she-wolf
+r03	ok	Livy 1.4, tr. D. Spillan (1853)	declares Mars to be the father
+r04	ok	Livy 1.20, tr. D. Spillan (1853)	selected virgins for Vesta
+r05	ok	Virgil, Aeneid 1, tr. T. C. Williams (1910)	Venus approached
+r06	ok	Virgil, Aeneid 1.4, tr. T. C. Williams (1910)	stern Juno's sleepless wrath
+r07	ok	Livy 1.19, tr. D. Spillan (1853)	builds a temple to Janus
+r08	ok	Livy 1.19, tr. D. Spillan (1853)	the goddess Egeria
+r09	ok	Ovid, Metamorphoses 1.452-567, tr. Brookes More (1922)	The laurel then was not created
+r10	ok	Ovid, Metamorphoses 6.1-145, tr. Brookes More (1922)	the fortune of Arachne
+r11	ok	Ovid, Metamorphoses 3.356-401, tr. Brookes More (1922)	mocking Echo
+r12	ok	Ovid, Metamorphoses 1.313-415, tr. Brookes More (1922)	Deucalion wept and thus to Pyrrha spoke
+r13	ok	Virgil, Aeneid 2, tr. T. C. Williams (1910)	Anchises
+r14	ok	Virgil, Aeneid 6.9-155, tr. T. C. Williams (1910)	dread Sibylla
+r15	ok	Virgil, Aeneid 6.136-148, tr. T. C. Williams (1910)	a golden bough
+r16	ok	Ovid, Metamorphoses 8.618-724, tr. Brookes More (1922)	The good dame, Baucis
+r17	ok	Ovid, Metamorphoses 14.805-828, tr. Brookes More (1922)	the shape divine of Quirinus
+r18	ok	Livy 1.20, tr. D. Spillan (1853)	twelve Salii for Mars Gradivus
+r19	ok	Livy 2.21, tr. D. Spillan (1853)	the Saturnalia appointed
+r20	ok	Livy 1.6-7, tr. D. Spillan (1853)	to choose, by augury
+r21	ok	Ovid, Metamorphoses 4.55-166, tr. Brookes More (1922)	Pyramus and Thisbe
+r22	ok	Ovid, Metamorphoses 15.745-850, tr. Brookes More (1922)	sacred blood of Caesar
+s01	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 980	cited, not machine-checked
+s02	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), years 980 and 988	cited, not machine-checked
+s03	unchecked	Scholarly consensus	cited, not machine-checked
+s04	unchecked	Jan Długosz, Annales (15th c.) and ethnographic records	cited, not machine-checked
+s05	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 980	cited, not machine-checked
+s06	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 980	cited, not machine-checked
+s07	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 980	cited, not machine-checked
+s08	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), years 907 and 971	cited, not machine-checked
+s09	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 988	cited, not machine-checked
+s10	unchecked	Saxo Grammaticus, Gesta Danorum 14.39 (Latin, c. 1200)	cited, not machine-checked
+s11	unchecked	Scholarly consensus (e.g. the philologist O. V. Tvorogov)	cited, not machine-checked
+s12	unchecked	Hypatian Chronicle, year 1114 (gloss on John Malalas)	cited, not machine-checked
+s13	unchecked	Saxo Grammaticus, Gesta Danorum 14.39 (Latin, c. 1200)	cited, not machine-checked
+s14	unchecked	Saxo Grammaticus, Gesta Danorum 14.39 (Latin, c. 1200)	cited, not machine-checked
+s15	unchecked	Saxo Grammaticus, Gesta Danorum 14.39 (Latin, c. 1200)	cited, not machine-checked
+s16	unchecked	Helmold of Bosau, Chronica Slavorum (1160s) I.52	cited, not machine-checked
+s17	unchecked	Procopius, Wars 7.14.23, tr. H. B. Dewing (1924)	cited, not machine-checked
+s18	unchecked	Thietmar of Merseburg, Chronicon 6.23 (1010s)	cited, not machine-checked
+s19	unchecked	Helmold of Bosau, Chronica Slavorum (1160s) I.52 and I.84 (chapter numbers as in modern editions)	cited, not machine-checked
+s20	unchecked	The Tale of Igor's Campaign (late 12th c.)	cited, not machine-checked
+s21	unchecked	Primary Chronicle (Povest' vremennykh let), tr. S. H. Cross (1930), year 980	cited, not machine-checked
+s22	unchecked	V. V. Ivanov and V. N. Toporov, Issledovaniya v oblasti slavyanskikh drevnostey (1974)	cited, not machine-checked
+s23	unchecked	Saxo Grammaticus, Gesta Danorum 14.39 (Latin, c. 1200)	cited, not machine-checked
+n01	manual	Voluspo 19, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n02	manual	Grimnismol 44, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n03	manual	Thrymskvitha 7-8, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n04	manual	Grimnismol 8, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n05	manual	Grimnismol 20, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n06	manual	Hovamol 138, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n07	manual	Thrymskvitha 15, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n08	manual	Voluspo 28, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n09	manual	Voluspo 31-32, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n10	manual	Voluspo 46, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n11	manual	Voluspo 55, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n12	manual	Grimnismol 40, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n13	manual	Lokasenna, prose, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n14	manual	Skirnismol, Poetic Edda, tr. H. A. Bellows (1923)	checked by hand: mythopedia.com copy of Bellows
+n15	ok	Germania 9, Tacitus, Germania, tr. Church & Brodribb (1868)	Mercury is the deity whom they chiefly worship
+n16	ok	Germania 40, Tacitus, Germania, tr. Church & Brodribb (1868)	common worship of Ertha, or mother-Earth
+c01	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.13	one is that of the Druids
+c02	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.17	Mercury in particular
+c03	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.14	pass after death from one body to another
+c04	ok	Pliny, Natural History 16.95, tr. Bostock & Riley (1855)	cuts the mistletoe with a golden sickle
+c05	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.16	formed of osiers they fill with living men
+c06	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.14	some remain in the course of training twenty years
+c07	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.13	in the territories of the Carnutes
+c08	ok	Caesar, Gallic War, tr. McDevitte & Bohn (1869) 6.18	descended from the god Dis
+c09	ok	Lucan, Pharsalia 1.444-446, tr. E. Ridley (1896)	Savage Teutates, Hesus
+c10	ok	Tacitus, Annals 14.30, tr. Church & Brodribb (1876)	the Druids, lifting up their hands to heaven
+e01	unchecked	Book of the Dead (Papyrus of Ani), tr. E. A. W. Budge (1895)	cited, not machine-checked
+e02	ok	Herodotus, Histories, tr. A. D. Godley (1920) 2.66	where a cat has died a natural death shave their eyebrows
+e03	unchecked	Plutarch, On Isis and Osiris 13-19 (Greek account of the myth)	cited, not machine-checked
+e04	ok	Herodotus, Histories, tr. A. D. Godley (1920) 2.65	Whoever kills an ibis or a hawk
+e05	ok	Herodotus, Histories, tr. A. D. Godley (1920) 2.86	through the nostrils with an iron hook
+e06	unchecked	Book of the Dead ch. 30B and 125, tr. Budge (1895)	cited, not machine-checked
+e07	unchecked	Book of the Dead ch. 125, tr. Budge (1895)	cited, not machine-checked
+e08	ok	Herodotus, Histories, tr. A. D. Godley (1920) 3.29	meaning to stab the calf in the belly, stuck the thigh
+e09	ok	Herodotus, Histories, tr. A. D. Godley (1920) 2.60	to the number of seven hundred thousand
+e10	ok	Herodotus, Histories, tr. A. D. Godley (1920) 2.59	who is Demeter in the Greek language
+m01	unchecked	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablets I-VIII	cited, not machine-checked
+m02	unchecked	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablet I	cited, not machine-checked
+m03	manual	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablet XI	checked by hand: americanliterature.com copy of Thompson
+m04	manual	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablet XI	checked by hand: americanliterature.com copy of Thompson
+m05	unchecked	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablet VI	cited, not machine-checked
+m06	unchecked	Enuma Elish, tablet IV, tr. L. W. King, The Seven Tablets of Creation (1902)	cited, not machine-checked
+m07	unchecked	Epic of Gilgamish, tr. R. Campbell Thompson (1928), tablets III-V	cited, not machine-checked
+m08	ok	Herodotus, Histories, tr. A. D. Godley (1920) 1.181	until at last there are eight
+h01	unchecked	Bhagavad Gita, tr. Edwin Arnold, The Song Celestial (1885)	cited, not machine-checked
+h02	manual	Bhagavad Gita 1.1, tr. Arnold (1885)	checked by hand: triton.edu copy of Arnold
+h03	unchecked	Ramayana, tr. R. T. H. Griffith (1870-74)	cited, not machine-checked
+h04	manual	Bhagavad Gita 1, tr. Arnold (1885)	checked by hand: triton.edu copy of Arnold
+h05	unchecked	Rig Veda 1.1, tr. R. T. H. Griffith (1896)	cited, not machine-checked
+h06	unchecked	Rig Veda 1.32, tr. Griffith (1896)	cited, not machine-checked
+h07	unchecked	Bhagavad Gita, tr. Arnold (1885)	cited, not machine-checked
+h08	unchecked	Rig Veda 10.90, tr. Griffith (1896)	cited, not machine-checked
+h09	unchecked	Chandogya Upanishad 6.8-16, tr. F. Max Müller (1879)	cited, not machine-checked
+h10	unchecked	Rig Veda 10.129, tr. Griffith (1896)	cited, not machine-checked
+d01	unchecked	Vinaya, Mahavagga 1.1, tr. Rhys Davids & Oldenberg (1881)	cited, not machine-checked
+d02	unchecked	Dhammacakkappavattana Sutta, tr. T. W. Rhys Davids (1881)	cited, not machine-checked
+d03	unchecked	Dhammapada, tr. F. Max Müller (1881) 5	cited, not machine-checked
+d04	unchecked	Dhammacakkappavattana Sutta, tr. Rhys Davids (1881)	cited, not machine-checked
+d05	unchecked	Dhammacakkappavattana Sutta, tr. Rhys Davids (1881)	cited, not machine-checked
+d06	unchecked	Asvaghosha, Buddhacarita 3-5, tr. E. B. Cowell (1894)	cited, not machine-checked
+d07	unchecked	Dhammapada, tr. F. Max Müller (1881)	cited, not machine-checked
+d08	unchecked	Mahaparinibbana Sutta, tr. Rhys Davids (1881)	cited, not machine-checked

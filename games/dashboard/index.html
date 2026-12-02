@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's own release board; plain, exact, quietly proud of each game
+   IDEA: an engineering datasheet per game, filed on one board, with an empty slot waiting for the next
+   PICTURE: each game's logo, large, on a tile of its own colour, beside its readiness meter
+   COLOUR and TYPE: cobalt title strip, white sheets, pale cobalt zones; each game brings its own logo colours; Space Grotesk + Inter
+   LAYOUT: strip with studio totals, pipeline of stages, then one datasheet per game, then the empty slot */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d0f1a,#e9ecff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dcf5,#263058);--muted:light-dark(#555c78,#a3abd0);--co:#1240e0;--coText:light-dark(#1240e0,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+a{color:var(--coText)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--co);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.strip h1{font-size:clamp(32px,5vw,48px)}
+.strip p{margin:12px 0 0;max-width:60ch;color:#dbe3ff}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff40;border:1px solid #ffffff40;border-radius:10px;overflow:hidden}
+.tot div{background:var(--co);padding:14px 16px}
+.tot b{display:block;font:600 clamp(28px,4vw,40px)/1 "Space Grotesk",sans-serif}
+.tot span{font-size:13px;color:#dbe3ff}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
+.st{background:#ffffff1a;border-radius:8px;padding:10px 12px;font-size:14px;min-height:74px}
+.st.on{background:#fff;color:#0d0f1a}
+.st small{display:block;font-size:13px;opacity:.8}
+.st .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;text-decoration:none;color:inherit}
+.chip svg{width:18px;height:18px}
+.sheet{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+.logo{background:var(--tile);display:grid;place-items:center;padding:36px 20px;min-height:280px;gap:14px;align-content:center}
+.logo svg{width:min(100%,260px);height:auto}
+.logo .tag{font-size:14px;color:var(--tagc);text-align:center;max-width:30ch}
+.body{padding:clamp(18px,3vw,32px);display:grid;gap:22px}
+.hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.hd h2{font-size:clamp(28px,3.4vw,36px)}
+.stage{font-size:14px;font-weight:600;background:var(--zone);color:var(--coText);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meta div{background:var(--bg);padding:10px 12px}
+.meta dt{font-size:13px;color:var(--muted)}.meta dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.ready{display:grid;gap:8px}
+.bar{height:10px;background:var(--zone);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--co);border-radius:99px;transition:width .8s ease}
+.ready p{margin:0;font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+h3{font-size:18px;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;margin-top:3px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.y{background:var(--co);color:#fff}.h{border:2px solid var(--co);background:linear-gradient(90deg,var(--co) 50%,transparent 50%)}.n{border:2px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mini div{display:flex;align-items:center;gap:10px;padding:8px;background:var(--zone);border-radius:10px;font-size:14px;font-weight:600}
+.mini svg{flex:none;width:34px;height:34px;border-radius:8px;padding:5px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.links code{background:var(--zone);padding:2px 6px;border-radius:4px;font-size:13px}
+.slot{border:2px dashed var(--line);border-radius:14px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.slot .ph{width:96px;height:96px;border-radius:18px;background:var(--zone);display:grid;place-items:center;font:600 44px/1 "Space Grotesk",sans-serif;color:var(--coText)}
+.slot h2{font-size:24px}.slot p{margin:6px 0 0;color:var(--muted);max-width:70ch}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--coText);min-height:44px;display:flex;align-items:center}
+pre{overflow-x:auto;background:var(--zone);padding:14px;border-radius:10px;font-size:13px;line-height:1.5}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.logo{min-height:220px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pipe{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.slot{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="wrap">
+    <div>
+      <h1 id="headline">Games studio board</h1>
+      <p id="sub">Every game in the works, its logo, how far along it is and what comes next.</p>
+    </div>
+    <div class="tot" id="tot"></div>
+  </div>
+  <div class="wrap"><div class="pipe" id="pipe" aria-label="Pipeline of stages"></div></div>
+</header>
+<main class="band"><div class="wrap" id="games"></div>
+  <div class="wrap">
+    <div class="slot">
+      <div class="ph" aria-hidden="true">+</div>
+      <div>
+        <h2>Next game goes here</h2>
+        <p>Each game is one entry in the <code>GAMES</code> list at the bottom of this page: name, logo, stage and checklist. Add an entry and it gets its own sheet, its place in the pipeline and its share of the totals.</p>
+        <details><summary>Show a blank entry to copy</summary>
+<pre>{
+  id:'new-game', name:'New game', tagline:'One line on what it is.',
+  stage:'Idea',            // Idea, Prototype, Playable, Polished, Launched
+  tile:'#14110f', tagc:'#ffffffcc',
+  logo:'&lt;svg viewBox="0 0 200 60"&gt;…&lt;/svg&gt;',
+  icon:'&lt;svg viewBox="0 0 30 30"&gt;…&lt;/svg&gt;',
+  meta:{Genre:'…', Platform:'…', Tech:'…', Revenue:'…'},
+  modes:[],                // optional: [{name, colour, svg}]
+  done:['…'], doing:['…'], todo:['…'],
+  links:[['Play it','https://…']],
+  files:'games/new-game/'
+}</pre></details>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="band foot"><div class="wrap" id="foot"></div></footer>
+<script>
+{
+const STAGES=['Idea','Prototype','Playable','Polished','Launched'];
+const STAGE_NOTE={Idea:'On paper',Prototype:'Core loop works',Playable:'Complete, not shipped',Polished:'Ready to launch',Launched:'Live'};
+
+/* Yearth's logo is the one already in its game: an earth as a watch face, and the wordmark. */
+const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
+
+const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+/* Pour to the Shade has no art yet: a simple original mark, two pours mixing into a green glass. */
+const SHADE_MARK='<path d="M6 4h5l-1 9" fill="none" stroke="#2f6fe8" stroke-width="3.5" stroke-linecap="round"/><path d="M24 4h-5l1 9" fill="none" stroke="#f5c400" stroke-width="3.5" stroke-linecap="round"/><path d="M7 14h16l-2 14H9z" fill="#ffffff" stroke="#14110f" stroke-width="2" stroke-linejoin="round"/><path d="M8.3 19h13.4l-1.2 8H9.5z" fill="#2bb673"/>';
+
+const GAMES=[
+ {id:'yearth',name:'Yearth',tagline:'Five quick games, all made of real numbers',
+  stage:'Playable',tile:'#ffffff',tagc:'#5d6078',
+  logo:`<svg viewBox="0 0 150 34" role="img" aria-label="Yearth logo"><g transform="translate(0,2)">${YEARTH_BARS}</g><text x="38" y="28" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="#14110f">Yearth</text></svg>`,
+  icon:`<svg viewBox="0 0 30 30" aria-hidden="true">${YEARTH_BARS}</svg>`,
+  meta:{Genre:'Geography and history quiz arcade',Platform:'Web browser',Data:'World Bank, 2024 figures',Revenue:'Ads (slots not wired)'},
+  modes:[
+   {name:'Data Rewind',c:'#1d2bd8',svg:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/>'},
+   {name:'Era Stack',c:'#0f7f6f',svg:'<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'},
+   {name:'Data Duel',c:'#e8452c',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/><circle cx="48" cy="32" r="7" fill="#ffc629"/>'},
+   {name:'Bullseye',c:'#f2b100',svg:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
+   {name:'Impostor',c:'#6b3fd6',svg:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'}
+  ],
+  done:['All five mini-games playable, about 3 minutes each','Data refreshed to 2024 figures','Data Rewind grown from 15 to 32 rounds, up to 2024','Fact and bug fixes (Norway, Morocco, Bullseye ranges, Era Stack)','Script built to rebuild the data for 195 countries','Responsive layout, dark mode, keyboard and reduced-motion support'],
+  doing:['Running the data script to grow from 36 to 195 countries','Win or lose end screens, best scores and daily stats'],
+  todo:['Grow the history events for Era Stack','Pick a host and domain','Add a README and a git repo','Decide on ads or another way to earn'],
+  links:[['Data sources catalog','https://claude.ai/artifact/8kSwBgQkwGfH2n39iEdC7s']],
+  files:'games/yearth/'},
+ {id:'bullpit',name:'Bullpit',tagline:'Six months of Nasdaq in four quick trades',
+  stage:'Playable',tile:'#0a0f1e',tagc:'#b9c2dc',
+  logo:`<svg viewBox="0 0 150 34" role="img" aria-label="Bullpit logo"><g transform="translate(0,2)">${BULL_LINE}</g><text x="38" y="28" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="#ffffff">Bullpit</text></svg>`,
+  icon:`<svg viewBox="0 0 30 30" aria-hidden="true">${BULL_LINE}</svg>`,
+  meta:{Genre:'Stock market quiz arcade',Platform:'Web browser',Data:'SEC filings, refreshed nightly',Revenue:'Ads (slots not wired)'},
+  modes:[
+   {name:'Bullpit Duel',c:'#d6283e',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'},
+   {name:'Pair Trade',c:'#0c8a5f',svg:'<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+   {name:'Ghost Chart',c:'#3a4fd8',svg:'<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+   {name:'Bad Print',c:'#7a3fd0',svg:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>'}
+  ],
+  done:['Four mini-games playable on the real Nasdaq-100 list','Free SEC data only, no paid licences','Foreign companies like ASML and Arm included','Nightly refresh at midnight Central rolls the 6-month window forward','Industry hint added to Duel','No company logos, with a not-investment-advice note'],
+  doing:['Win or lose end screens, best scores and daily stats'],
+  todo:['Live with the 2-week price lag, or pay for a daily price licence','Pick a host and domain','Decide on ads or another way to earn','Update the company list when the index changes each December'],
+  links:[['Play Bullpit','https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf']],
+  files:'games/bullpit/'},
+ {id:'shade',name:'Pour to the Shade',tagline:'Pour coloured liquids into one glass to hit the exact target shade',
+  stage:'Idea',tile:'#eaf7f0',tagc:'#3d5a4c',
+  logo:`<svg viewBox="0 0 210 34" role="img" aria-label="Pour to the Shade logo, a sketch"><g transform="translate(0,1)">${SHADE_MARK}</g><text x="38" y="26" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" letter-spacing="-.4" fill="#14110f">Pour to the Shade</text></svg>`,
+  icon:`<svg viewBox="0 0 30 30" aria-hidden="true">${SHADE_MARK}</svg>`,
+  meta:{Genre:'Physics and colour puzzle, levels that get harder',Platform:'Web browser (planned)',Data:'None needed',Revenue:'Not decided'},
+  modes:[],
+  done:['Picked from a shortlist of everyday physics ideas crossed with colour','Original art only, so no licensing costs'],
+  doing:[],
+  todo:['Pick it back up (on hold for now)','Prototype one level of pouring and mixing','Plan the level ladder: thicker liquids, layers that won\'t mix, leaky and odd-shaped glasses','Design the real logo and art style'],
+  links:[],
+  files:'not started'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tot=g=>g.done.length+g.doing.length+g.todo.length;
+const pct=g=>Math.round(100*(g.done.length+g.doing.length/2)/Math.max(1,tot(g)));
+
+const live=GAMES.filter(g=>g.stage==='Launched').length;
+const open=GAMES.reduce((n,g)=>n+g.doing.length+g.todo.length,0);
+document.getElementById('tot').innerHTML=[[GAMES.length,GAMES.length===1?'game':'games'],[live,'launched'],[open,'open tasks']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+document.getElementById('pipe').innerHTML=STAGES.map(s=>{const gs=GAMES.filter(g=>g.stage===s);return `<div class="st${gs.length?' on':''}"><strong>${s}</strong><small>${STAGE_NOTE[s]}</small><div class="chips">${gs.map(g=>`<a class="chip" href="#${esc(g.id)}">${g.icon}${esc(g.name)}</a>`).join('')}</div></div>`}).join('');
+
+document.getElementById('games').innerHTML=GAMES.map(g=>{const p=pct(g);const si=STAGES.indexOf(g.stage);return `
+<article class="sheet" id="${esc(g.id)}">
+  <div class="logo" style="--tile:${esc(g.tile)};--tagc:${esc(g.tagc)}">${g.logo}<div class="tag">${esc(g.tagline)}</div></div>
+  <div class="body">
+    <div class="hd"><h2>${esc(g.name)}</h2><span class="stage">Stage ${si+1} of ${STAGES.length}: ${esc(g.stage)}</span></div>
+    <dl class="meta">${Object.entries(g.meta).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="ready"><div class="bar" role="img" aria-label="${p}% of checklist done"><i style="width:0" data-w="${p}%"></i></div><p>${g.done.length} of ${tot(g)} checklist items done${g.doing.length?`, ${g.doing.length} in progress`:''} (${p}% counting in-progress as half)</p></div>
+    ${g.modes&&g.modes.length?`<div><h3>${g.modes.length} mini-games</h3><div class="mini">${g.modes.map(m=>`<div><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg>${esc(m.name)}</div>`).join('')}</div></div>`:''}
+    <div class="cols">
+      <div><h3>Done</h3><ul class="list">${g.done.map(t=>`<li><span class="dot y" aria-hidden="true">✓</span>${esc(t)}</li>`).join('')}</ul></div>
+      <div><h3>Next</h3><ul class="list">${g.doing.map(t=>`<li><span class="dot h" aria-hidden="true"></span><span><b>In progress:</b> ${esc(t)}</span></li>`).join('')}${g.todo.map(t=>`<li><span class="dot n" aria-hidden="true"></span>${esc(t)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="links">${g.links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('')}<span>Project files: <code>${esc(g.files)}</code></span></div>
+  </div>
+</article>`}).join('');
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w)));
+
+document.getElementById('foot').textContent='Last updated 2 December 2026 · Details come from each game\'s overview and the project\'s threads.';
+}
+</script>
+</body>
+</html>

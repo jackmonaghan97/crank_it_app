@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a well-read friend running a quiz night; respectful, never mocking; every answer cites its passage
+   IDEA: a theology quiz arcade built on public-domain scripture, myth and chronicles
+   COLOUR and TYPE: night-ink background, parchment cards, lamp-gold accent, one colour per game; Montserrat throughout
+   LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
+:root{color-scheme:dark;--bg:#14112a;--ink:#f4f1ff;--soft:#1e1a3a;--line:#332d5c;--muted:#a9a3c9;--parch:#f3e9d2;--pink:#2a2318;--gold:#e8b54a;--ok:#19c37d;--no:#ff5a5f;--link:#c9b8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
+.logo{font:800 26px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:8px 10px;border-radius:999px}
+.top nav a.on{background:var(--soft);color:var(--ink)}
+@media(max-width:760px){.top nav{display:none}}
+.wrap{display:grid;grid-template-columns:160px minmax(0,800px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
+.rail{position:sticky;top:20px;align-self:start;height:600px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
+.rail b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
+@media(max-width:600px){.banner{height:60px;max-width:340px}}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:62ch}
+.cabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cab{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:220px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 50%,#000);transition:transform .15s}
+.cab:hover{transform:translateY(-3px)}
+.cab svg{width:72px;height:72px}
+.cab h2{margin:4px 0 0;font:800 24px/1.1 Montserrat,sans-serif}
+.cab p{margin:0;font-size:15px;opacity:.94;flex:1}
+.cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.cab .play span:last-child{background:#fff;color:#14112a;border-radius:999px;padding:6px 14px}
+.cab.soon{background:var(--soft);box-shadow:none;color:var(--muted);border:2px dashed var(--line);min-height:0}
+.cab.soon h2{color:var(--ink)}
+.cab.soon:hover{transform:none}
+@media(max-width:700px){.cabs{grid-template-columns:minmax(0,1fr)}.cab{min-height:0}}
+@media(prefers-reduced-motion:reduce){.cab{transition:none}}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.about div{background:var(--soft);border-radius:16px;padding:14px}
+.about b{display:block;margin-bottom:2px}
+.about p{margin:0;font-size:15px;color:var(--muted)}
+h3.sec{font:700 15px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.back{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
+.stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 35%,var(--bg))}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;opacity:.95;align-items:center}
+.ctitle{font:800 clamp(22px,4vw,32px)/1.15 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
+.panel{margin-top:14px;background:var(--parch);color:var(--pink);border-radius:18px;padding:16px}
+.panel .q{font:700 clamp(18px,3vw,22px)/1.3 Montserrat,sans-serif;margin:0 0 4px;text-wrap:pretty}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:3px 10px;background:var(--tc,#555);color:#fff}
+.pips{letter-spacing:2px;color:var(--gold)}
+.oc .tag{font-size:11px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media(max-width:560px){.oc{padding:6px!important}.oc .pips{letter-spacing:0;font-size:12px}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{min-height:56px;border-radius:14px;border:2px solid #e2d6b8;background:#fffaf0;color:var(--pink);padding:10px 12px;font-weight:600;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--pink)}
+.opts button.ok{background:#e1f8ee;border-color:var(--ok)}.opts button.no{background:#ffe6e9;border-color:var(--no)}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;font-size:15px}
+.why .src{display:block;font-size:13px;color:#6b5f48;margin-top:4px}
+.why .flag{display:block;font-size:13px;margin-top:6px;background:#fff1c9;border-radius:10px;padding:6px 10px}
+.go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--gold);color:#14112a;font:700 18px Montserrat,sans-serif}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.go.alt{background:#fff}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{text-align:center;font-size:17px;margin:8px 0 0;min-height:1.5em}
+.big{font:800 clamp(36px,7vw,56px)/1 Montserrat,sans-serif;text-align:center}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.seg button{flex:1;min-height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700}
+.seg button.on{background:#fff;color:#14112a;border-color:#fff}
+.btn{border:0;border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600;background:#fff;color:#14112a}
+.btn.t{background:var(--gold)}
+.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 12.5c-3-2-7-2.5-11-1.5v13c4-1 8-.5 11 1.5c3-2 7-2.5 11-1.5V11c-4-1-8-.5-11 1.5Z" fill="#f3e9d2"/><path d="M15 12.5V26" stroke="#14112a" stroke-width="1.6"/><path d="M15 2.5c2.6 2.8 3 5 1.6 6.6c-.6.7-1 .9-1.6.9s-1-.2-1.6-.9C12 7.5 12.4 5.3 15 2.5Z" fill="#e8b54a"/></svg>Versed</a>
+  <nav id="nav"></nav>
+</header>
+<div class="wrap">
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <main>
+    <div id="app"></div>
+    <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
+    <footer id="foot"></footer>
+  </main>
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+</div>
+
+<script src="data.js"></script>
+<script src="shared/endscreen.js"></script>
+<script src="shared/rules.js"></script>
+<script src="rules.js"></script>
+<script>
+{
+const VS=window.VS;
+VS.$=id=>document.getElementById(id);
+VS.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+VS.store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+VS.shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+VS.pick=a=>a[Math.floor(Math.random()*a.length)];
+/* traditions: shelf s = scripture (living traditions) or ancient */
+VS.T={
+ bible:{n:'Bible',s:'scripture',c:'#3f6fd8'}, torah:{n:'Torah',s:'scripture',c:'#2f8f8a'}, quran:{n:'Quran',s:'scripture',c:'#1f8a4c'},
+ hindu:{n:'Hindu texts',s:'scripture',c:'#d0701c'}, buddhist:{n:'Buddhist texts',s:'scripture',c:'#b8892a'},
+ greek:{n:'Greek',s:'ancient',c:'#2c7fb8'}, roman:{n:'Roman',s:'ancient',c:'#b03a48'}, norse:{n:'Norse',s:'ancient',c:'#4a5d8f'},
+ celtic:{n:'Celtic',s:'ancient',c:'#3d8b3d'}, egyptian:{n:'Egyptian',s:'ancient',c:'#c49a1c'}, mesopotamian:{n:'Mesopotamian',s:'ancient',c:'#9a5b2e'}, slavic:{n:'Slavic',s:'ancient',c:'#7a4fb0'}
+};
+VS.SHELVES={all:'Everything',scripture:'Scripture',ancient:'Ancient religions'};
+VS.shelf=()=>VS.store.get('vs_shelf')||'all';
+/* playable questions: everything except order puzzles */
+VS.pool=(shelf=VS.shelf())=>VS.Q.filter(q=>q.f!=='order'&&q.f!=='match'&&(shelf==='all'||VS.T[q.t].s===shelf));
+VS.choices=q=>q.f==='tf'?['True','False']:VS.shuffle([q.a,...q.w]);
+VS.tag=t=>`<span class="tag" style="--tc:${VS.T[t].c}">${VS.T[t].n}</span>`;
+VS.pips=d=>`<span class="pips" aria-label="difficulty ${d} of 3">${'◆'.repeat(d)}${'◇'.repeat(3-d)}</span>`;
+VS.shelfPicker=(el,onChange)=>{
+  const draw=()=>{el.innerHTML=`<div class="seg" role="group" aria-label="Question shelf">${Object.entries(VS.SHELVES).map(([k,v])=>`<button data-s="${k}" class="${VS.shelf()===k?'on':''}" aria-pressed="${VS.shelf()===k}">${v}</button>`).join('')}</div>`;
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{VS.store.set('vs_shelf',b.dataset.s);draw();onChange&&onChange()})};
+  draw();
+};
+/* ask a question inside el; cb(correct) after the player picks. Shows answer, explanation, source and any uncertainty flag. */
+VS.ask=(el,q,cb,o={})=>{
+  const ch=VS.choices(q);
+  el.innerHTML=`<div class="panel pop"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">${VS.tag(q.t)}${VS.pips(q.d)}${o.note?`<span style="font-size:13px;font-weight:600">${o.note}</span>`:''}</div>
+   <p class="q">${VS.esc(q.q)}</p>
+   <div class="opts">${ch.map((c,k)=>`<button data-k="${k}">${VS.esc(c)}</button>`).join('')}</div><div class="why" aria-live="polite"></div></div>`;
+  const bs=[...el.querySelectorAll('.opts button')];
+  bs.forEach(b=>b.onclick=()=>{
+    const pick=ch[+b.dataset.k],ok=pick===q.a;
+    bs.forEach(x=>{x.disabled=true;if(ch[+x.dataset.k]===q.a)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    VS.reveal(el.querySelector('.why'),q,ok);
+    cb(ok);
+  });
+  bs[0].focus({preventScroll:true});
+};
+VS.reveal=(el,q,ok)=>{el.innerHTML=`${ok===undefined?`Answer: <b>${VS.esc(q.a)}</b>. `:`<b>${ok?'Correct.':'Not quite.'}</b> `}${ok===false?`The answer is <b>${VS.esc(q.a)}</b>. `:''}${VS.esc(q.x)}<span class="src">Source: ${VS.esc(q.src)}</span>${q.flag?`<span class="flag">Note: ${VS.esc(q.flag)}</span>`:''}`};
+VS.G={};
+VS.GAMES=[
+ {id:'quizduel',t:'Quiz Duel',c:'#b8323d',d:'You against the computer, six questions. You both answer every one and take turns choosing them. You can see which topics it is bad at.',
+  ic:'<rect x="5" y="14" width="30" height="44" rx="6" fill="#f3e9d2" transform="rotate(-10 20 36)"/><rect x="34" y="10" width="30" height="44" rx="6" fill="#14112a" transform="rotate(10 49 32)"/><circle cx="49" cy="30" r="8" fill="none" stroke="#e8b54a" stroke-width="3" transform="rotate(10 49 32)"/><circle cx="49" cy="30" r="3" fill="#e8b54a" transform="rotate(10 49 32)"/>'},
+ {id:'descent',t:'Descent',c:'#5a3fc0',d:'Go down level by level, each harder than the last. Bank your points or go deeper. One wrong answer and the unbanked pot is gone.',
+  ic:'<path d="M10 14h52M18 28h36M26 42h20M33 56h6" stroke="#f3e9d2" stroke-width="6" stroke-linecap="round"/><path d="M36 6v6" stroke="#e8b54a" stroke-width="5" stroke-linecap="round"/>'}
+];
+VS.SOON=[
+ {t:'Revelation',d:'A quote appears one word at a time. Buzz in early and name its source. Daily puzzle.'},
+ {t:'Thunderbolt',d:'Sixty seconds of rapid true or false. The fuse gets shorter as your streak grows.'},
+ {t:'The Forgery',d:'Four facts, one made up. Stake 1x, 2x or 3x before you reveal.'}
+];
+VS.meta=id=>VS.GAMES.find(g=>g.id===id);
+VS.best=id=>VS.store.get('vs_best_'+id);
+VS.head=(id,lead)=>`<div class="ghead"><h1>${VS.meta(id).t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`;
+VS.end=(el,o)=>ARCADE.end(el,{brand:'Versed',key:'vs_best_'+o.id,title:VS.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:VS.GAMES});
+function landing(app){
+  const n=VS.Q.length,trads=Object.keys(VS.T).length;
+  app.innerHTML=`<section class="hero"><h1>A theology quiz for people who've read the books</h1><p>${n} questions from scripture, myth and old chronicles, each one cited to its passage in a public-domain translation. Take on the computer in a quiz duel, or see how deep you can go.</p></section>
+  <div class="cabs">${VS.GAMES.map(g=>{const b=VS.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${typeof b==='number'?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
+  <h3 class="sec">Coming soon</h3>
+  <div class="cabs">${VS.SOON.map(g=>`<div class="cab soon"><h2>${g.t}</h2><p>${g.d}</p></div>`).join('')}</div>
+  <div class="about"><div><b>Cited, every time</b><p>After each answer you see the passage it comes from: KJV, JPS 1917, Pickthall, Hesiod, Ovid, the Edda and more.</p></div><div><b>${trads} traditions, two shelves</b><p><b style="display:inline">Scripture:</b> Bible, Torah, Quran, Hindu and Buddhist texts. <b style="display:inline">Ancient:</b> Greek, Roman, Norse, Celtic, Egyptian, Mesopotamian, Slavic.</p></div><div><b>About the texts, not for or against them</b><p>Questions test what the texts say. Where scholars are unsure, we say so.</p></div></div>`;
+}
+VS.$('foot').innerHTML=`Quotations come only from public-domain translations: King James Version; JPS Tanakh 1917; M. M. Pickthall, <i>The Meaning of the Glorious Koran</i> (1930); Hesiod and the Homeric Hymns, tr. Evelyn-White; Homer, tr. Butler; Apollodorus, tr. Frazer; Ovid, tr. Brookes More; Virgil, tr. T. C. Williams; Livy, tr. Spillan; Herodotus, tr. Godley; Caesar, tr. McDevitte &amp; Bohn; Tacitus, tr. Church &amp; Brodribb; the Poetic Edda, tr. Bellows; Gilgamesh, tr. R. Campbell Thompson; the Gita, tr. Arnold; the Dhammapada, tr. Max Müller. Slavic questions draw on the Primary Chronicle, Saxo Grammaticus, Helmold and Thietmar, with reconstructions flagged. Any translation of a scripture is an interpretation of its meaning. Best scores are kept in your browser only.`;
+function nav(id){VS.$('nav').innerHTML=VS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('')}
+function route(){
+  const id=location.hash.slice(1),app=VS.$('app');nav(id);
+  if(VS.G[id]){document.title=VS.meta(id).t+' · Versed';ARCADE.rules(app,{title:VS.meta(id).t,c:VS.meta(id).c,dark:VS.meta(id).dark,rules:VS.RULES&&VS.RULES[id]},()=>VS.G[id](app))}else{document.title='Versed · Theology quiz';landing(app)}
+  window.scrollTo(0,0);
+}
+VS.route=route;
+}
+</script>
+<script src="games/duel.js"></script>
+<script src="games/descent.js"></script>
+<script>window.addEventListener('hashchange',VS.route);VS.route();</script>
+</body>
+</html>

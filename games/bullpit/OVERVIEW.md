@@ -1,0 +1,55 @@
+# Bullpit: overview
+
+**What it is:** "Yearth 2.0" for Wall Street people. A browser arcade of four quick games about the 100 biggest Nasdaq-listed companies, built only on free public SEC data. Tagline: "Six months of Nasdaq in four quick trades". Each game is about 3 minutes and ends with a score, personal best and "Copy my result" share text.
+
+## The four games
+
+| Game | Colour | How it plays | Data window | Scoring |
+|---|---|---|---|---|
+| **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop). Turns alternate; the computer plays its card's strongest stat vs the deck. Before every reveal you size your bet 1x/2x/3x. | Last 6 months + latest annual report | 8 rounds; win +100×bet, lose −50×bet, floor 0; max 2,400 |
+| **Pair Trade** | green | Two companies (same sector half the time); go long one, short the other, $10,000 a side. Reveal shows both 6-month charts. | Last 6 months | Book = total P&L in dollars; best possible book shown |
+| **Ghost Chart** | blue | Unlabelled 6-month weekly price chart; pick which of four companies drew it. Optional hint (sector + market cap) halves the points. | Last 6 months | 5 charts; 200 clean, 100 with hint |
+| **Bad Print** | purple | Four facts about a company, one fake. Facts include revenue now and 5 years ago, profit margin, market cap, 6-month move, HQ, state of incorporation, fiscal year end, sector and former company names. | Any period (filings up to ~5+ years back) | 5 companies; 200 per catch |
+
+All games use the same universe: the 100 current Nasdaq-100 members (list from Jack's `nasdaq100_sec` data, Dec 2026), including foreign filers. Market caps are calculated from SEC data, not Nasdaq's.
+
+## Data
+
+All from the SEC, free, no key, public US government data:
+- **Company list:** `company_tickers_exchange.json` (Nasdaq filter).
+- **Shares outstanding:** XBRL frames API (`dei:EntityCommonStockSharesOutstanding`, fallback diluted weighted-average shares for multi-class companies like Alphabet and Meta).
+- **Revenue, net income:** companyfacts API (10-K full-year figures).
+- **Sector (SIC), HQ, incorporation, fiscal year end, former names:** submissions API.
+- **Prices:** previous-day closing prices in the SEC's twice-monthly Fails-to-Deliver files. Averaged into 27 weekly points, 15 May to 13 Nov 2026, adjusted for forward stock splits (CrowdStrike 4:1, KLA 8:1, Monster 2:1 detected).
+
+Build: `python3 data-tools/build_data.py WORKDIR game/data.js --universe data-tools/universe/constituents.csv --raw <nasdaq100_sec>/data/raw`. WORKDIR needs `tickers.json`, `ftd/*.txt` (unzipped cnsfails files), `shares_CY2025Q4I..CY2026Q3I.json` and `wad_CY2026Q2/Q3.json` from the frames API; companyfacts and submissions are downloaded and cached by the script. Needs network access to www.sec.gov and data.sec.gov.
+
+### Known data limits
+- Fails-to-deliver only lists a stock on days it had failed trades, so some days are missing. 95 of 100 have 6-month prices; Vertex, Autodesk and Alnylam (too few prices) and SpaceX and Honeywell Aerospace (listed too recently, no annual report yet) only appear in Bad Print.
+- Foreign filers (ASML, Arm, PDD, Coca-Cola Europacific, Ferrovial, Thomson Reuters, Nebius) use 20-F/40-F figures. Euro and yuan figures are converted at approximate 2025 average rates (EUR 1.13, CNY 7.19 per USD). PDD market cap uses 4 ordinary shares per ADS.
+- Market cap = latest shares outstanding × latest SEC price. QA check against Nasdaq's own figures (not shown in the game): all within ±25% except Alphabet (Nasdaq counts both share classes) and SpaceX (multi-class; its market cap is left out).
+- Moderna's +421% is confirmed: its SEC-derived market cap ($94B) matches Nasdaq's ($101B), so the August jump is real.
+
+### Nightly refresh
+A scheduled task runs every night at midnight Central: `data-tools/refresh.py` downloads fresh SEC files (ticker list, the latest 14 fails-to-deliver price files, share-count frames, each company's facts and profile), rebuilds `game/data.js` with a rolling 26-week window ending at the newest SEC price date, checks it (at least 95 companies, 85 with prices) and only then replaces the file and republishes the game. Results are logged in `data-tools/refresh-log.md`. Filings and share counts can change any night; prices move forward only when the SEC posts a new price file (twice a month, about two weeks behind). The member list (`data-tools/universe/constituents.csv`) is fixed; update it when the index changes (mainly each December).
+
+## Tech
+Same as Yearth: static HTML + CSS + vanilla JS, no build. `index.html` holds layout, CSS, shared helpers (`BP.*`: routing, scoring end screen, chart drawer, formats) and the landing page; `data.js` holds `BP.META` and `BP.CO`; `games/*.js` register `BP.G.<id>`. Google Fonts only external dependency. Best scores in localStorage. Ad rails are placeholders.
+
+## Licensing notes
+No logos. Company names and tickers used only as text facts, with a non-affiliation and "not investment advice" note in the footer. Commercial stock APIs (Alpha Vantage, Massive/Polygon, FMP, Twelve Data, Tiingo) don't allow public display on free plans; see RESEARCH.md.
+
+## Change log
+**2 Dec 2026:** first playable prototype, four games, data through 13 Nov 2026.
+
+**2 Dec 2026, later:** universe switched to the actual Nasdaq-100 list from Jack's data. Added 16 companies (ASML, Arm, PDD, SpaceX, CoreWeave, Axon, DexCom and others), removed 16 that aren't in the index (mostly financials like CME, Robinhood, Interactive Brokers). Foreign filers' 20-F figures now supported.
+
+**2 Dec 2026, evening:** nightly SEC refresh at midnight Central added; the 6-month window now rolls forward automatically.
+
+**2 Dec 2026, end screens:** every game now finishes on the shared platform end screen (`game/shared/endscreen.js`, canonical copy in `games/shared/`, copy over with `sh games/shared/sync.sh`). Bullpit Duel is a win/lose game (more rounds won than the computer = "Congratulations!", otherwise "Try again"); the other three show the personal best and celebrate a new best. `BP.end` passes `mode: 'match'` and `result` for win/lose games.
+
+**2 Dec 2026, night:** longer history and a livelier Bad Print, from Jack's requests.
+- Prices: 5 years of weekly, split-adjusted prices (`pl`, grid `BP.META.lgrid`, 261 weeks). Fails-to-deliver files are cached in `data-tools/history/ftd/`, filtered to our 100 companies, so the nightly job only downloads new ones. Prices are matched by CUSIP issuer code so a reused ticker (SpaceX's SPCX was an ETF before) doesn't pull in the wrong history.
+- Ghost Chart: up to 5-year chart with a dollar price axis, numbered pins for the stock's biggest four-week rise and fall and its highest point (tied to an 8-K results release, 10-K, executive change, deal or acquisition filed that window when there is one), and lettered lines for market-wide events (`BP.MACRO` in index.html).
+- Pair Trade: each game mixes one 6-month hold with 1, 2, 3 and 5-year holds; long holds show market-event lines too.
+- Bad Print: card-style facts with stamps, streak bonus (+50 per catch in a row), cheers, "also good to know", relatable facts (CEO, famous products, biggest business, HQ, old names, CEO pay from the proxy's pay-versus-performance table). CEO/product/business facts are hand-written in `data-tools/curated/companies.json` as of mid-2026 and should be reviewed before launch (CEO left blank for PayPal, Workday and Honeywell Aerospace where a recent change was uncertain). A player never sees the same company twice in one day (localStorage `bp_badprint_seen`).

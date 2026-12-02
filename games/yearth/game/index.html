@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, curious, a little cheeky; numbers treated with respect, every figure sourced
+   IDEA: an arcade where every cabinet runs on official statistics
+   PICTURE: five game "cabinets", each with its own colour and drawn emblem, as the first screen
+   COLOUR and TYPE: white ground; each game owns one strong colour; tomato for actions; Montserrat throughout
+   LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f3f4fb,#181b38);--line:light-dark(#dfe2f2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--link:light-dark(#1d2bd8,#8d97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
+.logo{font:800 26px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:8px 10px;border-radius:999px}
+.top nav a.on{background:var(--soft);color:var(--ink)}
+@media(max-width:760px){.top nav{display:none}}
+.wrap{display:grid;grid-template-columns:160px minmax(0,800px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
+.rail{position:sticky;top:20px;align-self:start;height:600px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
+.rail b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
+@media(max-width:600px){.banner{height:60px;max-width:340px}}
+/* landing */
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:60ch}
+.cabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cab{grid-column:span 2;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:230px;position:relative;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .15s}
+.cab:nth-child(1),.cab:nth-child(2){grid-column:span 3}
+.cab:hover{transform:translateY(-3px)}
+.cab svg{width:72px;height:72px}
+.cab h2{margin:4px 0 0;font:800 24px/1.1 Montserrat,sans-serif}
+.cab p{margin:0;font-size:15px;opacity:.92;flex:1}
+.cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.cab .play span:last-child{background:#fff;color:var(--c);border-radius:999px;padding:6px 14px}
+.cab.dark{color:#14110f}.cab.dark .play span:last-child{background:#14110f;color:#fff}
+@media(max-width:700px){.cabs{grid-template-columns:minmax(0,1fr)}.cab,.cab:nth-child(1),.cab:nth-child(2){grid-column:auto;min-height:0}}
+@media(prefers-reduced-motion:reduce){.cab{transition:none}}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.about div{background:var(--soft);border-radius:16px;padding:14px}
+.about b{font-family:Montserrat,sans-serif;display:block}
+.about p{margin:0;font-size:15px;color:var(--muted)}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}
+/* shared game parts */
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.back{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
+.stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
+.stage.dark{color:#14110f}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;opacity:.92;align-items:center}
+.dots{display:flex;gap:6px}.dots span{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,currentColor 28%,transparent)}
+.dots span.d{background:currentColor}.dots span.c{background:var(--tom)}
+.ctitle{font:800 clamp(28px,5vw,44px)/1.05 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:14px;padding:12px;text-align:left}
+.stat .k{font-size:13px;opacity:.85}
+.stat .v{font:700 clamp(18px,3vw,25px)/1.15 Montserrat,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .u{font-size:13px;opacity:.8}
+.stat.na .v{font-size:16px;white-space:normal}
+.panel{margin-top:16px;background:#fff;color:#14110f;border-radius:18px;padding:16px}
+.go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--tom);color:#fff;font:700 18px Montserrat,sans-serif}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.msg{text-align:center;font-size:17px;margin:6px 0 0}
+.big{font:800 clamp(40px,8vw,64px)/1 Montserrat,sans-serif;color:var(--tom);text-align:center}
+.src{font-size:13px;color:#5d6078;margin:10px 0 0;text-align:center}
+.src a{color:#1d2bd8}
+.end{text-align:center}
+.end h2{font:800 clamp(26px,5vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0}
+.end .score{font:800 clamp(56px,10vw,88px)/1 Montserrat,sans-serif;color:#fff}
+.stage.dark .end .score{color:#14110f}
+.end table{width:100%;border-collapse:collapse;margin:14px 0;color:#14110f;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.end th,.end td{padding:9px 10px;border-bottom:1px solid #dfe2f2;text-align:left}
+.end td,.end th{overflow-wrap:anywhere}.end .n{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{margin:0;display:block}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600;background:#fff;color:#14110f}
+.btn.t{background:var(--tom);color:#fff}
+.copied{min-height:1.5em;font-size:14px;margin:8px 0 0;white-space:pre-line}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:600px){.tips{grid-template-columns:1fr}}
+.tips div{background:var(--soft);border-radius:16px;padding:14px}
+.tips b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
+.tips p{margin:0;font-size:15px;color:var(--muted)}
+.bonus{margin-top:14px;border-top:2px dashed #e3e3ea;padding-top:12px;text-align:left}
+.bonus .bt{font-weight:700;font-size:13px;color:#ff5a36}
+.bonus .bq{font:700 19px/1.25 Montserrat,sans-serif;margin:4px 0 10px}
+.bonus .bo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.bonus .bo button{min-height:48px;border-radius:12px;border:2px solid #dfe2f2;background:#f6f6f8;color:#14110f;padding:8px 12px;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.bonus .bo button.ok{background:#dff5e8;border-color:#1f9d55}.bonus .bo button.no{background:#fde4df;border-color:#e8452c}
+.flag{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400}
+.bonus .bo button .flag{font-size:44px}
+.emb{flex:none;display:grid;place-items:center;border-radius:14px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/></svg>Yearth</a>
+  <nav id="nav"></nav>
+</header>
+<div class="wrap">
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <main>
+    <div id="app"></div>
+    <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
+    <footer>Statistics: The World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, used under <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Driving side: Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>. Languages: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a> (de facto languages are marked where none is official). Independence: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>. Flags: Unicode national flags, shown with Google's Noto Color Emoji font. Era Stack events: widely documented events, with years from the historical record. In Impostor, one fact per round is deliberately made up by the game and is always revealed.</footer>
+  </main>
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+</div>
+
+<script src="data.js"></script>
+<script src="shared/endscreen.js"></script>
+<script src="shared/rules.js"></script>
+<script src="rules.js"></script>
+<script src="continents.js"></script>
+<script src="games/rewind.js"></script>
+<script src="games/eras.js"></script>
+<script src="games/duel.js"></script>
+<script src="games/bullseye.js"></script>
+<script src="games/impostor.js"></script>
+<script>
+{
+const SC=window.SC;
+SC.$=id=>document.getElementById(id);
+SC.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+SC.store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+SC.rng=seed=>{let h=2166136261;for(const ch of seed){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000}};
+SC.shuffle=(a,rand=Math.random)=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+SC.stat=(key,val)=>{const m=SC.IND[key],v=val===null||val===undefined?null:m.fmt(val);return v===null?`<div class="stat na"><div class="k">${m.k}</div><div class="v">Not tracked yet</div><div class="u">no World Bank figure that year</div></div>`:`<div class="stat"><div class="k">${m.k}</div><div class="v">${SC.esc(v)}</div><div class="u">${m.u}</div></div>`};
+SC.dots=(n,r)=>Array.from({length:n},(_,k)=>`<span class="${k<r?'d':k===r?'c':''}"></span>`).join('');
+SC.GAMES=[
+ {id:'rewind',t:'Data Rewind',c:'#1d2bd8',d:"See a real country's statistics and guess what year it is.",
+  ic:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 22l6 10 9-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'eras',t:'Era Stack',c:'#0f7f6f',d:"Four moments from a country's history, shuffled. Put them back in order.",
+  ic:'<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'},
+ {id:'duel',t:'Data Duel',c:'#e8452c',d:'A card battle with real country cards. Pick the stat that beats the computer.',
+  ic:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/><circle cx="48" cy="32" r="7" fill="#ffc629"/>'},
+ {id:'bullseye',t:'Bullseye',c:'#f2b100',dark:1,d:'Bet a range on a real number: lifespans, land area, population and more. A narrow range pays more, a miss pays nothing.',
+  ic:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
+ {id:'impostor',t:'Impostor',c:'#6b3fd6',d:'Four facts about a country: numbers, flag, language, driving side, independence. One is fake. Find it.',
+  ic:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/><text x="52.5" y="60" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">?</text>'}
+];
+SC.meta=id=>SC.GAMES.find(g=>g.id===id);
+SC.ICON={
+ crown:'<path d="M10 46 14 18 25 32 32 14 39 32 50 18 54 46Z" fill="#fff"/><rect x="10" y="48" width="44" height="6" rx="2" fill="#fff"/>',
+ ball:'<circle cx="32" cy="32" r="22" fill="#fff"/><path d="M32 22 41 29 38 40H26L23 29Z" fill="#14110f"/>',
+ ballot:'<rect x="22" y="10" width="20" height="24" rx="2" fill="#fff" stroke="#14110f" stroke-width="3"/><rect x="12" y="28" width="40" height="26" rx="3" fill="#fff"/><rect x="18" y="31" width="28" height="4" fill="#14110f"/>',
+ train:'<rect x="12" y="10" width="40" height="36" rx="10" fill="#fff"/><rect x="18" y="16" width="28" height="12" rx="3" fill="#14110f"/><circle cx="22" cy="38" r="3" fill="#14110f"/><circle cx="42" cy="38" r="3" fill="#14110f"/><path d="M18 48 12 58M46 48 52 58" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ torch:'<path d="M24 28h16l-5 28h-6Z" fill="#fff"/><path d="M32 6c8 8 8 14 6 18H26c-2-4 0-10 6-18Z" fill="#ffc629"/>',
+ ship:'<path d="M8 40h48l-8 12H16Z" fill="#fff"/><rect x="18" y="28" width="22" height="12" fill="#fff"/><rect x="26" y="16" width="6" height="12" fill="#fff"/>',
+ doc:'<path d="M16 8h24l10 10v38H16Z" fill="#fff"/><path d="M22 24h20M22 32h20M22 40h12" stroke="#14110f" stroke-width="3"/><circle cx="42" cy="46" r="6" fill="#ff5a36"/>',
+ moon:'<circle cx="32" cy="36" r="20" fill="#fff"/><circle cx="25" cy="31" r="4" fill="#cfd1de"/><circle cx="38" cy="44" r="5" fill="#cfd1de"/><path d="M42 6v16" stroke="#ffc629" stroke-width="3"/><path d="M42 6h12l-3 4 3 4H42" fill="#ffc629"/>',
+ beams:'<path d="M20 6h8l2 48H18Z" fill="#fff"/><path d="M36 6h8l2 48H34Z" fill="#fff"/><rect x="8" y="54" width="48" height="4" rx="2" fill="#fff"/>',
+ star:'<path d="M32 6l7 17 18 1-14 11 5 18-16-10-16 10 5-18L7 24l18-1Z" fill="#fff"/>',
+ megaphone:'<path d="M10 26h10l26-14v40L20 38H10Z" fill="#fff"/><path d="M18 38l4 14h6l-3-14" fill="#fff"/><path d="M52 24c4 4 4 12 0 16" stroke="#fff" stroke-width="3" fill="none"/>',
+ trophy:'<path d="M20 8h24v14c0 8-6 14-12 14s-12-6-12-14Z" fill="#ffc629"/><path d="M20 12h-8c0 8 4 12 8 12M44 12h8c0 8-4 12-8 12" stroke="#fff" stroke-width="3" fill="none"/><rect x="29" y="36" width="6" height="10" fill="#fff"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#fff"/>',
+ flag:'<rect x="12" y="6" width="4" height="52" fill="#fff"/><path d="M16 8c10-4 18 4 32 0v22c-14 4-22-4-32 0Z" fill="#fff"/>',
+ tower:'<path d="M32 6 46 58H38L32 36 26 58H18Z" fill="#fff"/><path d="M24 42h16M27 28h10" stroke="#14110f" stroke-width="3"/>',
+ quake:'<path d="M4 38h10l4-12 6 24 6-30 6 26 5-14 4 6h15" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+ globe:'<circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="32" cy="32" rx="10" ry="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M10 32h44M14 21h36M14 43h36" stroke="#fff" stroke-width="3"/>',
+ rocket:'<path d="M32 4c10 10 12 24 8 38H24C20 28 22 14 32 4Z" fill="#fff"/><circle cx="32" cy="22" r="5" fill="#14110f"/><path d="M24 32l-8 14h9M40 32l8 14h-9" fill="#fff"/><path d="M28 44h8l-4 14Z" fill="#ffc629"/>',
+ city:'<rect x="8" y="30" width="12" height="26" fill="#fff"/><rect x="24" y="12" width="8" height="44" fill="#fff"/><rect x="34" y="12" width="8" height="44" fill="#fff"/><path d="M44 42a8 8 0 0 1 14 0v14H44Z" fill="#fff"/>',
+ coin:'<circle cx="32" cy="32" r="22" fill="#ffc629"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 22v20M26 27h12M26 37h12" stroke="#fff" stroke-width="3"/>',
+ wall:'<g fill="#fff"><rect x="6" y="14" width="24" height="10"/><rect x="34" y="14" width="24" height="10"/><rect x="6" y="28" width="10" height="10"/><rect x="20" y="28" width="24" height="10"/><rect x="48" y="28" width="10" height="10"/><rect x="6" y="42" width="24" height="10"/><rect x="34" y="42" width="24" height="10"/></g>',
+ bridge:'<path d="M6 44h52" stroke="#fff" stroke-width="5"/><path d="M10 44c6-28 38-28 44 0" stroke="#fff" stroke-width="5" fill="none"/><path d="M18 31v13M32 25v19M46 31v13" stroke="#fff" stroke-width="3"/><rect x="6" y="40" width="6" height="16" fill="#fff"/><rect x="52" y="40" width="6" height="16" fill="#fff"/>',
+ sails:'<path d="M10 50c4-18 12-26 20-30v30Z" fill="#fff"/><path d="M28 50c4-22 12-32 22-36v36Z" fill="#fff"/><rect x="6" y="50" width="52" height="6" fill="#fff"/>',
+ fire:'<path d="M32 6c12 12 18 22 14 34a14 14 0 0 1-28 0c0-8 6-12 8-20 2 6 4 8 6 8 2-8 0-14 0-22Z" fill="#ffc629"/>'
+};
+SC.emb=(ic,bg,size)=>`<span class="emb" style="background:${bg};width:${size}px;height:${size}px"><svg viewBox="0 0 64 64" width="${size*.72}" height="${size*.72}" aria-hidden="true">${SC.ICON[ic]||SC.ICON.star}</svg></span>`;
+SC.flag=(iso,size)=>{const d=SC.SNAP.find(x=>x.i===iso);return `<span class="flag" role="img" aria-label="Flag of ${SC.esc(d?d.c:iso)}" style="font-size:${size||32}px">${SC.flagChar(iso)}</span>`};
+SC.factText=(iso,k)=>{const f=SC.FACT[iso];return k==='fl'?SC.flagChar(iso):k==='d'?(f.d==='L'?'Left':'Right'):k==='l'?f.l:`${f.x[0]}, from ${f.x[1]}`};
+SC.FK={d:{k:'Drives on the',src:'Wikipedia, Left- and right-hand traffic'},l:{k:'Official language',src:'Wikipedia, List of official languages by country and territory'},x:{k:'Independence',src:'Wikipedia, List of national independence days'},fl:{k:'Flag',src:'Unicode national flags'}};
+/* bonus fact question after a round: calls done(points) */
+SC.bonus=(host,iso,done)=>{
+  const d=SC.SNAP.find(x=>x.i===iso),f=SC.FACT[iso],types=['d','l','a'];if(f.x)types.push('x');
+  types.push('fg','fg');const t=types[Math.floor(Math.random()*types.length)];let q,opts,ans,src,html;
+  if(t==='d'){q=`Which side of the road do people drive on in ${d.c}?`;opts=['Left','Right'];ans=f.d==='L'?'Left':'Right';src=SC.FK.d.src}
+  if(t==='l'){q=`What is the official language of ${d.c}?`;ans=f.l;const pool=[];for(const o of SC.shuffle(Object.values(SC.FACT).map(v=>v.l))){if(pool.length<2&&!SC.overlap(o,ans)&&pool.every(p=>!SC.overlap(o,p)))pool.push(o)}opts=SC.shuffle([ans,...pool]);src=SC.FK.l.src}
+  if(t==='x'){q=`Which country did ${d.c} gain independence from? (${f.x[0]})`;ans=f.x[1];const pool=SC.shuffle(SC.POWERS).filter(o=>!SC.overlap(o,ans)).slice(0,2);opts=SC.shuffle([ans,...pool]);src=SC.FK.x.src}
+  if(t==='a'){const o=SC.shuffle(SC.SNAP.filter(x=>x.i!==iso&&x.a/d.a>0.4&&x.a/d.a<2.5))[0]||SC.SNAP.find(x=>x.i!==iso);q='Which country is bigger by area?';opts=SC.shuffle([d.c,o.c]);ans=d.a>o.a?d.c:o.c;src=`World Bank AG.SRF.TOTL.K2 (${SC.SNAP_YEAR}): ${d.c} ${SC.fmtArea(d.a)}, ${o.c} ${SC.fmtArea(o.a)}`}
+  if(t==='fg'){q=`Which is the flag of ${d.c}?`;ans=iso;opts=SC.shuffle([iso,...SC.flagOpts(iso,2)]);src='Unicode national flags';html=o=>SC.flag(o,44)}
+  const box=document.createElement('div');box.className='bonus';
+  box.innerHTML=`<div class="bt">Bonus question · +100</div><p class="bq">${SC.esc(q)}</p><div class="bo">${opts.map((o,k)=>`<button data-o="${k}">${html?html(o):SC.esc(o)}</button>`).join('')}</div><p class="src" style="text-align:left"></p>`;
+  host.appendChild(box);
+  box.querySelector('.bo').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||box.dataset.done)return;box.dataset.done=1;
+    const pick=opts[+b.dataset.o],ok=pick===ans;
+    box.querySelectorAll('[data-o]').forEach(x=>{const o=opts[+x.dataset.o];if(o===ans)x.classList.add('ok');else if(x===b)x.classList.add('no');x.disabled=true});
+    box.querySelector('.src').textContent=(ok?'Correct, +100. ':'Not this time. ')+(t==='fg'&&!ok?`That was the flag of ${SC.SNAP.find(x=>x.i===pick).c}. `:'')+'Source: '+src;
+    if(t==='fg')box.querySelectorAll('[data-o]').forEach(x=>x.insertAdjacentHTML('beforeend',`<span style="display:block;font-size:13px;margin-top:4px">${SC.esc(SC.SNAP.find(c=>c.i===opts[+x.dataset.o]).c)}</span>`));done(ok?100:0)};
+};
+SC.best=(id,score)=>{const k='sc_best_'+id,b=SC.store.get(k)||0;if(score!==undefined&&score>b){SC.store.set(k,score);return score}return b};
+SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`};
+/* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
+SC.end=(el,o)=>ARCADE.end(el,{brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES});
+function landing(app){
+  app.innerHTML=`<section class="hero"><h1>Five quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges and catch fake facts.</p></section>
+  <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
+  <div class="about"><div><b>Real data only</b><p>Numbers come from the World Bank. Other facts come from published reference lists, and every answer names its source.</p></div><div><b>Learn as you play</b><p>Each answer shows the real figure and a link to the source.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
+}
+function route(){
+  const id=location.hash.slice(1),app=SC.$('app');
+  SC.$('nav').innerHTML=SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth';landing(app)}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

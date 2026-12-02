@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popular Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful pub-quiz host, quick and curious; every line on a chart is real
+   IDEA: the search box itself; two queries face off, then the curves of what the world looked up
+   PICTURE: two oversized search bars with a "vs" between them; big monthly line charts on reveal
+   COLOUR and TYPE: white page (ink at night), tomato and electric blue for the two terms, sunshine accent; Montserrat throughout
+   LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111219);--ink:light-dark(#15161c,#f2f2f7);--soft:light-dark(#f2f3f8,#1b1d27);--line:light-dark(#e1e3ec,#2a2d3b);--muted:light-dark(#5d6070,#a3a6b8);--a:#ff5a36;--b:#2f49ff;--bl:light-dark(#2f49ff,#7d8cff);--sun:#ffc629;--ok:#14a85f;--no:#e0402a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--bl)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
+.logo{font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo svg{width:32px;height:32px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+.top nav a.on{background:var(--soft);color:var(--ink)}
+@media(max-width:600px){.top nav{display:none}}
+.wrap{display:grid;grid-template-columns:160px minmax(0,820px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
+.rail{position:sticky;top:20px;align-self:start;height:600px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
+.rail b{display:block;font-weight:700;font-size:15px;color:var(--ink)}
+.banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,820px)}.rail{display:none}.banner{display:grid}}
+@media(max-width:600px){.banner{height:60px;max-width:340px}}
+h1{font:800 clamp(32px,5.4vw,50px)/1.05 Montserrat,sans-serif;letter-spacing:-.025em;margin:6px 0 10px;text-wrap:balance}
+h2{font:800 clamp(22px,3.4vw,28px)/1.15 Montserrat,sans-serif;margin:0 0 6px;text-wrap:balance}
+.lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0 0 18px}
+/* landing */
+.hero{display:grid;gap:14px;margin-bottom:22px}
+.sb{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:700;font-size:clamp(18px,3vw,24px);background:var(--bg);box-shadow:0 6px 20px -12px rgba(20,20,40,.35)}
+.sb svg{flex:none;width:22px;height:22px}
+.sb.a{border-color:var(--a)}.sb.b{border-color:var(--b)}
+.vs{justify-self:center;font:800 15px Montserrat,sans-serif;background:var(--sun);color:#15161c;border-radius:999px;padding:4px 14px;margin:-6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
+.gc:hover{border-color:var(--c)}
+.gc .tt{font:800 24px/1.1 Montserrat,sans-serif;color:var(--c)}
+.gc p{margin:0;color:var(--muted)}
+.gc .pb{font-size:14px;font-weight:600;color:var(--ink)}
+.gc svg{width:100%;height:70px}
+footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer p{margin:0 0 6px}
+/* game chrome */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:14px}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--ink)}.dots i.c{background:var(--sun)}
+.q{font:800 clamp(22px,3.6vw,30px)/1.15 Montserrat,sans-serif;margin:0 0 14px;text-wrap:balance}
+.pick{display:grid;gap:14px}
+.pick button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:72px;border:3px solid var(--c);border-radius:999px;padding:14px 24px;background:var(--bg);font-weight:800;font-size:clamp(20px,3.6vw,30px);box-shadow:0 8px 22px -14px rgba(20,20,40,.4);transition:transform .15s}
+.pick button:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.pick button svg{flex:none;width:26px;height:26px;color:var(--c)}
+.go,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:999px;padding:10px 24px;font-weight:700;background:var(--ink);color:var(--bg);text-decoration:none}
+.btn.t,.go.t{background:var(--sun);color:#15161c}
+.go[disabled]{opacity:.4;cursor:default}
+.verdict{font:800 clamp(24px,4vw,34px)/1.1 Montserrat,sans-serif;margin:0 0 4px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-weight:600}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.legend b{font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--muted);margin:8px 0 14px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.sm{min-height:170px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);display:none;z-index:2}
+/* curves */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cv{border:2px solid var(--line);border-radius:16px;padding:10px 10px 4px;background:var(--bg);text-align:left;width:100%}
+.cv.sel{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
+.cv.ok{border-color:var(--ok)}.cv.no{border-color:var(--no)}
+.cv .lab{display:flex;align-items:center;gap:8px;font-weight:700;min-height:30px}
+.cv .lab .k{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.cv .lab .t{color:var(--muted)}.cv .lab .t.f{color:var(--ink)}
+.cv .lab .fix{margin-left:auto;font-size:13px;color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{min-height:44px;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;background:var(--soft)}
+.chip.on{border-color:var(--sun);background:var(--sun);color:#15161c}
+.chip.used{opacity:.45}
+.hint{font-size:14px;color:var(--muted);margin:0 0 6px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Popular Search</a>
+  <nav id="nav"></nav>
+</header>
+<div class="wrap">
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <main>
+    <div id="app"></div>
+    <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
+    <footer id="foot"></footer>
+  </main>
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+</div>
+<script src="data.js"></script>
+<script src="shared/endscreen.js"></script>
+<script src="shared/rules.js"></script>
+<script src="rules.js"></script>
+<script>
+{
+const PS=window.PS=window.PS||{};PS.G=PS.G||{};
+const D=PS.DATA, MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+PS.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+PS.shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+PS.months=(()=>{const out=[];let y=+D.meta.start.slice(0,4),m=+D.meta.start.slice(4);for(let i=0;i<D.meta.months;i++){out.push({y,m});if(++m>12){m=1;y++}}return out})();
+PS.mlabel=i=>MON[PS.months[i].m-1]+' '+PS.months[i].y;
+PS.span=()=>PS.mlabel(0)+' to '+PS.mlabel(PS.months.length-1);
+PS.num=v=>v>=1e9?(v/1e9).toFixed(v>=1e10?0:1)+'B':v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?(v/1e3).toFixed(v>=1e4?0:1)+'K':String(Math.round(v));
+/* series lookup: a term's curve within one export group (shared 0-100 scale), or its first appearance */
+PS.ser=(t,g)=>{if(g===undefined)g=D.groups.findIndex(x=>x.terms.includes(t));const G=D.groups[g];return G.v[G.terms.indexOf(t)]};
+PS.sum=(t,g)=>PS.ser(t,g).reduce((a,b)=>a+b,0);
+PS.dots=(n,k,ok)=>Array.from({length:n},(_,i)=>`<i class="${i<k?(ok&&ok[i]?'c':'d'):''}"></i>`).join('');
+PS.VERB='searched';
+PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+PS.GAMES=[
+  {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
+  {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
+PS.meta=id=>PS.GAMES.find(g=>g.id===id);
+PS.end=(el,o)=>ARCADE.end(el,{brand:'Popular Search',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES});
+/* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.
+   Returns HTML; call PS.mount(root) afterwards to draw every .fig inside it. */
+PS.chart=(lines,o={})=>{const id='f'+Math.random().toString(36).slice(2,8);PS._ch=PS._ch||{};PS._ch[id]={lines,o};
+  return `<div class="fig${o.small?' sm':''}" data-ch="${id}" role="img" aria-label="${PS.esc(o.label||'Line chart')}"><svg></svg><div class="tip"></div></div>`};
+PS.mount=root=>root.querySelectorAll('.fig[data-ch]').forEach(fig=>{
+  const {lines,o}=PS._ch[fig.dataset.ch],s=fig.querySelector('svg'),tip=fig.querySelector('.tip'),n=PS.months.length;
+  const ser=lines.map(l=>{if(!o.norm)return l.v;const mx=Math.max(...l.v)||1;return l.v.map(v=>v/mx*100)});
+  const hi0=Math.max(...ser.flat())||1;
+  let X,Y,W,H,L,B;
+  const draw=()=>{W=s.clientWidth;H=s.clientHeight;if(!W||!H)return;const narrow=W<520;L=o.norm?(narrow?6:30):o.max?30:(narrow?40:52);const R=8,T=10;B=o.small?22:28;
+    const step=[1,2,2.5,5].map(k=>k*10**Math.floor(Math.log10(hi0))).find(st=>hi0/st<=5)||10**Math.ceil(Math.log10(hi0));
+    const hi=o.max||(o.norm?100:Math.ceil(hi0/step)*step);
+    X=i=>L+(W-L-R)*i/(n-1);Y=v=>T+(H-T-B)*(1-v/hi);
+    const ticks=[];if(!(o.norm&&narrow))for(let v=0;v<=hi+1e-9;v+=o.norm||o.max?hi/2:step)ticks.push(v);
+    const yrs=[];PS.months.forEach((mm,i)=>{if(mm.m===1)yrs.push(i)});
+    const every=Math.max(1,Math.ceil(PS.months.length/12*(narrow||o.small?34:44)/(W-L-8)));
+    let g='';
+    ticks.forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`;if(L>10)g+=`<text x="${L-6}" y="${Y(v)+4}" font-size="12" fill="var(--muted)" text-anchor="end">${o.norm||o.max?v:PS.num(v)}</text>`});
+    PS.months.forEach((mm,i)=>{const big=mm.m===1;g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${H-B}" y2="${H-B+(big?7:3)}" stroke="var(--muted)" stroke-width="${big?1.4:.7}" opacity="${big?1:.6}"/>`});
+    yrs.forEach((i,k)=>{if(k%every===0)g+=`<text x="${X(i)}" y="${H-B+19}" font-size="12" fill="var(--muted)" text-anchor="start">${narrow?"'"+String(PS.months[i].y).slice(2):PS.months[i].y}</text>`});
+    ser.forEach((v,k)=>{g+=`<path d="${v.map((u,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(u).toFixed(1)).join('')}" fill="none" stroke="${lines[k].col}" stroke-width="${lines[k].w||2.6}" stroke-linejoin="round" stroke-linecap="round"/>`});
+    g+=`<line class="hv" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3" opacity="0"/>`;
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('font-family','Montserrat,sans-serif');s.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+  fig.onpointermove=e=>{if(!X)return;const r=s.getBoundingClientRect(),px=e.clientX-r.left,i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-8)/(n-1)))));
+    const hv=s.querySelector('.hv');if(hv){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.setAttribute('opacity',.5)}
+    tip.style.display='block';tip.style.left=X(i)+'px';tip.style.top=(e.clientY-r.top)+'px';
+    tip.textContent=PS.mlabel(i)+(o.norm?'':' · '+lines.map(l=>l.v[i]===.5?'<1':Math.round(l.v[i])).join(' vs '))};
+  fig.onpointerleave=()=>{tip.style.display='none';const hv=s.querySelector('.hv');if(hv)hv.setAttribute('opacity',0)};
+});
+PS.foot=()=>`<p>Data source: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Worldwide monthly search interest, ${PS.span()}, exported ${PS.esc(D.meta.built)}. Interest is relative: 100 is the busiest month among the terms compared together, and “&lt;1” months count as 0.5.</p><p>Popular Search is an independent game and is not affiliated with or endorsed by Google. Best scores stay in this browser.</p>`;
+function spark(seed){const pts=[];let v=30;for(let i=0;i<40;i++){v+=Math.sin(i*seed)*6+(i===24?50:0)-(i===26?40:0);pts.push(v)}const mx=Math.max(...pts),mn=Math.min(...pts);return pts.map((p,i)=>(i?'L':'M')+(i*300/39).toFixed(1)+','+(64-(p-mn)/(mx-mn)*58).toFixed(1)).join('')}
+function landing(app){
+  const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
+  const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
+  app.innerHTML=`<section class="hero">
+    <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div>
+    <div class="sb a">${PS.GLASS}${PS.esc(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.esc(ex2)}</div></section>
+    <div class="cards">${PS.GAMES.map((g,k)=>`<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>
+      <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>
+      <p>${g.d}</p>${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}</span>`:''}</a>`).join('')}</div>`;
+}
+function route(){
+  const id=location.hash.slice(1),app=document.getElementById('app');
+  document.getElementById('nav').innerHTML=PS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(PS.G[id]){document.title=PS.meta(id).t+' · Popular Search';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Popular Search';landing(app)}
+  document.getElementById('foot').innerHTML=PS.foot();window.scrollTo(0,0);
+}
+PS.route=route;
+window.addEventListener('hashchange',route);
+}
+</script>
+<script src="games/versus.js"></script>
+<script src="games/curves.js"></script>
+<script>PS.route()</script>
+</body>
+</html>

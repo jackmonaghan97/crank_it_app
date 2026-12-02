@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crank it!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, curious, a little cheeky; every game runs on real, sourced facts
+   IDEA: an arcade hall where each cabinet is one game, lit up and waiting for a coin
+   PICTURE: a row of drawn arcade cabinets, one per game, screens showing each game's own mark; the last one under a dust sheet
+   COLOUR and TYPE: tomato hall, white floor of cards, each game keeps its own colour; Montserrat + Montserrat, as in the games
+   LAYOUT: header, tomato hero with the cabinet row, game cards in a grid, how we make games, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:20;background:var(--hall);color:var(--hallink);padding:10px max(5vw,16px);box-shadow:0 2px 0 rgb(0 0 0/.12)}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{flex:none;white-space:nowrap;display:inline-flex;align-items:baseline;font:800 30px/1 Montserrat,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:4px 0}
+.brand .k{height:.74em;width:auto;margin-left:.01em;overflow:visible}
+.brand .sp{display:inline-block;width:.26em}
+.brand .bang{height:.74em;width:auto;margin-left:.06em;overflow:visible}
+.brand .arm{transform-box:view-box;transform-origin:9px 19.5px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.brand:hover .arm,.brand:focus-visible .arm{transform:rotate(-360deg)}
+@media(prefers-reduced-motion:reduce){.brand .arm{transition:none}}
+header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
+header nav a:hover{background:rgb(255 255 255/.16)}
+.hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:0;text-align:center}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;max-width:18ch;text-wrap:balance}
+.hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
+.fig{position:relative;margin:clamp(18px,3vw,34px) auto 0;max-width:1180px}
+.fig svg{display:block;width:100%;height:auto}
+.cab{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cabwrap:hover .cab,.cabwrap:focus-visible .cab{transform:translateY(-8px)}
+.cabwrap{cursor:pointer}
+.cabwrap:focus{outline:none}
+.blink{animation:blink 1.6s steps(2,end) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}.cab{transition:none}}
+.sec h2{font:800 clamp(28px,4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.about{background:var(--soft)}.about .in{max-width:720px}.about h2{margin-bottom:14px}.about p{margin:0 0 12px;font-size:17px}.about .more{font-weight:700;margin:18px 0 0}
+.fb .in{max-width:720px}
+.fb form{display:grid;gap:14px}.fb .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fb label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.fb select,.fb textarea{font:16px/1.4 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+.fb select:focus-visible,.fb textarea:focus-visible{outline:3px solid var(--tom);outline-offset:1px}
+.fb .play{margin-top:4px;justify-self:start;border:0;cursor:pointer}.fbo{margin:0;font-weight:600}.fbo:empty{display:none}.fbo code{font:inherit;background:var(--soft);padding:2px 6px;border-radius:6px}
+@media(max-width:600px){.fb .row{grid-template-columns:1fr}}
+.all .in{max-width:900px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
+.list a{display:grid;grid-template-columns:2.2em 44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bg)}
+.list a:hover{border-color:var(--ink)}
+.list .n{font:800 20px Montserrat,sans-serif;color:var(--muted);text-align:center}
+.list svg{width:44px;height:44px;border-radius:10px;padding:6px}
+.list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
+.list .go{font-weight:700;font-size:15px;white-space:nowrap}
+@media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
+.sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.tile{background:var(--tile);display:grid;place-items:center;min-height:170px;padding:26px}
+.tile svg{height:52px;width:auto;max-width:100%}.tile svg.two{height:96px}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font:800 22px/1.1 Montserrat,sans-serif;margin:0}
+.tag{margin:0;font:700 19px/1.3 Montserrat,sans-serif;color:var(--ink);text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;background:var(--soft);border-radius:999px;padding:4px 10px 4px 4px}
+.chips svg{width:22px;height:22px;border-radius:6px;padding:3px;flex:none}
+.facts{font-size:14px;color:var(--muted);margin:0}
+.play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 16px Montserrat,sans-serif;text-decoration:none;align-self:flex-start;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
+.play:hover{filter:brightness(1.08)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
+.soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
+.pill{align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;border:2px dashed var(--line);color:var(--muted);border-radius:999px;padding:10px 18px}
+footer{background:var(--hall);color:var(--hallink);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer .brand{font-size:22px}
+footer p{margin:0;color:rgb(255 255 255/.9)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header .in{flex-wrap:nowrap}header nav{flex-wrap:nowrap;overflow-x:auto;gap:0}header{padding:8px 12px}header nav a{padding:10px 7px;font-size:13.5px;flex:none}.brand{font-size:22px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
+  <nav aria-label="Sections"><a href="#games">Play</a><a href="#all">Games</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+</div></header>
+
+<section class="band hero" id="top">
+  <h1>Think you know stuff? Prove it.</h1>
+  <p>Four quick games built on real facts. Three minutes a round, then flex your score.</p>
+  <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
+  <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Arcade cabinets, one for each game"></svg></div>
+</section>
+
+<section class="band sec" id="games"><div class="in">
+  <h2 style="margin-bottom:22px">Pick your game</h2>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band sec all" id="all"><div class="in">
+  <h2>Games</h2>
+  <p class="lede" id="allnote">Every mini-game, one tap away.</p>
+  <ol class="list" id="list"></ol>
+</div></section>
+
+<section class="band sec about" id="about"><div class="in">
+  <h2>About us</h2>
+  <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
+  <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
+  <p class="more">More games are on the way. Keep an eye out.</p>
+</div></section>
+
+<section class="band sec fb" id="feedback"><div class="in">
+  <h2>Spotted a bug? Got an idea?</h2>
+  <p class="lede">Tell us what's broken, what's wrong or what you'd add. We read everything and fix the games from it.</p>
+  <form id="fbf" novalidate>
+    <div class="row">
+      <label>Game<select id="fbg"><option>Search Party</option><option>Yearth</option><option>Stock Jock</option><option>Versed</option><option>The whole site</option></select></label>
+      <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
+    </div>
+    <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
+    <button class="play" type="submit" style="--btn:#1d2bd8">Send feedback</button>
+    <p id="fbo" class="fbo" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="in">
+  <a class="brand" href="#top" aria-label="Back to top"><span class="word"></span></a>
+  <p>Made for the know-it-all in you. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Search Party uses Google Trends data and is not affiliated with Google.</p>
+</div></footer>
+
+<script>
+{
+/* Studio name: change it here and every mention on the page follows.
+   The logo draws the last letter as a crank handle (K_GLYPH below, made for a k); other letters fall back to plain type. */
+const STUDIO='Crank it';
+/* Feedback inbox: TODO put the real address here once it exists, e.g. 'feedback@yourdomain.com'. Until then the form says the inbox opens soon. */
+const FEEDBACK_EMAIL='';
+
+/* The k of the wordmark is a crank: stem and leg in the type colour, the upper arm a handle with a sunshine knob that spins on hover. */
+const K_GLYPH='<svg class="k" viewBox="0 0 24 30" aria-hidden="true"><rect x="1" y="1" width="7.6" height="28" rx="1" fill="currentColor"/><path d="M10 19.5 19.5 29" stroke="currentColor" stroke-width="7.6" fill="none"/><g class="arm"><path d="M9 19.5 18 8.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="18.6" cy="7.6" r="5" fill="#ffc629" stroke="currentColor" stroke-width="2"/></g><circle cx="9" cy="19.5" r="2.4" fill="#ffc629"/></svg>';
+
+const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
+const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+const VERSED_MARK='<path d="M15 12.5c-3-2-7-2.5-11-1.5v13c4-1 8-.5 11 1.5c3-2 7-2.5 11-1.5V11c-4-1-8-.5-11 1.5Z" fill="#f3e9d2"/><path d="M15 12.5V26" stroke="#14112a" stroke-width="1.6"/><path d="M15 2.5c2.6 2.8 3 5 1.6 6.6c-.6.7-1 .9-1.6.9s-1-.2-1.6-.9C12 7.5 12.4 5.3 15 2.5Z" fill="#e8b54a"/>';
+const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+const SOON_MARK='<circle cx="15" cy="15" r="12" fill="none" stroke="#8a8fb0" stroke-width="3" stroke-dasharray="4 4"/><text x="15" y="21" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#8a8fb0">?</text>';
+
+const GAMES=[
+ {name:'Search Party',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
+  screen:'#14110f',body:'#ffc629',btn:'#2f49ff',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
+  facts:'Monthly search interest since 2004. Data source: Google Trends.',
+  modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
+   ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
+ {name:'Yearth',tagline:'Five quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
+  screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
+  facts:'Countries, years and history from World Bank data',
+  modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
+   ['Era Stack','#0f7f6f','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
+   ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
+   ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
+   ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>']]},
+ {name:'Stock Jock',tagline:'Six months of Nasdaq in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+  screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
+  facts:'The 100 biggest Nasdaq companies, from free SEC filings, refreshed nightly',
+  modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
+   ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+   ['Bad Print','#7a3fd0','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>']]},
+ {name:'Versed',tagline:'A theology quiz for people who\'ve read the books',url:'https://claude.ai/artifact/QB3XRCuR5QD4FB1eJuFGYn',
+  screen:'#14112a',body:'#3a2f6e',btn:'#8f6214',tile:'#14112a',word:'#f3e9d2',mark:VERSED_MARK,
+  facts:'206 cited questions from scripture, myth and old chronicles. Take on the computer in a quiz duel, or see how deep you can go.',
+  modes:[['Quiz Duel','#c23a3a','<rect x="6" y="14" width="34" height="48" rx="6" fill="#f3e9d2" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14112a" transform="rotate(10 47 34)"/><circle cx="47" cy="34" r="7" fill="#e8b54a"/>'],
+   ['Descent','#3a2f6e','<path d="M8 14h16v14h16v14h16v14h8" stroke="#f3e9d2" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="18" r="7" fill="#e8b54a"/>']]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=STUDIO+'!';
+document.querySelectorAll('.studio').forEach(e=>e.textContent=STUDIO);
+/* The logo ends with an exclamation mark whose dot is the same sunshine knob as the k. */
+const BANG='<svg class="bang" viewBox="0 0 10 30" aria-hidden="true"><path d="M1 1h8l-1.3 18.5H2.3z" fill="currentColor"/><circle cx="5" cy="25.6" r="3.6" fill="#ffc629" stroke="currentColor" stroke-width="1.4"/></svg>';
+/* Any word ending in k gets the crank-handle k; the logo ends with the knob exclamation mark. */
+const wordmark=STUDIO.split(' ').map(w=>/k$/i.test(w)?esc(w.slice(0,-1))+K_GLYPH:esc(w)).join('<span class="sp"></span>');
+document.querySelectorAll('.word').forEach(e=>{e.innerHTML=wordmark+BANG;e.parentNode.setAttribute('aria-label',STUDIO+'!'+(e.closest('footer')?', back to top':', home'))});
+
+/* Two-word names stack on two lines so the logo stays big. */
+const lines=n=>n.includes(' ')?n.split(' '):[n];
+const logo=g=>{const L=lines(g.name);if(L.length<2)return `<svg viewBox="0 0 ${Math.max(150,Math.round(44+g.name.length*17.5))} 34" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,2)">${g.mark}</g><text x="38" y="28" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}">${esc(g.name)}</text></svg>`;
+  const w=Math.round(44+Math.max(...L.map(l=>l.length))*17.5);
+  return `<svg class="two" viewBox="0 0 ${w} 62" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,16)">${g.mark}</g><text font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}"><tspan x="38" y="26">${esc(L[0])}</tspan><tspan x="38" y="56">${esc(L.slice(1).join(' '))}</tspan></text></svg>`};
+
+/* Arcade cabinets: side panel (shadow plane), front, light edge, screen, control deck, base. */
+const cab=(g,i)=>{
+  const x=45+i*300, live=!g.soon;
+  const scr=live?`${lines(g.name).length>1?`<g transform="translate(${x+94} 76) scale(1.1)">${g.mark}</g><text text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="21" fill="${g.word}"><tspan x="${x+110}" y="132">${esc(lines(g.name)[0])}</tspan><tspan x="${x+110}" y="155">${esc(lines(g.name).slice(1).join(' '))}</tspan></text>`:`<g transform="translate(${x+90} 80) scale(1.35)">${g.mark}</g><text x="${x+110}" y="150" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="24" fill="${g.word}">${esc(g.name)}</text>`}<text class="blink" x="${x+110}" y="180" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="13" fill="${g.word}" opacity=".85">PRESS PLAY</text>`
+    :`<text x="${x+110}" y="146" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#c9cbe0">Coming soon</text>`;
+  const sheet=g.soon?`<path d="M${x-6} 60 Q${x+110} 40 ${x+226} 60 L${x+236} 300 Q${x+180} 312 ${x+150} 300 Q${x+110} 316 ${x+70} 300 Q${x+30} 312 ${x-16} 300Z" fill="#ffffff" opacity=".22"/>`:'';
+  const inner=`<g class="cab">
+   <ellipse cx="${x+118}" cy="338" rx="128" ry="12" fill="#000" opacity=".18"/>
+   <path d="M${x+220} 36 l24 10 v284 l-24 -6z" fill="${g.body}" style="filter:brightness(.62)"/>
+   <path d="M${x} 36 h220 v288 h-220z" fill="${g.body}"/>
+   <path d="M${x} 36 h220 v8 h-220z" fill="#fff" opacity=".28"/>
+   <rect x="${x+14}" y="6" width="192" height="34" rx="8" fill="#14110f"/>
+   <text x="${x+110}" y="29" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#ffc629">${live?esc(g.name.toUpperCase()):'SOON'}</text>
+   <rect x="${x+16}" y="62" width="188" height="140" rx="12" fill="#14110f"/>
+   <rect x="${x+24}" y="70" width="172" height="124" rx="8" fill="${g.tile||g.screen}"/>
+   ${scr}
+   <path d="M${x-8} 218 h236 l-14 34 h-208z" fill="#14110f"/>
+   <circle cx="${x+50}" cy="232" r="9" fill="#ff5a36"/><circle cx="${x+80}" cy="236" r="9" fill="#ffc629"/>
+   <rect x="${x+140}" y="226" width="8" height="18" rx="4" fill="#ddd"/><circle cx="${x+144}" cy="224" r="8" fill="#ff5a36"/>
+   <rect x="${x+86}" y="268" width="48" height="30" rx="5" fill="#14110f" opacity=".55"/>
+   <rect x="${x+106}" y="274" width="8" height="18" rx="2" fill="#ffc629"/>
+   ${sheet}</g>`;
+  return live?`<a class="cabwrap" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)}">${inner}</a>`:`<g aria-hidden="true">${inner}</g>`;
+};
+document.getElementById('hall').innerHTML=
+  `<rect x="0" y="330" width="1240" height="30" fill="#000" opacity=".12"/>`+GAMES.map(cab).join('');
+
+document.getElementById('cards').innerHTML=GAMES.map(g=>`
+ <article class="card${g.soon?' soon':''}">
+  <div class="tile" style="--tile:${esc(g.tile||'')}">${g.soon?`<svg viewBox="0 0 170 34" role="img" aria-label="Logo still to come"><g transform="translate(0,2)">${g.mark}</g><text x="38" y="24" font-family="Montserrat,sans-serif" font-weight="800" font-size="17" fill="#8a8fb0">Coming soon</text></svg>`:logo(g)}</div>
+  <div class="body">
+   <h3 class="tag">${esc(g.tagline)}</h3>
+   ${g.modes.length?`<ul class="chips" aria-label="${g.modes.length} mini-games">${g.modes.map(m=>`<li><svg viewBox="0 0 72 72" style="background:${esc(m[1])}" aria-hidden="true">${m[2]}</svg>${esc(m[0])}</li>`).join('')}</ul>`:''}
+   <p class="facts">${esc(g.facts)}</p>
+   ${g.soon?'<span class="pill">In the works</span>':`<a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)}">Play</a>`}
+  </div>
+ </article>`).join('');
+/* All games list. Each mini-game opens straight into its game via the game's #id route.
+   PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
+   rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Bad Print':'badprint','Quiz Duel':'quizduel','Descent':'descent'};
+const PLAYS={};
+const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
+const ranked=Object.keys(PLAYS).length>0;
+if(ranked){all.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0));document.getElementById('allnote').textContent='Most played first. The order updates every night at midnight.'}
+document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><span class="n">${ranked?i+1:""}</span><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span><b>${esc(m.n)}</b><small>${esc(m.g)}</small></span><span class="go">Play</span></a></li>`).join('');
+
+const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
+fbf.addEventListener('submit',ev=>{ev.preventDefault();
+  const g=document.getElementById('fbg').value,t=document.getElementById('fbt').value,m=document.getElementById('fbm').value.trim();
+  if(!m){fbo.textContent='Write a few words first, then hit send.';return}
+  if(!FEEDBACK_EMAIL){fbo.textContent='Thanks! Our feedback inbox opens very soon. Please check back then.';return}
+  const href='mailto:'+FEEDBACK_EMAIL+'?subject='+encodeURIComponent(t+': '+g)+'&body='+encodeURIComponent(m);
+  fbo.innerHTML='Opening your email app. If nothing happens, email us at <code>'+esc(FEEDBACK_EMAIL)+'</code>.';
+  location.href=href;});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+rank_by_market_cap,ticker,tickers,cik,name,sec_name,market_cap_usd,market_cap_as_of,sic,industry,state_of_incorporation,fiscal_year_end_mmdd,filer_category
+1,GOOGL,GOOGL;GOOG,1652044,Alphabet Inc. Class A Common Stock,Alphabet Inc.,7145395740000.0,2026-12-02,7370,"Services-Computer Programming, Data Processing, Etc.",DE,1231,Large accelerated filer
+2,AAPL,AAPL,320193,Apple Inc. Common Stock,Apple Inc.,5115547499948.0,2026-12-02,3571,Electronic Computers,CA,0925,Large accelerated filer
+3,NVDA,NVDA,1045810,NVIDIA Corporation Common Stock,NVIDIA CORP,3691122260000.0,2026-12-02,3674,Semiconductors & Related Devices,DE,0131,Large accelerated filer
+4,MSFT,MSFT,789019,Microsoft Corporation Common Stock,MICROSOFT CORP,3523674361084.0,2026-12-02,7372,Services-Prepackaged Software,WA,0630,Large accelerated filer
+5,AMZN,AMZN,1018724,"Amazon.com, Inc. Common Stock",AMAZON COM INC,2827797864094.0,2026-12-02,5961,Retail-Catalog & Mail-Order Houses,DE,1231,Large accelerated filer
+6,SPCX,SPCX,1181412,Space Exploration Technologies Corp. Class A Common Stock,SPACE EXPLORATION TECHNOLOGIES CORP,1898632706518.0,2026-12-02,7370,"Services-Computer Programming, Data Processing, Etc.",TX,1231,Non-accelerated filer
+7,TSLA,TSLA,1318605,"Tesla, Inc. Common Stock","Tesla, Inc.",1685761931639.0,2026-12-02,3711,Motor Vehicles & Passenger Car Bodies,TX,1231,Large accelerated filer
+8,META,META,1326801,"Meta Platforms, Inc. Class A Common Stock","Meta Platforms, Inc.",1640084387925.0,2026-12-02,7370,"Services-Computer Programming, Data Processing, Etc.",DE,1231,Large accelerated filer
+9,AVGO,AVGO,1730168,Broadcom Inc. Common Stock,Broadcom Inc.,1636137768079.0,2026-12-02,3674,Semiconductors & Related Devices,,1101,Large accelerated filer
+10,WMT,WMT,104169,Walmart Inc. Common Stock,Walmart Inc.,1008535918559.0,2026-12-02,5331,Retail-Variety Stores,DE,0131,Large accelerated filer
+11,MU,MU,723125,"Micron Technology, Inc. Common Stock",MICRON TECHNOLOGY INC,830078436422.0,2026-12-02,3674,Semiconductors & Related Devices,DE,0902,Large accelerated filer
+12,AMD,AMD,2488,"Advanced Micro Devices, Inc. Common Stock",ADVANCED MICRO DEVICES INC,770386399786.0,2026-12-02,3674,Semiconductors & Related Devices,DE,1226,Large accelerated filer
+13,ASML,ASML,937966,ASML Holding N.V. New York Registry Shares,ASML HOLDING NV,507949610515.0,2026-12-02,3559,"Special Industry Machinery, NEC",,1231,Large accelerated filer
+14,COST,COST,909832,Costco Wholesale Corporation Common Stock,COSTCO WHOLESALE CORP /NEW,483551608216.0,2026-12-02,5331,Retail-Variety Stores,WA,0830,Large accelerated filer
+15,PLTR,PLTR,1321655,Palantir Technologies Inc. Class A Common Stock,Palantir Technologies Inc.,438168320396.0,2026-12-02,7372,Services-Prepackaged Software,,1231,Large accelerated filer
+16,CSCO,CSCO,858877,"Cisco Systems, Inc. Common Stock (DE)","CISCO SYSTEMS, INC.",401104678240.0,2026-12-02,3576,Computer Communications Equipment,DE,0731,Large accelerated filer
+17,PANW,PANW,1327567,"Palo Alto Networks, Inc. Common Stock",Palo Alto Networks Inc,330785005000.0,2026-12-02,3577,"Computer Peripheral Equipment, NEC",DE,0731,Large accelerated filer
+18,INTC,INTC,50863,Intel Corporation Common Stock,INTEL CORP,326713050000.0,2026-12-02,3674,Semiconductors & Related Devices,DE,1226,Large accelerated filer
+19,AMAT,AMAT,6951,"Applied Materials, Inc. Common Stock",APPLIED MATERIALS INC /DE,265160745642.0,2026-12-02,3674,Semiconductors & Related Devices,DC,1026,Large accelerated filer
+20,TXN,TXN,97476,Texas Instruments Incorporated Common Stock,TEXAS INSTRUMENTS INC,262782067475.0,2026-12-02,3674,Semiconductors & Related Devices,DE,1231,Large accelerated filer
+21,AMGN,AMGN,318154,Amgen Inc. Common Stock,AMGEN INC,260562473848.0,2026-12-02,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,Large accelerated filer
+22,LRCX,LRCX,707549,Lam Research Corporation Common Stock,LAM RESEARCH CORP,252469950810.0,2026-12-02,3559,"Special Industry Machinery, NEC",DE,0627,Large accelerated filer
+23,NFLX,NFLX,1065280,"Netflix, Inc. Common Stock",NETFLIX INC,247159756102.0,2026-12-02,7841,Services-Video Tape Rental,DE,1231,Large accelerated filer
+24,CRWD,CRWD,1535527,"CrowdStrike Holdings, Inc. Class A Common Stock","CrowdStrike Holdings, Inc.",243437204225.0,2026-12-02,7372,Services-Prepackaged Software,DE,0131,Large accelerated filer
+25,LIN,LIN,1707925,Linde plc Ordinary Shares,LINDE PLC,240064089715.0,2026-12-02,2810,Industrial Inorganic Chemicals,L2,1231,Large accelerated filer
+26,GILD,GILD,882095,"Gilead Sciences, Inc. Common Stock","GILEAD SCIENCES, INC.",216414281371.0,2026-12-02,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,Large accelerated filer
+27,PEP,PEP,77476,"PepsiCo, Inc. Common Stock",PEPSICO INC,196209449814.0,2026-12-02,2080,Beverages,NC,1226,Large accelerated filer
+28,KLAC,KLAC,319201,KLA Corporation Common Stock,KLA CORP,193489921598.0,2026-12-02,3827,Optical Instruments & Lenses,DE,0630,Large accelerated filer
+29,ARM,ARM,1973239,Arm Holdings plc American Depositary Shares,ARM HOLDINGS PLC /UK,186614010096.0,2026-12-02,3674,Semiconductors & Related Devices,X0,0331,Large accelerated filer
+30,TMUS,TMUS,1283699,"T-Mobile US, Inc. Common Stock","T-Mobile US, Inc.",184610023674.0,2026-12-02,4812,Radiotelephone Communications,DE,1231,Large accelerated filer
+31,SHOP,SHOP,1594805,Shopify Inc. Class A Subordinate Voting Shares,SHOPIFY INC.,183239330312.0,2026-12-02,7372,Services-Prepackaged Software,Z4,1231,Large accelerated filer
+32,QCOM,QCOM,804328,QUALCOMM Incorporated Common Stock,QUALCOMM INC/DE,179968650000.0,2026-12-02,3663,Radio & Tv Broadcasting & Communications Equipment,DE,0927,Large accelerated filer
+33,ADI,ADI,6281,"Analog Devices, Inc. Common Stock",ANALOG DEVICES INC,172561644412.0,2026-12-02,3674,Semiconductors & Related Devices,MA,1031,Large accelerated filer
+34,ISRG,ISRG,1035267,"Intuitive Surgical, Inc. Common Stock",INTUITIVE SURGICAL INC,145309580148.0,2026-12-02,3842,"Orthopedic, Prosthetic & Surgical Appliances & Supplies",DE,1231,Large accelerated filer
+35,APP,APP,1751008,Applovin Corporation Class A Common Stock,AppLovin Corp,140228752060.0,2026-12-02,7370,"Services-Computer Programming, Data Processing, Etc.",DE,1231,Large accelerated filer
+36,VRTX,VRTX,875320,Vertex Pharmaceuticals Incorporated Common Stock,VERTEX PHARMACEUTICALS INC / MA,135689560060.0,2026-12-02,2834,Pharmaceutical Preparations,MA,1231,Large accelerated filer
+37,STX,STX,1137789,Seagate Technology Holdings PLC Ordinary Shares (Ireland),Seagate Technology Holdings plc,135278065923.0,2026-12-02,3572,Computer Storage Devices,,0627,Large accelerated filer
+38,MRVL,MRVL,1835632,"Marvell Technology, Inc. Common Stock","Marvell Technology, Inc.",134319502955.0,2026-12-02,3674,Semiconductors & Related Devices,DE,0130,Large accelerated filer
+39,SBUX,SBUX,829224,Starbucks Corporation Common Stock,STARBUCKS CORP,126716414500.0,2026-12-02,5810,Retail-Eating & Drinking Places,WA,0928,Large accelerated filer
+40,ADP,ADP,8670,"Automatic Data Processing, Inc. Common Stock",AUTOMATIC DATA PROCESSING INC,124933465039.0,2026-12-02,7374,Services-Computer Processing & Data Preparation,DE,0630,Large accelerated filer
+41,PDD,PDD,1737806,PDD Holdings Inc. American Depositary Shares,PDD Holdings Inc.,124269628115.0,2026-12-02,7389,"Services-Business Services, NEC",E9,1231,Large accelerated filer
+42,WDC,WDC,106040,Western Digital Corporation Common Stock,WESTERN DIGITAL CORP,123659563530.0,2026-12-02,3572,Computer Storage Devices,DE,0703,Large accelerated filer
+43,SNDK,SNDK,2023554,Sandisk Corporation Common Stock,Sandisk Corp,116029267307.0,2026-12-02,3572,Computer Storage Devices,DE,0702,Large accelerated filer
+44,BKNG,BKNG,1075531,Booking Holdings Inc. Common Stock,Booking Holdings Inc.,113243390403.0,2026-12-02,4700,Transportation Services,DE,1231,Large accelerated filer
+45,MAR,MAR,1048286,Marriott International Class A Common Stock,MARRIOTT INTERNATIONAL INC /MD/,109972402827.0,2026-12-02,7011,Hotels & Motels,DE,1231,Large accelerated filer
+46,ABNB,ABNB,1559720,"Airbnb, Inc. Class A Common Stock","Airbnb, Inc.",108912697058.0,2026-12-02,7340,Services-To Dwellings & Other Buildings,DE,1231,Large accelerated filer
+47,FTNT,FTNT,1262039,"Fortinet, Inc. Common Stock","Fortinet, Inc.",108211724203.0,2026-12-02,3577,"Computer Peripheral Equipment, NEC",DE,1231,Large accelerated filer
+48,REGN,REGN,872589,"Regeneron Pharmaceuticals, Inc. Common Stock","REGENERON PHARMACEUTICALS, INC.",103628892753.0,2026-12-02,2834,Pharmaceutical Preparations,NY,1231,Large accelerated filer
+49,MRNA,MRNA,1682852,"Moderna, Inc. Common Stock","Moderna, Inc.",101015649514.0,2026-12-02,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,Large accelerated filer
+50,CSX,CSX,277948,CSX Corporation Common Stock,CSX CORP,96575632222.0,2026-12-02,4011,"Railroads, Line-Haul Operating",VA,1231,Large accelerated filer
+51,CEG,CEG,1868275,Constellation Energy Corporation Common Stock ,Constellation Energy Corp,91998365072.0,2026-12-02,4911,Electric Services,PA,1231,Large accelerated filer
+52,CMCSA,CMCSA,1166691,Comcast Corporation Class A Common Stock,COMCAST CORP,89893725371.0,2026-12-02,4841,Cable & Other Pay Television Services,PA,1231,Large accelerated filer
+53,CTAS,CTAS,723254,Cintas Corporation Common Stock,CINTAS CORP,88563628743.0,2026-12-02,2320,"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",WA,0531,Large accelerated filer
+54,ADBE,ADBE,796343,Adobe Inc. Common Stock,ADOBE INC.,86933658000.0,2026-12-02,7372,Services-Prepackaged Software,DE,1127,Large accelerated filer
+55,MNST,MNST,865752,Monster Beverage Corporation,Monster Beverage Corp,85641146588.0,2026-12-02,2086,Bottled & Canned Soft Drinks & Carbonated Waters,,1231,Large accelerated filer
+56,MDLZ,MDLZ,1103982,"Mondelez International, Inc. Class A Common Stock","Mondelez International, Inc.",84880792504.0,2026-12-02,2000,Food and Kindred Products,IL,1231,Large accelerated filer
+57,CDNS,CDNS,813672,"Cadence Design Systems, Inc. Common Stock",CADENCE DESIGN SYSTEMS INC,83896866830.0,2026-12-02,7372,Services-Prepackaged Software,DE,1231,Large accelerated filer
+58,SNPS,SNPS,883241,"Synopsys, Inc. Common Stock",SYNOPSYS INC,81872924271.0,2026-12-02,7372,Services-Prepackaged Software,DE,1031,Large accelerated filer
+59,MELI,MELI,1099590,"MercadoLibre, Inc. Common Stock",MERCADOLIBRE INC,77771936076.0,2026-12-02,7389,"Services-Business Services, NEC",,1231,Large accelerated filer
+60,DASH,DASH,1792789,"DoorDash, Inc. Class A Common Stock","DoorDash, Inc.",76369973901.0,2026-12-02,7389,"Services-Business Services, NEC",NV,1231,Large accelerated filer
+61,ORLY,ORLY,898173,"O'Reilly Automotive, Inc. Common Stock",O REILLY AUTOMOTIVE INC,75143865590.0,2026-12-02,5531,Retail-Auto & Home Supply Stores,,1231,Large accelerated filer
+62,HON,HON,773840,Honeywell International Inc. Common Stock,HONEYWELL INTERNATIONAL INC,75019047164.0,2026-12-02,3724,Aircraft Engines & Engine Parts,DE,1231,Large accelerated filer
+63,INTU,INTU,896878,Intuit Inc. Common Stock,INTUIT INC.,72439115625.0,2026-12-02,7372,Services-Prepackaged Software,DE,0731,Large accelerated filer
+64,AEP,AEP,4904,"American Electric Power Company, Inc. Common Stock",AMERICAN ELECTRIC POWER CO INC,71066131328.0,2026-12-02,4911,Electric Services,NY,1231,Large accelerated filer
+65,MPWR,MPWR,1280452,"Monolithic Power Systems, Inc. Common Stock","MONOLITHIC POWER SYSTEMS, INC.",67544167680.0,2026-12-02,3674,Semiconductors & Related Devices,DE,1231,Large accelerated filer
+66,DDOG,DDOG,1561550,"Datadog, Inc. Class A Common Stock","Datadog, Inc.",67224316666.0,2026-12-02,7372,Services-Prepackaged Software,NV,1231,Large accelerated filer
+67,NXPI,NXPI,1413447,NXP Semiconductors N.V. Common Stock,NXP Semiconductors N.V.,67083902756.0,2026-12-02,3674,Semiconductors & Related Devices,,1231,Large accelerated filer
+68,ROST,ROST,745732,"Ross Stores, Inc. Common Stock","ROSS STORES, INC.",66810423425.0,2026-12-02,5651,Retail-Family Clothing Stores,DE,0201,Large accelerated filer
+69,FAST,FAST,815556,Fastenal Company Common Stock,FASTENAL CO,61237216922.0,2026-12-02,5200,"Retail-Building Materials, Hardware, Garden Supply",MN,1231,Large accelerated filer
+70,PCAR,PCAR,75362,PACCAR Inc. Common Stock,PACCAR INC,57965604196.0,2026-12-02,3711,Motor Vehicles & Passenger Car Bodies,DE,1231,Large accelerated filer
+71,IDXX,IDXX,874716,"IDEXX Laboratories, Inc. Common Stock",IDEXX LABORATORIES INC /DE,56937257990.0,2026-12-02,2835,In Vitro & In Vivo Diagnostic Substances,DE,1231,Large accelerated filer
+72,CCEP,CCEP,1650107,Coca-Cola Europacific Partners plc Ordinary Shares,COCA-COLA EUROPACIFIC PARTNERS plc,53706121824.0,2026-12-02,2086,Bottled & Canned Soft Drinks & Carbonated Waters,X0,1231,Large accelerated filer
+73,HONA,HONA,2089271,Honeywell Aerospace Inc. Common Stock ,Honeywell Aerospace Inc.,53353287680.0,2026-12-02,3724,Aircraft Engines & Engine Parts,DE,1231,Non-accelerated filer
+74,LITE,LITE,1633978,Lumentum Holdings Inc. Common Stock,Lumentum Holdings Inc.,53101856900.0,2026-12-02,3669,"Communications Equipment, NEC",DE,0627,Large accelerated filer
+75,XEL,XEL,72903,Xcel Energy Inc. Common Stock,XCEL ENERGY INC,52851942048.0,2026-12-02,4931,Electric & Other Services Combined,MN,1231,Large accelerated filer
+76,FANG,FANG,1539838,"Diamondback Energy, Inc. Common Stock","Diamondback Energy, Inc.",52730617647.0,2026-12-02,1311,Crude Petroleum & Natural Gas,DE,1231,Large accelerated filer
+77,ADSK,ADSK,769397,"Autodesk, Inc. Common Stock","Autodesk, Inc.",51781600000.0,2026-12-02,7372,Services-Prepackaged Software,DE,0131,Large accelerated filer
+78,KDP,KDP,1418135,Keurig Dr Pepper Inc. Common Stock,Keurig Dr Pepper Inc.,50223496298.0,2026-12-02,2080,Beverages,DE,1231,Large accelerated filer
+79,PYPL,PYPL,1633917,"PayPal Holdings, Inc. Common Stock","PayPal Holdings, Inc.",49486468103.0,2026-12-02,7389,"Services-Business Services, NEC",,1231,Large accelerated filer
+80,BKR,BKR,1701605,Baker Hughes Company Class A Common Stock,Baker Hughes Co,49117661275.0,2026-12-02,3533,Oil & Gas Field Machinery & Equipment,DE,1231,Large accelerated filer
+81,ROP,ROP,882835,"Roper Technologies, Inc. Common Stock",ROPER TECHNOLOGIES INC,48336709902.0,2026-12-02,3823,"Industrial Instruments For Measurement, Display, and Control",DE,1231,Large accelerated filer
+82,EXC,EXC,1109357,Exelon Corporation Common Stock,EXELON CORP,47863971728.0,2026-12-02,4931,Electric & Other Services Combined,PA,1231,Large accelerated filer
+83,TRI,TRI,1075124,Thomson Reuters Corporation Common Shares,THOMSON REUTERS CORP /CAN/,47472414895.0,2026-12-02,2741,Miscellaneous Publishing,A6,1231,
+84,TTWO,TTWO,946581,"Take-Two Interactive Software, Inc. Common Stock",TAKE TWO INTERACTIVE SOFTWARE INC,45321577242.0,2026-12-02,7372,Services-Prepackaged Software,DE,0331,Large accelerated filer
+85,FER,FER,1468522,Ferrovial N.V. Ordinary Shares,Ferrovial N.V.,45149571227.0,2026-12-02,1600,Heavy Construction Other Than Bldg Const - Contractors,P7,1231,Large accelerated filer
+86,WDAY,WDAY,1327811,"Workday, Inc. Class A Common Stock","Workday, Inc.",41651190000.0,2026-12-02,7374,Services-Computer Processing & Data Preparation,DE,0131,Large accelerated filer
+87,PAYX,PAYX,723531,"Paychex, Inc. Common Stock",PAYCHEX INC,41364930963.0,2026-12-02,8700,"Services-Engineering, Accounting, Research, Management",DE,0531,Large accelerated filer
+88,TER,TER,97210,"Teradyne, Inc. Common Stock","TERADYNE, INC",38136592927.0,2026-12-02,3825,Instruments For Meas & Testing of  Electricity & Elec Signals,MA,1231,Large accelerated filer
+89,ODFL,ODFL,878927,"Old Dominion Freight Line, Inc. Common Stock","OLD DOMINION FREIGHT LINE, INC.",38079261531.0,2026-12-02,4213,Trucking (No Local),VA,1231,Large accelerated filer
+90,GEHC,GEHC,1932393,GE HealthCare Technologies Inc. Common Stock ,GE HealthCare Technologies Inc.,38067744681.0,2026-12-02,3844,X-Ray Apparatus & Tubes & Related Irradiation Apparatus,DE,1231,Large accelerated filer
+91,RKLB,RKLB,1819994,Rocket Lab Corporation Common Stock,Rocket Lab Corp,37187731426.0,2026-12-02,3760,Guided Missiles & Space Vehicles & Parts,,1231,Large accelerated filer
+92,ALAB,ALAB,1736297,"Astera Labs, Inc. Common Stock","Astera Labs, Inc.",36414097506.0,2026-12-02,3674,Semiconductors & Related Devices,DE,1231,Large accelerated filer
+93,MSTR,MSTR,1050446,Strategy Inc Common Stock Class A,Strategy Inc,35794552943.0,2026-12-02,6199,Finance Services,DE,1231,Large accelerated filer
+94,MCHP,MCHP,827054,Microchip Technology Incorporated Common Stock,MICROCHIP TECHNOLOGY INC,34057514578.0,2026-12-02,3674,Semiconductors & Related Devices,DE,0331,Large accelerated filer
+95,DXCM,DXCM,1093557,"DexCom, Inc. Common Stock",DEXCOM INC,31967488279.0,2026-12-02,3841,Surgical & Medical Instruments & Apparatus,DE,1231,Large accelerated filer
+96,NBIS,NBIS,1513845,Nebius Group N.V. Class A Ordinary Shares,Nebius Group N.V.,30250843227.0,2026-12-02,7370,"Services-Computer Programming, Data Processing, Etc.",P7,,Large accelerated filer
+97,CRWV,CRWV,1769628,"CoreWeave, Inc. Class A Common Stock","CoreWeave, Inc.",29313386912.0,2026-12-02,7372,Services-Prepackaged Software,DE,1231,Non-accelerated filer
+98,AXON,AXON,1069183,"Axon Enterprise, Inc. Common Stock","AXON ENTERPRISE, INC.",28511831871.0,2026-12-02,3480,"Ordnance & Accessories, (No Vehicles/Guided Missiles)",DE,1231,Large accelerated filer
+99,CPRT,CPRT,900075,"Copart, Inc. (DE) Common Stock",COPART INC,27823763711.0,2026-12-02,5500,Retail-Auto Dealers & Gasoline Stations,DE,0731,Large accelerated filer
+100,ALNY,ALNY,1178670,"Alnylam Pharmaceuticals, Inc. Common Stock","ALNYLAM PHARMACEUTICALS, INC.",22188098840.0,2026-12-02,2834,Pharmaceutical Preparations,,1231,Large accelerated filer
