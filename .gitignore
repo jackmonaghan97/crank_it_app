@@ -12,3 +12,7 @@ Thumbs.db
 desktop.ini
 # Local secrets
 .env
+
+# Build output (made by build.mjs)
+dist/
+.wrangler/

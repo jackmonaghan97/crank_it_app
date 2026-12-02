@@ -22,3 +22,13 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Deploy (Cloudflare)
+
+Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
+
+- puts the home page at `/` and each game at `/yearth/`, `/bullpit/`, `/search/` and `/versed/`
+- rewrites links to the games' claude.ai artifact versions to those paths. Add new games to `GAMES` and `LINKS` in `build.mjs`
+- leaves out the internal dashboard and the `data-tools` folders
+
+To check a build locally: `node build.mjs`, then `cd dist` and `python -m http.server 8000`.
