@@ -67,7 +67,7 @@ const localFonts = (html, f) => html
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
-const PAGES = ['/', '/yearth/', '/bullpit/', '/search/', '/privacy/']; // public pages listed in the sitemap (Versed is hidden for now)
+const PAGES = ['/', '/yearth/', '/bullpit/', '/search/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
 const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
 <meta property="og:url" content="${SITE}${pagePath(f)}">
@@ -102,4 +102,4 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
 }
 if (left.size) console.warn('Warning: claude.ai links with no site path (add them to LINKS in build.mjs):', [...left].join(', '));
 for (const path of Object.values(GAMES)) if (!existsSync(join(OUT, path, 'index.html'))) throw new Error(`missing ${path}/index.html`);
-console.log(`Built ${OUT}/: home + ${Object.values(GAMES).map(p => '/' + p + '/').join(', ')} + /privacy/, ads ${CLIENT ? 'on (' + CLIENT + ')' : 'off (no adsenseClient in site.config.json)'}`);
+console.log(`Built ${OUT}/: home + ${Object.values(GAMES).map(p => '/' + p + '/').join(', ')} + /privacy/, /terms/, /credits/, ads ${CLIENT ? 'on (' + CLIENT + ')' : 'off (no adsenseClient in site.config.json)'}`);
