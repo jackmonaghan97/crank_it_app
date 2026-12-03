@@ -66,7 +66,7 @@ const localFonts = (html, f) => html
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
-const PAGES = ['/', ...Object.values(GAMES).map(p => `/${p}/`), '/privacy/'];         // public pages, for the sitemap
+const PAGES = ['/', '/yearth/', '/bullpit/', '/search/', '/privacy/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
 const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
 <meta property="og:url" content="${SITE}${pagePath(f)}">
