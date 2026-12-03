@@ -9,7 +9,7 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
 | `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
 | `games/dashboard/` | Dashboard page |
-| `games/site/` | Site-wide pages copied to the site root: `/privacy/`, `/terms/` (terms of use) and `/credits/` (data sources and licences) |
+| `games/site/` | Site-wide pages and scripts copied to the site root: `/privacy/`, `/terms/` (terms of use), `/credits/` (data sources and licences) and `home.js` (the "Back to Crank it!" bar on every page but the home page, which asks before quitting a game in progress) |
 | `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
 | `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 

@@ -13,6 +13,7 @@
 // from site.config.json.
 // Search: with siteUrl in site.config.json, every page gets a canonical link, og:url and the share image (/share.png),
 // and dist/sitemap.xml lists the public pages. dist/robots.txt is always written (it names the sitemap once there is one).
+// Home bar: every page except the home page gets /home.js, a "Back to Crank it!" bar that asks before quitting mid-game.
 // Icons: every page gets the Crank it! tab icon (the word Crank from the logo) from the files in games/site/.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -91,7 +92,8 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   // games now open on the same site, so stop forcing a new tab for the internal links
   if (f === join(OUT, 'index.html')) s = s.replaceAll('target="_blank" rel="noopener"', '');
   if (f.endsWith('.html')) {
-    s = localFonts(s, f).replace('</head>', SEO_HEAD(f) + ICON_HEAD + '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
+    const HOME_BAR = f === join(OUT, 'index.html') ? '' : '<script src="/home.js" defer></script>\n'; // back-to-home bar on every page but home
+    s = localFonts(s, f).replace('</head>', SEO_HEAD(f) + ICON_HEAD + '<script src="/legal.js" defer></script>\n' + HOME_BAR + ADS_HEAD + '</head>');
     for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
     if (FEEDBACK && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(FEEDBACK)};`); // home page feedback form
   }
