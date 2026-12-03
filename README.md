@@ -9,7 +9,7 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
 | `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
 | `games/dashboard/` | Dashboard page |
-| `games/site/` | Site-wide pages copied to the site root, such as `/privacy/` |
+| `games/site/` | Site-wide pages copied to the site root: `/privacy/`, `/terms/` (terms of use) and `/credits/` (data sources and licences) |
 | `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
 | `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 
@@ -55,3 +55,9 @@ Local copies and the claude.ai artifact versions never load ads.
 Each page's `<title>` and `<meta name="description">` (in its own `index.html`) are what Google shows in results, and the `og:` tags are what WhatsApp, iMessage, X and others show when someone shares a link. Keep titles under about 60 characters and descriptions under about 155.
 
 Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap. Once live, submit the sitemap in Google Search Console.
+
+## Credits and terms
+
+- `/credits/` (`games/site/credits/index.html`) lists every data source and font with its licence. When a game gets a new data source, add it there as well as on the game page.
+- `/terms/` (`games/site/terms/index.html`) is the short terms of use. Like the privacy page, `{{OWNER}}` and `{{CONTACT}}` are filled in from `site.config.json` by the build.
+- `legal.js` adds Terms of use, Credits, Privacy policy and Cookie settings links to every page.

@@ -10,7 +10,7 @@ BP.G.badprint = function (app) {
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
   /* fact types. easy = relatable for people who don't follow every company */
   const F = {
-    ceo: { cat: () => 'Run by', easy: 1, has: c => c.ceo, real: c => c.ceo, fake: c => pickOther(BP.CO.map(o => o.ceo), c.ceo), txt: v => v, src: 'Company leadership, mid-2026' },
+    ceo: { cat: () => 'Run by', easy: 1, has: c => c.ceo, real: c => c.ceo, fake: c => pickOther(BP.CO.map(o => o.ceo), c.ceo), txt: v => v, src: 'Company leadership, late 2026' },
     known: { cat: () => 'Famous for', easy: 1, has: c => c.known && c.known.length, real: c => list(c.known.slice(0, 2)), fake: c => pickOther(BP.CO.filter(o => o.sector !== c.sector && o.known && o.known.length).map(o => list(o.known.slice(0, 2))), list(c.known.slice(0, 2))), txt: v => v, src: 'Best-known products and brands' },
     mkt: { cat: () => 'Most of its money comes from', easy: 1, has: c => c.mkt, real: c => c.mkt, fake: c => pickOther(BP.CO.filter(o => o.sector !== c.sector).map(o => o.mkt), c.mkt), txt: v => v, src: 'Largest business line or market' },
     hq: { cat: () => 'Headquarters', easy: 1, has: c => c.city && c.hq, real: c => `${c.city}, ${c.hq}`, fake: c => pickOther(BP.CO.map(o => o.city && o.hq ? `${o.city}, ${o.hq}` : null), `${c.city}, ${c.hq}`), txt: v => v, src: 'Business address on SEC filings' },

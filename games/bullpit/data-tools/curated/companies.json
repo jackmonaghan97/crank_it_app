@@ -1,6 +1,6 @@
 {
- "_note": "Hand-written relatable facts for Bad Print, in our own words. ceo = chief executive as best known in mid-2026 (null where a recent change is uncertain); known = best-known products or brands; mkt = biggest business or market. Review before launch; CEOs change.",
- "AAPL": {"ceo": "Tim Cook", "known": ["iPhone", "Mac", "AirPods"], "mkt": "iPhone sales"},
+ "_note": "Hand-written relatable facts for Bad Print, in our own words. ceo = chief executive as best known in late 2026 (Apple and Adobe updated December 2026) (null where a recent change is uncertain); known = best-known products or brands; mkt = biggest business or market. Review before launch; CEOs change.",
+ "AAPL": {"ceo": "John Ternus", "known": ["iPhone", "Mac", "AirPods"], "mkt": "iPhone sales"},
  "NVDA": {"ceo": "Jensen Huang", "known": ["GeForce graphics cards", "data-center AI chips", "CUDA software"], "mkt": "data-center AI chips"},
  "MSFT": {"ceo": "Satya Nadella", "known": ["Windows", "Office", "Xbox", "Azure cloud"], "mkt": "cloud services"},
  "GOOGL": {"ceo": "Sundar Pichai", "known": ["Google Search", "YouTube", "Android"], "mkt": "search advertising"},
@@ -50,7 +50,7 @@
  "CSX": {"ceo": "Steve Angel", "known": ["freight trains in the eastern US"], "mkt": "rail freight"},
  "FTNT": {"ceo": "Ken Xie", "known": ["FortiGate firewalls"], "mkt": "cybersecurity subscriptions"},
  "MRNA": {"ceo": "Stéphane Bancel", "known": ["Spikevax COVID-19 vaccine", "mRNA medicines"], "mkt": "vaccines"},
- "ADBE": {"ceo": "Shantanu Narayen", "known": ["Photoshop", "Acrobat PDF", "Premiere Pro"], "mkt": "creative software subscriptions"},
+ "ADBE": {"ceo": "Anil Chakravarthy", "known": ["Photoshop", "Acrobat PDF", "Premiere Pro"], "mkt": "creative software subscriptions"},
  "CDNS": {"ceo": "Anirudh Devgan", "known": ["chip-design software"], "mkt": "chip-design software"},
  "INTU": {"ceo": "Sasan Goodarzi", "known": ["TurboTax", "QuickBooks", "Credit Karma", "Mailchimp"], "mkt": "small-business software"},
  "CTAS": {"ceo": "Todd Schneider", "known": ["work uniforms", "first-aid cabinets"], "mkt": "uniform rental"},

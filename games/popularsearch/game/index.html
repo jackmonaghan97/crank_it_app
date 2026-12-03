@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search Party: Google Trends higher or lower game | Crank it!</title>
-<meta name="description" content="Which was searched more? A free higher or lower game built on real Google Trends data since 2004. Guess the winner, then match each search to its curve.">
+<title>Search Party: search trends higher or lower game | Crank it!</title>
+<meta name="description" content="Which was searched more? A free higher or lower game built on real search data since 2004, from Google Trends. Guess the winner, then match each search to its curve.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crank it!">
-<meta property="og:title" content="Search Party: Google Trends higher or lower game | Crank it!">
-<meta property="og:description" content="Which was searched more? A free higher or lower game built on real Google Trends data since 2004. Guess the winner, then match each search to its curve.">
+<meta property="og:title" content="Search Party: search trends higher or lower game | Crank it!">
+<meta property="og:description" content="Which was searched more? A free higher or lower game built on real search data since 2004, from Google Trends. Guess the winner, then match each search to its curve.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@ function landing(app){
 function route(){
   const id=location.hash.slice(1),app=document.getElementById('app');
   document.getElementById('nav').innerHTML=PS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
-  if(PS.G[id]){document.title=PS.meta(id).t+' · Search Party';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Search Party: Google Trends higher or lower game | Crank it!';landing(app)}
+  if(PS.G[id]){document.title=PS.meta(id).t+' · Search Party';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Search Party: search trends higher or lower game | Crank it!';landing(app)}
   document.getElementById('foot').innerHTML=PS.foot();window.scrollTo(0,0);
 }
 PS.route=route;
