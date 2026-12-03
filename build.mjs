@@ -10,6 +10,7 @@
 // GDPR: every page gets /legal.js (privacy policy and cookie settings links); Google Fonts links are swapped for the
 // self-hosted copies in games/site/fonts/ so no page contacts Google for fonts; the privacy page gets owner and contact
 // from site.config.json.
+// Icons: every page gets the Crank it! tab icon (the crank k from the logo) from the files in games/site/.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -37,6 +38,12 @@ const ADS_HEAD = CLIENT ? `<meta name="google-adsense-account" content="${CLIENT
 <script>window.CRANK_ADS=${JSON.stringify({ client: CLIENT, slots: CONFIG.adSlots || {} })}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" crossorigin="anonymous"></script>
 ` : '';
+const ICON_HEAD = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ff5a36">
+`;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OWNER = (CONFIG.owner || '').trim(), EMAIL = (CONFIG.contactEmail || '').trim();
 if (!OWNER || !EMAIL) console.warn('Warning: site.config.json owner or contactEmail is empty; the privacy policy needs both for GDPR');
@@ -64,7 +71,7 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   // games now open on the same site, so stop forcing a new tab for the internal links
   if (f === join(OUT, 'index.html')) s = s.replaceAll('target="_blank" rel="noopener"', '');
   if (f.endsWith('.html')) {
-    s = localFonts(s, f).replace('</head>', '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
+    s = localFonts(s, f).replace('</head>', ICON_HEAD + '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
     for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
     if (EMAIL && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(EMAIL)};`); // feedback form sends to the contact address
   }
