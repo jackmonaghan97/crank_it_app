@@ -27,6 +27,7 @@
    Every finish also plays a 2-second celebration (confetti and light beams on a win or new best,
    a lighter shower otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
    in this game plus a different game on the site (ARCADE.SITE below: add new games there).
+   On the live site an ad sits under "Keep playing" (shared/ads.js; load it before this file).
    Returns {best, prevBest, newBest}. */
 (function () {
   const A = window.ARCADE = window.ARCADE || {};
@@ -187,6 +188,7 @@
       ${o.rank ? `<p class="ae-rank">${esc(o.rank)}</p>` : ''}
       <div class="ae-row"><button class="btn t" data-a="again">${win ? 'Play again' : 'Try again'}</button><button class="btn" data-a="share">Copy my result</button></div><p class="ae-copied"></p>
       ${nextBlock(o)}
+      <div data-a="ad"></div>
       ${o.rows ? `<table><thead><tr>${o.head.map((x, k) => `<th class="${k ? 'n' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r => `<tr>${r.map((c, k) => `<td class="${k ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</div>`;
     el.querySelector('[data-a=again]').onclick = o.again;
     el.querySelector('[data-a=share]').onclick = () => {
@@ -196,6 +198,7 @@
       try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
     };
     const again = el.querySelector('[data-a=again]'); if (again) again.focus({preventScroll: true});
+    if (A.ad) A.ad(el.querySelector('[data-a=ad]'), 'end'); /* shared/ads.js: an ad under "Keep playing", only on the live site */
     A.celebrate(win);
     return b;
   };
