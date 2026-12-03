@@ -39,7 +39,7 @@ Then open http://localhost:8000.
 
 Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
 
-- puts the home page at `/` and each game at `/yearth/`, `/bullpit/` and `/search/`
+- puts the home page at `/` and each game at `/yearth/`, `/bullpit/` and `/search-party/`
 - rewrites links to the games' claude.ai artifact versions to those paths. Add new games to `GAMES` and `LINKS` in `build.mjs`
 - leaves out the internal dashboard, the `data-tools` folders and `archive/`
 
