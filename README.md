@@ -15,6 +15,17 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 
 Each game folder's `OVERVIEW.md` describes it in more detail.
 
+## Daily puzzles, streaks and sharing
+
+Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Rewind, Stock Jock's Ghost Chart and Search Party's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
+
+- The puzzle is picked from the date, so everyone gets the same one on the same calendar date. It resets at each player's own midnight, like Wordle. Puzzle #1 was 3 Dec 2026.
+- One attempt a day: progress is saved after every answer (localStorage), so reloading carries on instead of restarting.
+- Streaks ("🔥 5 days in a row"), today's result and the best streak are saved in the player's browser only.
+- The end screen shows the emoji grid, the streak, a live countdown to the next puzzle, yesterday's answers with a fun fact, and "Share my result" (the phone's share sheet, or copy on a computer). Share text has no answers in it.
+- The home page shows "Today's daily puzzles" with one-tap buttons; each game's landing page and nav have a Daily entry, and other end screens point to today's daily until it's done.
+- How to play shows on the first visit to each mini-game only (remembered in `arcade_rules_seen`); after that a "How to play" button at the top opens it any time.
+
 ## Run locally
 
 ```
@@ -55,6 +66,8 @@ Local copies and the claude.ai artifact versions never load ads.
 Each page's `<title>` and `<meta name="description">` (in its own `index.html`) are what Google shows in results, and the `og:` tags are what WhatsApp, iMessage, X and others show when someone shares a link. Keep titles under about 60 characters and descriptions under about 155.
 
 Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap. Once live, submit the sitemap in Google Search Console.
+
+`games/site/googlecea050c845999dd8.html` is the Google Search Console ownership file (served at `/googlecea050c845999dd8.html`). Never delete or edit it, or Google stops treating the site as verified.
 
 ## Credits and terms
 

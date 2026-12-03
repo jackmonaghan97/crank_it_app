@@ -70,6 +70,16 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
 .list .go{font-weight:700;font-size:15px;white-space:nowrap}
 @media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
+.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;text-align:left}
+.daily h2{font:800 clamp(24px,3.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-align:center}
+.daily>p{margin:6px auto 16px;text-align:center}
+.daily .tm{font-variant-numeric:tabular-nums}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dgrid .dy{margin:0;flex-direction:column;align-items:stretch}
+.dgrid .dy .dt{flex:1 1 auto}
+.dgrid .dy .dg{text-align:center}
+.dgrid .dy.done{background:#fff;color:#14110f}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid .dy{flex-direction:row;align-items:center}.dgrid .dy .dt{flex:1 1 220px}}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
 .sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
@@ -84,6 +94,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .chips svg{width:22px;height:22px;border-radius:6px;padding:3px;flex:none}
 .facts{font-size:14px;color:var(--muted);margin:0}
 .play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 16px Montserrat,sans-serif;text-decoration:none;align-self:flex-start;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.acts .play{margin-top:0}.acts .more{font-weight:600;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
 .play:hover{filter:brightness(1.08)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
@@ -99,13 +110,18 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 <body>
 <header><div class="in">
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
-  <nav aria-label="Sections"><a href="#games">Play</a><a href="#all">Games</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
   <h1>Think you know stuff? Prove it.</h1>
   <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
   <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
+  <div class="daily" id="daily" hidden>
+    <h2>Today's daily puzzles</h2>
+    <p>The same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
   <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Arcade cabinets, one for each game"></svg></div>
 </section>
 
@@ -149,6 +165,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <p data-legal><a href="/terms/">Terms of use</a> · <a href="/credits/">Credits</a> · <a href="/privacy/">Privacy policy</a> · <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
 </div></footer>
 
+<script src="daily.js"></script>
 <script>
 {
 /* Studio name: change it here and every mention on the page follows.
@@ -166,12 +183,12 @@ const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="n
 const SOON_MARK='<circle cx="15" cy="15" r="12" fill="none" stroke="#8a8fb0" stroke-width="3" stroke-dasharray="4 4"/><text x="15" y="21" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#8a8fb0">?</text>';
 
 const GAMES=[
- {name:'Search Party',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
+ {name:'Search Party',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
   screen:'#14110f',body:'#ffc629',btn:'#2f49ff',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   facts:'Monthly search interest since 2004. Data source: Google Trends.',
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',tagline:'Five quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
+ {name:'Yearth',daily:'yearth',tagline:'Five quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   facts:'Countries, years and history from World Bank data',
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
@@ -179,7 +196,7 @@ const GAMES=[
    ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>']]},
- {name:'Stock Jock',tagline:'Six months of Nasdaq in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of Nasdaq in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
   facts:'The 100 biggest Nasdaq companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
@@ -237,7 +254,7 @@ document.getElementById('cards').innerHTML=GAMES.map(g=>`
    <h3 class="tag">${esc(g.tagline)}</h3>
    ${g.modes.length?`<ul class="chips" aria-label="${g.modes.length} mini-games">${g.modes.map(m=>`<li><svg viewBox="0 0 72 72" style="background:${esc(m[1])}" aria-hidden="true">${m[2]}</svg>${esc(m[0])}</li>`).join('')}</ul>`:''}
    <p class="facts">${esc(g.facts)}</p>
-   ${g.soon?'<span class="pill">In the works</span>':`<a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)}">Play</a>`}
+   ${g.soon?'<span class="pill">In the works</span>':`<span class="acts"><a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}${g.daily?'#daily':''}" target="_blank" rel="noopener" aria-label="Play today's ${esc(g.name)} puzzle">${g.daily?"Play today's puzzle":'Play'}</a><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">All ${g.modes.length} games</a></span>`}
   </div>
  </article>`).join('');
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
@@ -249,6 +266,11 @@ const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m
 const ranked=Object.keys(PLAYS).length>0;
 if(ranked){all.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0));document.getElementById('allnote').textContent='Most played first. The order updates every night at midnight.'}
 document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><span class="n">${ranked?i+1:""}</span><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span><b>${esc(m.n)}</b><small>${esc(m.g)}</small></span><span class="go">Play</span></a></li>`).join('');
+
+/* Today's daily puzzles (shared/daily.js, copied to /daily.js by the build): one tap straight into each game's #daily */
+if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
+  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
+  document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
 
 const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
 fbf.addEventListener('submit',ev=>{ev.preventDefault();

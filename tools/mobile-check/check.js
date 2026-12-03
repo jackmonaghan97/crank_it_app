@@ -34,6 +34,7 @@ async function monkey(page, shot, log) {
   let shotPlay = false;
   for (let i = 0; i < 200; i++) {
     if (await page.$('.ae')) break;
+    if (await page.$('.ar-dim .ar-go')) { await page.$eval('.ar-dim .ar-go', b => b.click()); await page.waitForTimeout(300); continue; }
     const cands = await page.$$('#app button:not([disabled]), #app [role=button], #app input[type=range], #app input[type=text], #app input[type=search], #app input:not([type])');
     const vis = [];
     for (const c of cands) if (await c.isVisible()) vis.push(c);
@@ -75,7 +76,8 @@ async function monkey(page, shot, log) {
         await page.goto(BASE + url + '#' + id); await page.waitForTimeout(400);
         const s2 = async tag => shot(`${id}-${tag}`);
         await s2('rules'); log.push(...(await page.evaluate(CHECK)).map(x => 'rules: ' + x));
-        const go = await page.$('.ar-go'); if (go) { await go.click(); await page.waitForTimeout(400); }
+        // close the rules screen / How to play popup (screenshot the popup first)
+        for (let k = 0; k < 3 && await page.$('.ar-go'); k++) { if (k === 0 && await page.$('.ar-dim')) { await s2('howto'); log.push(...(await page.evaluate(CHECK)).map(x => 'howto: ' + x)); } await page.$eval('.ar-go', b => b.click()); await page.waitForTimeout(400); }
         await monkey(page, s2, log);
         report[`${w} ${name}#${id}`] = log;
         await page.evaluate(() => localStorage.clear());
