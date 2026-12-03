@@ -1,0 +1,3 @@
+# Shelved games: send their old URLs to the home page (302, so we can bring them back later).
+/versed /  302
+/versed/* /  302
