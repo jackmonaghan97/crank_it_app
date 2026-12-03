@@ -45,6 +45,7 @@ const ICON_HEAD = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 `;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OWNER = (CONFIG.owner || '').trim(), EMAIL = (CONFIG.contactEmail || '').trim();
+const FEEDBACK = (CONFIG.feedbackEmail || '').trim() || EMAIL;
 if (!OWNER || !EMAIL) console.warn('Warning: site.config.json owner or contactEmail is empty; the privacy policy needs both for GDPR');
 const PRIVACY = {
   '{{OWNER}}': OWNER ? esc(OWNER) : 'the owner of Crank it!',
@@ -72,7 +73,7 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   if (f.endsWith('.html')) {
     s = localFonts(s, f).replace('</head>', ICON_HEAD + '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
     for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
-    if (EMAIL && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(EMAIL)};`); // feedback form sends to the contact address
+    if (FEEDBACK && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(FEEDBACK)};`); // home page feedback form
   }
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(`${f} still loads Google Fonts`);
   if (s !== before) writeFileSync(f, s);
