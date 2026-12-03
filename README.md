@@ -50,6 +50,12 @@ Local copies and the claude.ai artifact versions never load ads.
 - Fonts are self-hosted in `games/site/fonts/`; the build swaps out Google Fonts links and fails if any page still loads them. To add a font, put its CSS and files there and add it to `FONTS` in `build.mjs`.
 - The privacy policy is `games/site/privacy/index.html`. Its controller name and contact email come from `owner` and `contactEmail` in `site.config.json` `feedbackEmail` is where the home page feedback form sends (it falls back to `contactEmail`).
 
+## Google search and link previews
+
+Each page's `<title>` and `<meta name="description">` (in its own `index.html`) are what Google shows in results, and the `og:` tags are what WhatsApp, iMessage, X and others show when someone shares a link. Keep titles under about 60 characters and descriptions under about 155.
+
+Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap. Once live, submit the sitemap in Google Search Console.
+
 ## Credits and terms
 
 - `/credits/` (`games/site/credits/index.html`) lists every data source and font with its licence. When a game gets a new data source, add it there as well as on the game page.
