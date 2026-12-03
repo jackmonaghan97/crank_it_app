@@ -9,7 +9,7 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
 | `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
 | `games/dashboard/` | Dashboard page |
-| `games/site/` | Site-wide pages copied to the site root, such as `/privacy/` |
+| `games/site/` | Site-wide pages copied to the site root: `/privacy/`, `/terms/` (terms of use) and `/credits/` (data sources and licences) |
 | `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
 | `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 
@@ -49,3 +49,9 @@ Local copies and the claude.ai artifact versions never load ads.
 - Consent: AdSense's own consent message (Privacy & messaging > European regulations, set up in AdSense) asks EEA, UK and Swiss visitors before any ad cookies. `games/site/legal.js` adds "Privacy policy" and "Cookie settings" links to every page; Cookie settings reopens that message.
 - Fonts are self-hosted in `games/site/fonts/`; the build swaps out Google Fonts links and fails if any page still loads them. To add a font, put its CSS and files there and add it to `FONTS` in `build.mjs`.
 - The privacy policy is `games/site/privacy/index.html`. Its controller name and contact email come from `owner` and `contactEmail` in `site.config.json` `feedbackEmail` is where the home page feedback form sends (it falls back to `contactEmail`).
+
+## Credits and terms
+
+- `/credits/` (`games/site/credits/index.html`) lists every data source and font with its licence. When a game gets a new data source, add it there as well as on the game page.
+- `/terms/` (`games/site/terms/index.html`) is the short terms of use. Like the privacy page, `{{OWNER}}` and `{{CONTACT}}` are filled in from `site.config.json` by the build.
+- `legal.js` adds Terms of use, Credits, Privacy policy and Cookie settings links to every page.
