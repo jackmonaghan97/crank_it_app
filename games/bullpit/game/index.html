@@ -68,7 +68,8 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 35%,var(--bg))}
 .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;opacity:.95;align-items:center}
-.dots{display:flex;gap:6px}.dots span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}
+/* progress bar: one segment per round, filled as you go, the current one highlighted */
+.dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.3)}
 .dots span.d{background:#fff}.dots span.c{background:var(--gold)}
 .ctitle{font:800 clamp(24px,4.4vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -145,6 +146,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 
 <script src="data.js"></script>
 <script src="shared/ads.js"></script>
+<script src="shared/daily.js"></script>
 <script src="shared/endscreen.js"></script>
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
@@ -192,7 +194,7 @@ BP.meta=id=>BP.GAMES.find(g=>g.id===id);
 BP.best=(id,score)=>{const k='bp_best_'+id,b=BP.store.get(k)||0;if(score!==undefined&&score>b){BP.store.set(k,score);return score}return b};
 BP.head=(id,lead)=>`<div class="ghead"><h1>${BP.meta(id).t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`;
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
-BP.end=(el,o)=>ARCADE.end(el,{brand:'Stock Jock',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES});
+BP.end=(el,o)=>ARCADE.end(el,{brand:'Stock Jock',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES,daily:o.daily});
 BP.chart=(lines,o={})=>{
   /* lines=[{px,col,w}] aligned to o.dates (default: the 6-month weekly grid), drawn as % change from each line's first price.
      o.marks=[{i,n}]: numbered pins on the first line. o.vlines=[{i,n}]: dashed market-wide event lines.
@@ -223,8 +225,10 @@ BP.MACRO=[['20220224','Russia invades Ukraine'],['20221130','ChatGPT launches, k
 BP.macroFor=dates=>{const out=[],gap=Math.max(3,Math.round(dates.length/30));BP.MACRO.forEach(([d,t])=>{const i=dates.findIndex(g=>g>=d);if(i>0&&d>=dates[0]&&(!out.length||i-out[out.length-1].i>=gap))out.push({i,t})});return out};
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Six months of Nasdaq in four quick trades</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade, name the ghost chart and catch the bad print.</p></section>
+  <div id="daily-card">${ARCADE.dailyCard('stockjock','#daily')}</div>
   <div class="cabs">${BP.GAMES.map(g=>{const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Every number comes from public SEC data. Window: ${BP.WIN}.</p></div><div><b>The Nasdaq-100</b><p>All 100 current members, including foreign names like ASML and Arm. Market caps are worked out from SEC data.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
+  ARCADE.dailyMount(app);
 }
 function tape(){
   const t=BP.CO.filter(c=>c.mv!==null).slice(0,40);
@@ -233,7 +237,8 @@ function tape(){
 BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Chart pins come from each company's SEC filings; market-event lines and Bad Print's CEO, product and biggest-business facts are written by us from public knowledge as of mid-2026. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
 function route(){
   const id=location.hash.slice(1),app=BP.$('app');
-  BP.$('nav').innerHTML=BP.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(id==='daily'){const m=BP.meta('ghost');BP.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Stock Jock';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:BP.RULES&&BP.RULES.ghost},()=>{BP.G.ghost(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
+  BP.$('nav').innerHTML='<a href="#daily">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Stock Jock';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Stock Jock: stock market game and Nasdaq quiz | Crank it!';landing(app)}
   window.scrollTo(0,0);
 }

@@ -22,8 +22,12 @@
      share: '🟩🟥🟩',             // emoji line for "Copy my result"
      again: fn,                  // "Play again"
      id: 'duel',                 // this mini-game's id, and
-     games: SC.GAMES             // this game's mini-games [{id,t,c,d}]: powers the "Keep playing" loop
+     games: SC.GAMES,            // this game's mini-games [{id,t,c,d}]: powers the "Keep playing" loop
+     daily: {id: 'yearth', grid: '🟩🟨🟥', yesterday: {n, items: [...], fact}, revisit}  // only for the daily puzzle
    });
+   Daily puzzle (needs shared/daily.js): records today's finish and streak, shows the streak, the emoji grid, a live
+   countdown to tomorrow's puzzle and yesterday's answers; "Share my result" opens the phone share sheet or copies
+   spoiler-free text. Other finishes link to today's daily if it isn't done yet.
    Every finish also plays a 2-second celebration (confetti and light beams on a win or new best,
    a lighter shower otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
    in this game plus a different game on the site (ARCADE.SITE below: add new games there).
@@ -38,9 +42,9 @@
   /* every game on the platform; the end screen suggests a different one after each finish */
   A.HOME = 'https://claude.ai/artifact/H4BnMfnfhPKo4oXBbiaBhY';
   A.SITE = [
-    {brand: 'Yearth', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
-    {brand: 'Stock Jock', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of Nasdaq in four quick trades.'},
-    {brand: 'Search Party', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
+    {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
+    {brand: 'Stock Jock', path: '/bullpit/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of Nasdaq in four quick trades.'},
+    {brand: 'Search Party', path: '/search/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
 
   /* personal best; null means no score recorded yet */
@@ -85,6 +89,17 @@
 .ae-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:#fff;color:#14110f;text-decoration:none;font-weight:600;font-size:15px}
 .ae-more a i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .ae-all{display:block;text-align:center;margin-top:10px;font-weight:600;color:inherit}
+.ae-day{margin:14px auto 0;max-width:460px;background:#fff;color:#14110f;border-radius:18px;padding:14px 16px;display:grid;gap:6px;justify-items:center}
+.ae-day .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d6078}
+.ae-day .g{font-size:28px;letter-spacing:2px;line-height:1.2;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.ae-day .s{font:800 20px/1.2 Montserrat,sans-serif}
+.ae-day .s.none{font:600 15px/1.3 Montserrat,sans-serif;color:#5d6078}
+.ae-day .cd{font-size:15px;font-weight:600}.ae-day .cd b{font:800 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.ae-yd{margin:16px 0 0;text-align:left;background:#fff;color:#14110f;border-radius:18px;padding:14px 16px}
+.ae-yd h3{margin:0 0 6px;font:800 18px/1.2 Montserrat,sans-serif}
+.ae-yd ol{margin:0 0 8px;padding-left:22px;font-size:15px}
+.ae-yd li{margin:2px 0}
+.ae-yd p{margin:0;font-size:15px;background:#fff6d6;border-radius:12px;padding:10px 12px}
 .ae-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 @media(max-width:520px){.ae-up,.ae-site{flex-wrap:wrap}.ae-up .go2,.ae-site .go2{width:100%;text-align:center}}
 @media(prefers-reduced-motion:no-preference){
@@ -153,8 +168,10 @@
     const sites = A.SITE.filter(x => x.brand !== o.brand);
     let site = null;
     if (sites.length) { const k = (get('arcade_site_rot') || 0) % sites.length; site = sites[k]; set('arcade_site_rot', k + 1); }
-    if (!up && !site) return '';
+    const did = !o.daily && A.dailyFor ? A.dailyFor(o.brand) : null, dg = did && !A.daily.status(did).done ? A.DAILY[did] : null;
+    if (!up && !site && !dg) return '';
     return `<div class="ae-next"><h3>Keep playing</h3>
+      ${dg ? `<a class="ae-up" href="#daily" style="--c:${esc(dg.c)}"><span class="t"><small>Today's daily puzzle · #${A.day().n}</small><b>${esc(dg.title)}</b><span class="d">Same puzzle for everyone today. Keep your streak going.</span></span><span class="go2">Play daily</span></a>` : ''}
       ${up ? `<a class="ae-up" href="#${esc(up.id)}" style="--c:${esc(up.c || '#14110f')}"><span class="t"><small>Up next in ${esc(o.brand)}</small><b>${esc(up.t)}</b>${up.d ? `<span class="d">${esc(up.d)}</span>` : ''}</span><span class="go2">Play now</span></a>` : ''}
       ${rest.length ? `<div class="ae-more">${rest.map(x => `<a href="#${esc(x.id)}" style="--c:${esc(x.c || '#14110f')}"><i></i>${esc(x.t)}</a>`).join('')}</div>` : ''}
       ${site ? `<a class="ae-site" href="${esc(site.url)}" target="_blank" rel="noopener" style="--c:${esc(site.c)}"><span class="t"><small>Try another game</small><b>${esc(site.brand)}</b><span class="d">${esc(site.d)}</span></span><span class="go2">Play</span></a>` : ''}
@@ -164,7 +181,9 @@
   A.end = (el, o) => {
     css();
     const f = o.fmt || (v => v.toLocaleString('en-US'));
-    const b = A.best(o.key, o.total);
+    const dy = o.daily && A.daily ? Object.assign({n: A.day().n}, o.daily) : null;
+    if (dy && !dy.revisit) A.daily.finish(dy.id, {total: o.total, max: o.max, grid: dy.grid});
+    const b = dy && dy.revisit ? A.best(o.key) : A.best(o.key, o.total);
     let win, h, sub;
     if (o.mode === 'match') {
       win = o.result === 'win';
@@ -177,6 +196,13 @@
         : b.best === o.total ? 'You matched your personal best. One more point next time.' : `${f(b.best - o.total)} short of your personal best.`;
       if (o.detail) sub = o.detail + ' · ' + sub;
     }
+    if (dy && dy.revisit) { win = false; h = `Daily #${dy.n} done`; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
+    const k = dy ? A.daily.streak(dy.id) : null;
+    const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily #${dy.n}</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
+      ${k.count ? `<span class="s">${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
+      <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
+    const y = dy && dy.yesterday;
+    const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers${y.n ? ` (#${y.n})` : ''}</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
     const tag = (b.newBest || b.first) && (win || o.mode !== 'match') ? '<span class="ae-tag">NEW</span>' : '';
     el.innerHTML = `<div class="ae pop">
       <div class="ae-hero ${win ? 'win' : 'lose'}" role="status">${win ? TROPHY : RETRY}<p class="ae-h">${esc(h)}</p><p class="ae-sub">${esc(sub)}</p></div>
@@ -185,20 +211,28 @@
       ${o.max !== undefined ? `<div class="ae-of">out of ${f(o.max)}</div>` : ''}
       <div class="ae-best">Your best <b>${b.best === null ? '–' : f(b.best)}</b>${tag}</div>
       ${o.rank ? `<p class="ae-rank">${esc(o.rank)}</p>` : ''}
-      <div class="ae-row"><button class="btn t" data-a="again">${win ? 'Play again' : 'Try again'}</button><button class="btn" data-a="share">Copy my result</button></div><p class="ae-copied"></p>
+      ${dayBox}
+      ${dy ? `<div class="ae-row"><button class="btn t" data-a="share">Share my result</button><button class="btn" data-a="again">Play a practice round</button></div>`
+        : `<div class="ae-row"><button class="btn t" data-a="again">${win ? 'Play again' : 'Try again'}</button><button class="btn" data-a="share">Share my result</button></div>`}<p class="ae-copied"></p>
+      ${yBox}
       ${nextBlock(o)}
       <div data-a="ad"></div>
       ${o.rows ? `<table><thead><tr>${o.head.map((x, k) => `<th class="${k ? 'n' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r => `<tr>${r.map((c, k) => `<td class="${k ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</div>`;
     el.querySelector('[data-a=again]').onclick = o.again;
     el.querySelector('[data-a=share]').onclick = () => {
       const verdict = o.mode === 'match' ? (win ? 'Won' : o.result === 'draw' ? 'Drew' : 'Lost') : b.newBest ? 'New best!' : '';
-      const txt = `${o.title} on ${o.brand}\n${o.share || ''} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}${verdict ? ' · ' + verdict : ''}`;
-      const p = el.querySelector('.ae-copied');
-      try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
+      const site = A.SITE.find(x => x.brand === o.brand), p = el.querySelector('.ae-copied');
+      const txt = dy ? A.dailyShare(dy.id, {n: dy.n, grid: dy.grid, total: o.total, max: o.max, fmt: o.fmt})
+        : `${o.title} on ${o.brand}\n${o.share || ''} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}${verdict ? ' · ' + verdict : ''}${site && site.path ? '\n' + (A.SITE_HOST || 'crankit-game.com') + site.path + '#' + o.id : ''}`;
+      if (A.share) A.share(txt, p);
+      else try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
     };
-    const again = el.querySelector('[data-a=again]'); if (again) again.focus({preventScroll: true});
+    const first = el.querySelector(dy ? '[data-a=share]' : '[data-a=again]'); if (first) first.focus({preventScroll: true});
+    if (dy) A.dailyMount(el);
+    el.querySelectorAll('a[href="#daily"]').forEach(x => x.addEventListener('click', e => { /* already on #daily (after a practice round): reload the route */
+      if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));
     if (A.ad) A.ad(el.querySelector('[data-a=ad]'), 'end'); /* shared/ads.js: an ad under "Keep playing", only on the live site */
-    A.celebrate(win);
+    if (!(dy && dy.revisit)) A.celebrate(win);
     return b;
   };
 })();

@@ -67,7 +67,8 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
 .stage.dark{color:#14110f}
 .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;opacity:.92;align-items:center}
-.dots{display:flex;gap:6px}.dots span{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,currentColor 28%,transparent)}
+/* progress bar: one segment per round, filled as you go, the current one highlighted */
+.dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 28%,transparent)}
 .dots span.d{background:currentColor}.dots span.c{background:var(--tom)}
 .ctitle{font:800 clamp(28px,5vw,44px)/1.05 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -131,6 +132,7 @@ input[type=range]{margin:0;display:block}
 
 <script src="data.js"></script>
 <script src="shared/ads.js"></script>
+<script src="shared/daily.js"></script>
 <script src="shared/endscreen.js"></script>
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
@@ -213,15 +215,18 @@ SC.bonus=(host,iso,done)=>{
 SC.best=(id,score)=>{const k='sc_best_'+id,b=SC.store.get(k)||0;if(score!==undefined&&score>b){SC.store.set(k,score);return score}return b};
 SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`};
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
-SC.end=(el,o)=>ARCADE.end(el,{brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES});
+SC.end=(el,o)=>ARCADE.end(el,{brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Five quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges and catch fake facts.</p></section>
+  <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}</div>
   <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Numbers come from the World Bank. Other facts come from published reference lists, and every answer names its source.</p></div><div><b>Learn as you play</b><p>Each answer shows the real figure and a link to the source.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
+  ARCADE.dailyMount(app);
 }
 function route(){
   const id=location.hash.slice(1),app=SC.$('app');
-  SC.$('nav').innerHTML=SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(id==='daily'){const m=SC.meta('rewind');SC.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Yearth';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:SC.RULES&&SC.RULES.rewind},()=>{SC.G.rewind(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
+  SC.$('nav').innerHTML='<a href="#daily">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth: geography quiz and country trivia games | Crank it!';landing(app)}
   window.scrollTo(0,0);
 }

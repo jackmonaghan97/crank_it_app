@@ -4,7 +4,9 @@
    Each game keeps its own rule text in game/rules.js:  XX.RULES = {gameId: {steps: ['...', ...], score: '...'}}
    and its router calls, instead of XX.G[id](app):
      ARCADE.rules(app, {brand, title, c, dark, rules: XX.RULES[id]}, () => XX.G[id](app));
-   "Let's play" (or Enter) starts the game. No rules for an id = the game starts straight away. */
+   First visit to a mini-game: the full How to play screen, "Let's play" (or Enter) starts the game.
+   After that (remembered in localStorage arcade_rules_seen) the game starts straight away, with a "How to play"
+   button at the top that opens the same rules in a popup at any time. No rules for an id = the game starts straight away. */
 (function () {
   const A = window.ARCADE = window.ARCADE || {};
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -24,25 +26,58 @@
 .ar-score b{font-family:Montserrat,Sora,sans-serif}
 .ar-go{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;min-height:56px;background:#fff;color:#14110f;font:800 20px Montserrat,Sora,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.25)}
 .ar.dark .ar-go{background:#14110f;color:#fff}
+.ar-help{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--c);background:transparent;color:inherit;font:700 15px Montserrat,Sora,sans-serif;cursor:pointer}
+.ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}
+.ar-help:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
+.ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
+.ar-dim .ar{width:100%;max-width:640px}
 .ar-go:focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.ar li{animation:ar-in .35s ease-out backwards}.ar li:nth-child(2){animation-delay:.06s}.ar li:nth-child(3){animation-delay:.12s}.ar li:nth-child(4){animation-delay:.18s}@keyframes ar-in{from{opacity:0;transform:translateY(8px)}}}`;
   function css() {
     if (document.getElementById('ar-css')) return;
     const s = document.createElement('style'); s.id = 'ar-css'; s.textContent = CSS; document.head.appendChild(s);
   }
+  const SEEN = 'arcade_rules_seen';
+  const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN)) || {}; } catch (e) { return {}; } };
+  const markSeen = t => { const s = seen(); s[t] = 1; try { localStorage.setItem(SEEN, JSON.stringify(s)); } catch (e) {} };
+  const panel = (o, r, btn) => `<section class="ar${o.dark ? ' dark' : ''} pop" style="--c:${esc(o.c || '#14110f')}" aria-labelledby="ar-h">
+        <p class="ar-k">How to play</p><h2 id="ar-h">${esc(r.headline || 'The rules')}</h2>
+        <ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        ${r.score ? `<p class="ar-score"><b>Scoring:</b> ${esc(r.score)}</p>` : ''}
+        <button class="ar-go" type="button">${btn}</button>
+      </section>`;
+  /* the rules again, in a popup over the game (the game keeps going underneath) */
+  A.howTo = (o) => {
+    const r = o.rules; if (!r) return;
+    css();
+    const opener = document.activeElement, dim = document.createElement('div');
+    dim.className = 'ar-dim'; dim.setAttribute('role', 'dialog'); dim.setAttribute('aria-modal', 'true'); dim.setAttribute('aria-labelledby', 'ar-h');
+    dim.innerHTML = panel(o, r, 'Got it');
+    const close = () => { dim.remove(); window.removeEventListener('keydown', key, true); if (opener && opener.focus) opener.focus({preventScroll: true}); };
+    const key = e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); close(); } e.stopPropagation(); };
+    dim.querySelector('.ar-go').onclick = close;
+    dim.addEventListener('click', e => { if (e.target === dim) close(); });
+    window.addEventListener('keydown', key, true);
+    document.body.appendChild(dim);
+    dim.querySelector('.ar-go').focus({preventScroll: true});
+  };
   A.rules = (app, o, start) => {
     const r = o.rules;
     if (!r || !r.steps || !r.steps.length) { start(); return; }
     css();
+    if (seen()[o.title]) {
+      start();
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ar-help'; b.style.setProperty('--c', o.c || '#14110f');
+      b.innerHTML = '<i aria-hidden="true">?</i>How to play';
+      b.onclick = () => A.howTo(o);
+      app.prepend(b);
+      return;
+    }
     app.innerHTML = `<div class="ar-top"><h1>${esc(o.title)}</h1><a href="#">← All games</a></div>
-      <section class="ar${o.dark ? ' dark' : ''} pop" style="--c:${esc(o.c || '#14110f')}" aria-labelledby="ar-h">
-        <p class="ar-k">How to play</p><h2 id="ar-h">${esc(r.headline || 'The rules')}</h2>
-        <ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-        ${r.score ? `<p class="ar-score"><b>Scoring:</b> ${esc(r.score)}</p>` : ''}
-        <button class="ar-go" type="button">Let's play</button>
-      </section>`;
+      ${panel(o, r, "Let's play")}`;
     const go = app.querySelector('.ar-go');
-    go.onclick = () => { start(); window.scrollTo(0, 0); };
+    go.onclick = () => { markSeen(o.title); A.rules(app, o, start); window.scrollTo(0, 0); };
     go.focus({preventScroll: true});
   };
 })();

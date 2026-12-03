@@ -58,7 +58,8 @@ footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid va
 footer p{margin:0 0 6px}
 /* game chrome */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:14px}
-.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--ink)}.dots i.c{background:var(--sun)}
+/* progress bar: one segment per round, filled as you go */
+.dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots i{flex:1;height:10px;border-radius:5px;background:var(--line)}.dots i.d{background:var(--ink)}.dots i.c{background:var(--sun)}
 .q{font:800 clamp(22px,3.6vw,30px)/1.15 Montserrat,sans-serif;margin:0 0 14px;text-wrap:balance}
 .pick{display:grid;gap:14px}
 .pick button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:72px;border:3px solid var(--c);border-radius:999px;padding:14px 24px;background:var(--bg);font-weight:800;font-size:clamp(20px,3.6vw,30px);box-shadow:0 8px 22px -14px rgba(20,20,40,.4);transition:transform .15s}
@@ -110,6 +111,7 @@ footer p{margin:0 0 6px}
 </div>
 <script src="data.js"></script>
 <script src="shared/ads.js"></script>
+<script src="shared/daily.js"></script>
 <script src="shared/endscreen.js"></script>
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
@@ -118,7 +120,7 @@ footer p{margin:0 0 6px}
 const PS=window.PS=window.PS||{};PS.G=PS.G||{};
 const D=PS.DATA, MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 PS.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-PS.shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+PS.shuffle=(a,rand=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 PS.months=(()=>{const out=[];let y=+D.meta.start.slice(0,4),m=+D.meta.start.slice(4);for(let i=0;i<D.meta.months;i++){out.push({y,m});if(++m>12){m=1;y++}}return out})();
 PS.mlabel=i=>MON[PS.months[i].m-1]+' '+PS.months[i].y;
 PS.span=()=>PS.mlabel(0)+' to '+PS.mlabel(PS.months.length-1);
@@ -133,7 +135,7 @@ PS.GAMES=[
   {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
   {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
-PS.end=(el,o)=>ARCADE.end(el,{brand:'Search Party',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES});
+PS.end=(el,o)=>ARCADE.end(el,{brand:'Search Party',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES,daily:o.daily});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.
    Returns HTML; call PS.mount(root) afterwards to draw every .fig inside it. */
 PS.chart=(lines,o={})=>{const id='f'+Math.random().toString(36).slice(2,8);PS._ch=PS._ch||{};PS._ch[id]={lines,o};
@@ -172,13 +174,16 @@ function landing(app){
   app.innerHTML=`<section class="hero">
     <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div>
     <div class="sb a">${PS.GLASS}${PS.esc(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.esc(ex2)}</div></section>
+    <div id="daily-card">${ARCADE.dailyCard('searchparty','#daily')}</div>
     <div class="cards">${PS.GAMES.map((g,k)=>`<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>
       <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>
       <p>${g.d}</p>${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}</span>`:''}</a>`).join('')}</div>`;
+  ARCADE.dailyMount(app);
 }
 function route(){
   const id=location.hash.slice(1),app=document.getElementById('app');
-  document.getElementById('nav').innerHTML=PS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(id==='daily'){const m=PS.meta('versus');document.getElementById('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+PS.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Search Party';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:PS.RULES&&PS.RULES.versus},()=>{PS.G.versus(app,{daily:true});ARCADE.dailyTag(app)});document.getElementById('foot').innerHTML=PS.foot();window.scrollTo(0,0);return}
+  document.getElementById('nav').innerHTML='<a href="#daily">Daily</a>'+PS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(PS.G[id]){document.title=PS.meta(id).t+' · Search Party';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Search Party: search trends higher or lower game | Crank it!';landing(app)}
   document.getElementById('foot').innerHTML=PS.foot();window.scrollTo(0,0);
 }
