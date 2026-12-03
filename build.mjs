@@ -4,24 +4,27 @@
 // Links to the games' claude.ai artifact versions are rewritten to the site's own paths.
 //   dist/            <- games/site/ (site-wide pages such as /privacy/)
 //   dist/ads.js      <- games/shared/ads.js (the games carry their own copy in shared/)
-// The internal dashboard (games/dashboard) and the data-tools folders are not published.
+// The internal dashboard (games/dashboard), the data-tools folders and archive/ (shelved games) are not published.
+// Shelved games' old URLs are redirected to the home page by games/site/_redirects.
 // Ads: when site.config.json has an adsenseClient (ca-pub-...), every page gets the AdSense script and the slot IDs,
 // and dist/ads.txt is written. With it empty the site builds with no ads at all.
 // GDPR: every page gets /legal.js (privacy policy and cookie settings links); Google Fonts links are swapped for the
 // self-hosted copies in games/site/fonts/ so no page contacts Google for fonts; the privacy page gets owner and contact
 // from site.config.json.
+// Search: with siteUrl in site.config.json, every page gets a canonical link, og:url and the share image (/share.png),
+// and dist/sitemap.xml lists the public pages. dist/robots.txt is always written (it names the sitemap once there is one).
+// Home bar: every page except the home page gets /home.js, a "Back to Crank it!" bar that asks before quitting mid-game.
 // Icons: every page gets the Crank it! tab icon (the word Crank from the logo) from the files in games/site/.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT = 'dist';
-const GAMES = { yearth: 'yearth', bullpit: 'bullpit', popularsearch: 'search', versed: 'versed' }; // source folder -> URL path
+const GAMES = { yearth: 'yearth', bullpit: 'bullpit', popularsearch: 'search' }; // source folder -> URL path
 const LINKS = {                                    // claude.ai artifact id -> site path
   H4BnMfnfhPKo4oXBbiaBhY: '/',                     // home
   CmXVeMzk2CUzkGaAxMaAXS: '/yearth/',
   '5yfruMxCP6x26opaLsAcFf': '/bullpit/',
   RZFVWV39smCg4kxL6N71n3: '/search/',
-  QB3XRCuR5QD4FB1eJuFGYn: '/versed/',
 };
 
 rmSync(OUT, { recursive: true, force: true });
@@ -61,6 +64,24 @@ const localFonts = (html, f) => html
       if (!css) throw new Error(`${f}: font "${fam}" has no self-hosted copy; add it to games/site/fonts and FONTS in build.mjs`);
       return `<link href="${css}" rel="stylesheet">`;
     }).join('\n'));
+const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
+if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
+if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
+const PAGES = ['/', '/yearth/', '/bullpit/', '/search/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
+const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
+const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
+<meta property="og:url" content="${SITE}${pagePath(f)}">
+<meta property="og:image" content="${SITE}/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="${SITE}/share.png">
+` : '';
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${SITE ? `\nSitemap: ${SITE}/sitemap.xml\n` : ''}`);
+if (SITE) writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${PAGES.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
+</urlset>
+`);
 if (CLIENT) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
 const files = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]);
@@ -71,7 +92,8 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   // games now open on the same site, so stop forcing a new tab for the internal links
   if (f === join(OUT, 'index.html')) s = s.replaceAll('target="_blank" rel="noopener"', '');
   if (f.endsWith('.html')) {
-    s = localFonts(s, f).replace('</head>', ICON_HEAD + '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
+    const HOME_BAR = f === join(OUT, 'index.html') ? '' : '<script src="/home.js" defer></script>\n'; // back-to-home bar on every page but home
+    s = localFonts(s, f).replace('</head>', SEO_HEAD(f) + ICON_HEAD + '<script src="/legal.js" defer></script>\n' + HOME_BAR + ADS_HEAD + '</head>');
     for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
     if (FEEDBACK && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(FEEDBACK)};`); // home page feedback form
   }
@@ -80,4 +102,4 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
 }
 if (left.size) console.warn('Warning: claude.ai links with no site path (add them to LINKS in build.mjs):', [...left].join(', '));
 for (const path of Object.values(GAMES)) if (!existsSync(join(OUT, path, 'index.html'))) throw new Error(`missing ${path}/index.html`);
-console.log(`Built ${OUT}/: home + ${Object.values(GAMES).map(p => '/' + p + '/').join(', ')} + /privacy/, ads ${CLIENT ? 'on (' + CLIENT + ')' : 'off (no adsenseClient in site.config.json)'}`);
+console.log(`Built ${OUT}/: home + ${Object.values(GAMES).map(p => '/' + p + '/').join(', ')} + /privacy/, /terms/, /credits/, ads ${CLIENT ? 'on (' + CLIENT + ')' : 'off (no adsenseClient in site.config.json)'}`);

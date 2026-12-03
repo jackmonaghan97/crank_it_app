@@ -8,9 +8,9 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/yearth/` | Yearth: five games built on World Bank statistics, flags and history |
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
 | `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
-| `games/versed/` | Versed: quiz games built on a verified question bank |
 | `games/dashboard/` | Dashboard page |
-| `games/site/` | Site-wide pages copied to the site root, such as `/privacy/` |
+| `games/site/` | Site-wide pages and scripts copied to the site root: `/privacy/`, `/terms/` (terms of use), `/credits/` (data sources and licences) and `home.js` (the "Back to Crank it!" bar on every page but the home page, which asks before quitting a game in progress) |
+| `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
 | `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 
 Each game folder's `OVERVIEW.md` describes it in more detail.
@@ -28,9 +28,9 @@ Then open http://localhost:8000.
 
 Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
 
-- puts the home page at `/` and each game at `/yearth/`, `/bullpit/`, `/search/` and `/versed/`
+- puts the home page at `/` and each game at `/yearth/`, `/bullpit/` and `/search/`
 - rewrites links to the games' claude.ai artifact versions to those paths. Add new games to `GAMES` and `LINKS` in `build.mjs`
-- leaves out the internal dashboard and the `data-tools` folders
+- leaves out the internal dashboard, the `data-tools` folders and `archive/`
 
 To check a build locally: `node build.mjs`, then `cd dist` and `python -m http.server 8000`.
 
@@ -49,3 +49,15 @@ Local copies and the claude.ai artifact versions never load ads.
 - Consent: AdSense's own consent message (Privacy & messaging > European regulations, set up in AdSense) asks EEA, UK and Swiss visitors before any ad cookies. `games/site/legal.js` adds "Privacy policy" and "Cookie settings" links to every page; Cookie settings reopens that message.
 - Fonts are self-hosted in `games/site/fonts/`; the build swaps out Google Fonts links and fails if any page still loads them. To add a font, put its CSS and files there and add it to `FONTS` in `build.mjs`.
 - The privacy policy is `games/site/privacy/index.html`. Its controller name and contact email come from `owner` and `contactEmail` in `site.config.json` `feedbackEmail` is where the home page feedback form sends (it falls back to `contactEmail`).
+
+## Google search and link previews
+
+Each page's `<title>` and `<meta name="description">` (in its own `index.html`) are what Google shows in results, and the `og:` tags are what WhatsApp, iMessage, X and others show when someone shares a link. Keep titles under about 60 characters and descriptions under about 155.
+
+Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap. Once live, submit the sitemap in Google Search Console.
+
+## Credits and terms
+
+- `/credits/` (`games/site/credits/index.html`) lists every data source and font with its licence. When a game gets a new data source, add it there as well as on the game page.
+- `/terms/` (`games/site/terms/index.html`) is the short terms of use. Like the privacy page, `{{OWNER}}` and `{{CONTACT}}` are filled in from `site.config.json` by the build.
+- `legal.js` adds Terms of use, Credits, Privacy policy and Cookie settings links to every page.
