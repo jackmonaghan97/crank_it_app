@@ -20,12 +20,12 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { join } from 'node:path';
 
 const OUT = 'dist';
-const GAMES = { yearth: 'yearth', bullpit: 'bullpit', popularsearch: 'search' }; // source folder -> URL path
+const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'search-party' }; // source folder -> URL path
 const LINKS = {                                    // claude.ai artifact id -> site path
   H4BnMfnfhPKo4oXBbiaBhY: '/',                     // home
   CmXVeMzk2CUzkGaAxMaAXS: '/yearth/',
-  '5yfruMxCP6x26opaLsAcFf': '/bullpit/',
-  RZFVWV39smCg4kxL6N71n3: '/search/',
+  '5yfruMxCP6x26opaLsAcFf': '/stock-jock/',
+  RZFVWV39smCg4kxL6N71n3: '/search-party/',
 };
 
 rmSync(OUT, { recursive: true, force: true });
@@ -69,7 +69,7 @@ const localFonts = (html, f) => html
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
-const PAGES = ['/', '/yearth/', '/bullpit/', '/search/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
+const PAGES = ['/', '/yearth/', '/stock-jock/', '/search-party/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
 const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
 <meta property="og:url" content="${SITE}${pagePath(f)}">
