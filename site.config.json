@@ -1,5 +1,7 @@
 {
-  "_help": "Site-wide settings read by build.mjs. adsenseClient is your AdSense publisher ID (ca-pub- then 16 digits); adSlots are the ad unit IDs from AdSense > Ads > By ad unit (one display unit for the home page, one for game end screens). Leave adsenseClient empty to build the site with no ads at all.",
+  "_help": "Site-wide settings read by build.mjs. adsenseClient is your AdSense publisher ID (ca-pub- then 16 digits); adSlots are the ad unit IDs from AdSense > Ads > By ad unit (one display unit for the home page, one for game end screens). Leave adsenseClient empty to build the site with no ads at all. owner and contactEmail are shown in the privacy policy as the data controller and contact (GDPR requires both).",
+  "owner": "",
+  "contactEmail": "",
   "adsenseClient": "ca-pub-1223530236948401",
   "adSlots": {
     "home": "",

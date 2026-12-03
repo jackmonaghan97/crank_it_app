@@ -3,61 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy and cookies · Crank it!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Privacy policy · Crank it!</title>
+<link href="/fonts/montserrat.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--muted:light-dark(#5d6078,#a4a8cc);--hall:light-dark(#ff5a36,#c63a1c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--muted:light-dark(#5d6078,#a4a8cc);--line:light-dark(#e2e3ee,#2a2e57);--hall:light-dark(#ff5a36,#c63a1c)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
 header{background:var(--hall);color:#fff;padding:14px max(5vw,16px)}
 header a{color:#fff;font:800 24px/1 Montserrat,sans-serif;text-decoration:none}
 main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
 h1{font:800 clamp(30px,5vw,42px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-h2{font:800 22px/1.2 Montserrat,sans-serif;margin:32px 0 8px}
+h2{font:800 22px/1.2 Montserrat,sans-serif;margin:34px 0 8px;scroll-margin-top:16px}
 .date{color:var(--muted);margin:0 0 24px}
 a{color:inherit}
-button{font:600 16px Montserrat,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#1d2bd8;color:#fff;cursor:pointer}
-button[hidden]{display:none}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;font:600 16px Montserrat,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;background:#1d2bd8;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
 <header><a href="/">Crank it!</a></header>
-<main>
-<h1>Privacy and cookies</h1>
-<p class="date">Last updated December 2026</p>
+<main data-legal>
+<h1>Privacy policy</h1>
+<p class="date">Last updated 3 December 2026</p>
 
-<p>Crank it! makes free browser games. You don't need an account, and we don't ask for your name or email to play. This page explains what is stored when you visit and who stores it.</p>
+<p>Crank it! makes free browser games. You don't need an account and we never ask for your name or email to play. This page explains what personal data is processed when you visit, why, who receives it, and your rights under the EU and UK General Data Protection Regulation (GDPR).</p>
 
-<h2>What we keep</h2>
-<p>Your best scores and a few game settings are saved in your own browser (local storage) so the games remember them next time. They never leave your device, and you can delete them by clearing your browser's site data.</p>
-<p>If you send feedback from the home page, it opens your own email app and the message goes to us like any other email. We use it only to reply and fix the games.</p>
+<h2>Who we are</h2>
+<p>The controller responsible for this website is {{OWNER}}. You can contact us about anything on this page: {{CONTACT}}.</p>
 
-<h2>Advertising</h2>
-<p>We show ads to keep the games free. The ads are served by Google AdSense, which is a third-party vendor. Google and its partners use cookies to serve ads based on your earlier visits to this site and other sites.</p>
+<h2>What we process and why</h2>
+<table>
+<thead><tr><th>What</th><th>Why</th><th>Legal basis</th></tr></thead>
+<tbody>
+<tr><td>Best scores and game settings, saved in your own browser (local storage)</td><td>So the games remember your progress. They never leave your device.</td><td>Strictly necessary for a feature you use, so no consent is needed</td></tr>
+<tr><td>Technical data your browser sends: IP address, browser type, pages requested, time</td><td>To deliver the pages and protect the site from abuse (Cloudflare)</td><td>Our legitimate interest in running a secure website (Art. 6(1)(f))</td></tr>
+<tr><td>Cookies and similar identifiers used for ads</td><td>To show and measure ads, and, if you agree, personalise them (Google AdSense)</td><td>Your consent (Art. 6(1)(a)), which you can withdraw at any time</td></tr>
+<tr><td>Your email address and message, if you send us feedback</td><td>To read and answer your feedback and fix the games</td><td>Our legitimate interest in answering you (Art. 6(1)(f))</td></tr>
+</tbody>
+</table>
+<p>Fonts are stored on our own server, so loading them doesn't send your data to anyone else. We don't use analytics or tracking beyond what is listed here.</p>
+
+<h2 id="cookies">Cookies and your consent</h2>
+<p>We show ads to keep the games free. They are served by Google AdSense. If you're in the European Economic Area, the UK or Switzerland, Google shows a consent message on your first visit, and no advertising cookies are set and no ads are personalised unless you agree. If you don't agree, Google may still show limited, non-personalised ads, which use no cookies for personalisation.</p>
+<p>You can change or withdraw your choice at any time. Withdrawing doesn't affect processing that happened before.</p>
+<p><a class="btn" href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
+<p>Elsewhere, Google and its partners may use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in Google's <a href="https://myadcenter.google.com/">My Ad Center</a> or at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+
+<h2>Who receives your data</h2>
 <ul>
-  <li>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</li>
-  <li>You can turn off personalised advertising in Google's <a href="https://myadcenter.google.com/">My Ad Center</a>, or opt out of some other vendors' personalised ads at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
+<li><b>Cloudflare, Inc.</b> hosts the site and processes technical data on our behalf. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+<li><b>Google Ireland Limited</b> (and Google LLC) serves the ads and the consent message. For ads, Google acts as an independent controller. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
 </ul>
-<p>If you're in the European Economic Area, the UK or Switzerland, we ask for your consent before any ad cookies are used, through a message from Google. You can change your choice at any time.</p>
-<p><button id="consent" type="button" hidden>Change my privacy and cookie choices</button></p>
+<p>Both may process data in the United States. Both are certified under the EU-US Data Privacy Framework (and its UK and Swiss extensions), and also use the European Commission's Standard Contractual Clauses.</p>
 
-<h2>Hosting</h2>
-<p>The site is hosted on Cloudflare, which processes basic technical data such as IP addresses to deliver pages and protect the site from abuse. Fonts load from Google Fonts.</p>
+<h2>How long we keep it</h2>
+<ul>
+<li>Scores and settings stay in your browser until you clear its site data.</li>
+<li>Cloudflare keeps technical logs only briefly, under its own retention policy.</li>
+<li>Advertising cookies last as long as Google sets them for, and you can delete them in your browser at any time.</li>
+<li>We delete feedback emails once the issue is dealt with, and at the latest after 12 months.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>You have the right to access the personal data we hold about you, to have it corrected or erased, to restrict or object to its processing, to data portability, and to withdraw consent at any time. To use any of these rights, contact us: {{CONTACT}}. We'll answer within one month.</p>
+<p>You also have the right to complain to a data protection supervisory authority, in particular the one in the country where you live or work. In the UK that's the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
 
 <h2>Children</h2>
-<p>The games are made for a general audience and are not directed at children under 13.</p>
+<p>The games are for a general audience and are not directed at children under 16. We don't knowingly collect personal data from children.</p>
 
-<h2>Contact</h2>
-<p>Questions about this page? Use the feedback form on the <a href="/#feedback">home page</a>.</p>
+<h2>Changes</h2>
+<p>If we change this policy we'll update the date at the top of this page.</p>
 </main>
-<script>
-/* "Change my choices" reopens Google's consent message (AdSense Privacy & messaging). It shows only where that message runs. */
-window.googlefc = window.googlefc || {}; googlefc.callbackQueue = googlefc.callbackQueue || [];
-googlefc.callbackQueue.push({CONSENT_DATA_READY: () => {
-  const b = document.getElementById('consent');
-  if (typeof googlefc.showRevocationMessage === 'function') { b.hidden = false; b.onclick = () => googlefc.showRevocationMessage(); }
-}});
-</script>
 </body>
 </html>

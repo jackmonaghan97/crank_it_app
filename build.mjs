@@ -7,6 +7,9 @@
 // The internal dashboard (games/dashboard) and the data-tools folders are not published.
 // Ads: when site.config.json has an adsenseClient (ca-pub-...), every page gets the AdSense script and the slot IDs,
 // and dist/ads.txt is written. With it empty the site builds with no ads at all.
+// GDPR: every page gets /legal.js (privacy policy and cookie settings links); Google Fonts links are swapped for the
+// self-hosted copies in games/site/fonts/ so no page contacts Google for fonts; the privacy page gets owner and contact
+// from site.config.json.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -34,6 +37,23 @@ const ADS_HEAD = CLIENT ? `<meta name="google-adsense-account" content="${CLIENT
 <script>window.CRANK_ADS=${JSON.stringify({ client: CLIENT, slots: CONFIG.adSlots || {} })}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" crossorigin="anonymous"></script>
 ` : '';
+const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const OWNER = (CONFIG.owner || '').trim(), EMAIL = (CONFIG.contactEmail || '').trim();
+if (!OWNER || !EMAIL) console.warn('Warning: site.config.json owner or contactEmail is empty; the privacy policy needs both for GDPR');
+const PRIVACY = {
+  '{{OWNER}}': OWNER ? esc(OWNER) : 'the owner of Crank it!',
+  '{{CONTACT}}': EMAIL ? `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : 'use the feedback form on our <a href="/#feedback">home page</a>',
+};
+// self-hosted fonts in games/site/fonts/: Google Fonts family name -> local stylesheet
+const FONTS = { Montserrat: '/fonts/montserrat.css', 'Noto Color Emoji': '/fonts/noto-color-emoji.css' };
+const localFonts = (html, f) => html
+  .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '')
+  .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?([^"]+)" rel="stylesheet">/g, (m, q) =>
+    new URLSearchParams(q).getAll('family').map(fam => {
+      const css = FONTS[fam.split(':')[0]];
+      if (!css) throw new Error(`${f}: font "${fam}" has no self-hosted copy; add it to games/site/fonts and FONTS in build.mjs`);
+      return `<link href="${css}" rel="stylesheet">`;
+    }).join('\n'));
 if (CLIENT) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
 const files = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]);
@@ -43,7 +63,12 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   let s = before.replace(/https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)/g, (m, id) => LINKS[id] || (left.add(m), m));
   // games now open on the same site, so stop forcing a new tab for the internal links
   if (f === join(OUT, 'index.html')) s = s.replaceAll('target="_blank" rel="noopener"', '');
-  if (ADS_HEAD && f.endsWith('.html')) s = s.replace('</head>', ADS_HEAD + '</head>');
+  if (f.endsWith('.html')) {
+    s = localFonts(s, f).replace('</head>', '<script src="/legal.js" defer></script>\n' + ADS_HEAD + '</head>');
+    for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
+    if (EMAIL && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(EMAIL)};`); // feedback form sends to the contact address
+  }
+  if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(`${f} still loads Google Fonts`);
   if (s !== before) writeFileSync(f, s);
 }
 if (left.size) console.warn('Warning: claude.ai links with no site path (add them to LINKS in build.mjs):', [...left].join(', '));
