@@ -222,7 +222,7 @@ function landing(app){
 function route(){
   const id=location.hash.slice(1),app=SC.$('app');
   SC.$('nav').innerHTML=SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
-  if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth';landing(app)}
+  if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth: geography quiz and country trivia games | Crank it!';landing(app)}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);

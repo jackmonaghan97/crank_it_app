@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bullpit: stock market game and Nasdaq quiz | Crank it!</title>
+<title>Stock Jock: stock market game and Nasdaq quiz | Crank it!</title>
 <meta name="description" content="Free stock market game on the 100 biggest Nasdaq companies. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crank it!">
-<meta property="og:title" content="Bullpit: stock market game and Nasdaq quiz | Crank it!">
+<meta property="og:title" content="Stock Jock: stock market game and Nasdaq quiz | Crank it!">
 <meta property="og:description" content="Free stock market game on the 100 biggest Nasdaq companies. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +129,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Bullpit</a>
+  <a class="logo" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stock Jock</a>
   <nav id="nav"></nav>
 </header>
 <div class="tape mono" id="tape" aria-hidden="true"></div>
@@ -179,7 +179,7 @@ BP.ST={
 };
 BP.CO.forEach(c=>{c.lbl=`${c.n} (${c.t})`;c.sector=c.sec.replace(/^Services-/,'').replace(/, Nec$/,'').replace(/,? ?\(No Diagnostic Substances\)/,'').replace(/[ ,]+$/,'')});
 BP.GAMES=[
- {id:'duel',t:'Bullpit Duel',c:'#d6283e',d:'A card battle with real company cards. Pick the stat that beats the computer, then size your bet: 1x, 2x or 3x.',
+ {id:'duel',t:'Stock Duel',c:'#d6283e',d:'A card battle with real company cards. Pick the stat that beats the computer, then size your bet: 1x, 2x or 3x.',
   ic:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/><path d="M38 40l7-9 5 5 7-10" stroke="#19c37d" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(10 47 34)"/>'},
  {id:'pair',t:'Pair Trade',c:'#0c8a5f',d:'Two companies. Go long one and short the other, then see the real six-month spread land in your book.',
   ic:'<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
@@ -192,7 +192,7 @@ BP.meta=id=>BP.GAMES.find(g=>g.id===id);
 BP.best=(id,score)=>{const k='bp_best_'+id,b=BP.store.get(k)||0;if(score!==undefined&&score>b){BP.store.set(k,score);return score}return b};
 BP.head=(id,lead)=>`<div class="ghead"><h1>${BP.meta(id).t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`;
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
-BP.end=(el,o)=>ARCADE.end(el,{brand:'Bullpit',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES});
+BP.end=(el,o)=>ARCADE.end(el,{brand:'Stock Jock',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES});
 BP.chart=(lines,o={})=>{
   /* lines=[{px,col,w}] aligned to o.dates (default: the 6-month weekly grid), drawn as % change from each line's first price.
      o.marks=[{i,n}]: numbered pins on the first line. o.vlines=[{i,n}]: dashed market-wide event lines.
@@ -230,11 +230,11 @@ function tape(){
   const t=BP.CO.filter(c=>c.mv!==null).slice(0,40);
   BP.$('tape').innerHTML=`<div>${t.map(c=>`<span><b>${c.t}</b><span class="${BP.cls(c.mv)}">${BP.pct(c.mv,1)}</span></span>`).join('')}<span>6-month moves, ${BP.WIN}</span></div>`;
 }
-BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Chart pins come from each company's SEC filings; market-event lines and Bad Print's CEO, product and biggest-business facts are written by us from public knowledge as of mid-2026. Company names and tickers are used only to identify the companies; Bullpit is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
+BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Chart pins come from each company's SEC filings; market-event lines and Bad Print's CEO, product and biggest-business facts are written by us from public knowledge as of mid-2026. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
 function route(){
   const id=location.hash.slice(1),app=BP.$('app');
   BP.$('nav').innerHTML=BP.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
-  if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Bullpit';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Bullpit';landing(app)}
+  if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Stock Jock';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Stock Jock: stock market game and Nasdaq quiz | Crank it!';landing(app)}
   window.scrollTo(0,0);
 }
 tape();

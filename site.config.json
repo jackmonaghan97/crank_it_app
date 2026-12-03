@@ -1,6 +1,6 @@
 {
-  "_help": "Site-wide settings read by build.mjs. adsenseClient is your AdSense publisher ID (ca-pub- then 16 digits); adSlots are the ad unit IDs from AdSense > Ads > By ad unit (one display unit for the home page, one for game end screens). Leave adsenseClient empty to build the site with no ads at all. owner and contactEmail are shown in the privacy policy as the data controller and contact (GDPR requires both). feedbackEmail is where the home page feedback form sends (falls back to contactEmail). siteUrl is the live web address (like https://crankit.games); with it set, every page gets its canonical link and link-preview image, and the build writes sitemap.xml for Google.",
-  "siteUrl": "",
+  "_help": "Site-wide settings read by build.mjs. adsenseClient is your AdSense publisher ID (ca-pub- then 16 digits); adSlots are the ad unit IDs from AdSense > Ads > By ad unit (one display unit for the home page, one for game end screens). Leave adsenseClient empty to build the site with no ads at all. owner and contactEmail are shown in the privacy policy as the data controller and contact (GDPR requires both). feedbackEmail is where the home page feedback form sends (falls back to contactEmail). siteUrl is the live web address (like https://crankit-game.com); with it set, every page gets its canonical link and link-preview image, and the build writes sitemap.xml for Google.",
+  "siteUrl": "https://crankit-game.com",
   "owner": "Jack Monaghan",
   "contactEmail": "crank.it.kj@gmail.com",
   "feedbackEmail": "crank.it.kj@gmail.com",
