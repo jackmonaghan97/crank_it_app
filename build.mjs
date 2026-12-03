@@ -10,7 +10,7 @@
 // GDPR: every page gets /legal.js (privacy policy and cookie settings links); Google Fonts links are swapped for the
 // self-hosted copies in games/site/fonts/ so no page contacts Google for fonts; the privacy page gets owner and contact
 // from site.config.json.
-// Icons: every page gets the Crank it! tab icon (the crank k from the logo) from the files in games/site/.
+// Icons: every page gets the Crank it! tab icon (the word Crank from the logo) from the files in games/site/.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -39,7 +39,6 @@ const ADS_HEAD = CLIENT ? `<meta name="google-adsense-account" content="${CLIENT
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" crossorigin="anonymous"></script>
 ` : '';
 const ICON_HEAD = `<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#ff5a36">
