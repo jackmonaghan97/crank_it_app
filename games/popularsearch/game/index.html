@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Popular Search</title>
+<title>Search Party: Google Trends higher or lower game | Crank it!</title>
+<meta name="description" content="Which was searched more? A free higher or lower game built on real Google Trends data since 2004. Guess the winner, then match each search to its curve.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crank it!">
+<meta property="og:title" content="Search Party: Google Trends higher or lower game | Crank it!">
+<meta property="og:description" content="Which was searched more? A free higher or lower game built on real Google Trends data since 2004. Guess the winner, then match each search to its curve.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +96,7 @@ footer p{margin:0 0 6px}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Popular Search</a>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Search Party</a>
   <nav id="nav"></nav>
 </header>
 <div class="wrap">
@@ -127,7 +133,7 @@ PS.GAMES=[
   {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
   {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
-PS.end=(el,o)=>ARCADE.end(el,{brand:'Popular Search',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES});
+PS.end=(el,o)=>ARCADE.end(el,{brand:'Search Party',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.
    Returns HTML; call PS.mount(root) afterwards to draw every .fig inside it. */
 PS.chart=(lines,o={})=>{const id='f'+Math.random().toString(36).slice(2,8);PS._ch=PS._ch||{};PS._ch[id]={lines,o};
@@ -158,7 +164,7 @@ PS.mount=root=>root.querySelectorAll('.fig[data-ch]').forEach(fig=>{
     tip.textContent=PS.mlabel(i)+(o.norm?'':' · '+lines.map(l=>l.v[i]===.5?'<1':Math.round(l.v[i])).join(' vs '))};
   fig.onpointerleave=()=>{tip.style.display='none';const hv=s.querySelector('.hv');if(hv)hv.setAttribute('opacity',0)};
 });
-PS.foot=()=>`<p>Data source: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Worldwide monthly search interest, ${PS.span()}, exported ${PS.esc(D.meta.built)}. Interest is relative: 100 is the busiest month among the terms compared together, and “&lt;1” months count as 0.5.</p><p>Popular Search is an independent game and is not affiliated with or endorsed by Google. Best scores stay in this browser.</p>`;
+PS.foot=()=>`<p>Data source: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Worldwide monthly search interest, ${PS.span()}, exported ${PS.esc(D.meta.built)}. Interest is relative: 100 is the busiest month among the terms compared together, and “&lt;1” months count as 0.5.</p><p>Search Party is an independent game and is not affiliated with or endorsed by Google. Best scores stay in this browser.</p>`;
 function spark(seed){const pts=[];let v=30;for(let i=0;i<40;i++){v+=Math.sin(i*seed)*6+(i===24?50:0)-(i===26?40:0);pts.push(v)}const mx=Math.max(...pts),mn=Math.min(...pts);return pts.map((p,i)=>(i?'L':'M')+(i*300/39).toFixed(1)+','+(64-(p-mn)/(mx-mn)*58).toFixed(1)).join('')}
 function landing(app){
   const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
@@ -173,7 +179,7 @@ function landing(app){
 function route(){
   const id=location.hash.slice(1),app=document.getElementById('app');
   document.getElementById('nav').innerHTML=PS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
-  if(PS.G[id]){document.title=PS.meta(id).t+' · Popular Search';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Popular Search';landing(app)}
+  if(PS.G[id]){document.title=PS.meta(id).t+' · Search Party';ARCADE.rules(app,{title:PS.meta(id).t,c:PS.meta(id).c,dark:PS.meta(id).dark,rules:PS.RULES&&PS.RULES[id]},()=>PS.G[id](app))}else{document.title='Search Party: Google Trends higher or lower game | Crank it!';landing(app)}
   document.getElementById('foot').innerHTML=PS.foot();window.scrollTo(0,0);
 }
 PS.route=route;
