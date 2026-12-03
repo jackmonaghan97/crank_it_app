@@ -98,7 +98,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 
 <section class="band hero" id="top">
   <h1>Think you know stuff? Prove it.</h1>
-  <p>Four quick games built on real facts. Three minutes a round, then flex your score.</p>
+  <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
   <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
   <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Arcade cabinets, one for each game"></svg></div>
 </section>
@@ -128,7 +128,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <p class="lede">Tell us what's broken, what's wrong or what you'd add. We read everything and fix the games from it.</p>
   <form id="fbf" novalidate>
     <div class="row">
-      <label>Game<select id="fbg"><option>Search Party</option><option>Yearth</option><option>Stock Jock</option><option>Versed</option><option>The whole site</option></select></label>
+      <label>Game<select id="fbg"><option>Search Party</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
       <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
     </div>
     <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
@@ -156,7 +156,6 @@ const K_GLYPH='<svg class="k" viewBox="0 0 24 30" aria-hidden="true"><rect x="1"
 
 const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
 const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-const VERSED_MARK='<path d="M15 12.5c-3-2-7-2.5-11-1.5v13c4-1 8-.5 11 1.5c3-2 7-2.5 11-1.5V11c-4-1-8-.5-11 1.5Z" fill="#f3e9d2"/><path d="M15 12.5V26" stroke="#14112a" stroke-width="1.6"/><path d="M15 2.5c2.6 2.8 3 5 1.6 6.6c-.6.7-1 .9-1.6.9s-1-.2-1.6-.9C12 7.5 12.4 5.3 15 2.5Z" fill="#e8b54a"/>';
 const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
 const SOON_MARK='<circle cx="15" cy="15" r="12" fill="none" stroke="#8a8fb0" stroke-width="3" stroke-dasharray="4 4"/><text x="15" y="21" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#8a8fb0">?</text>';
 
@@ -180,12 +179,7 @@ const GAMES=[
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
    ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Bad Print','#7a3fd0','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>']]},
- {name:'Versed',tagline:'A theology quiz for people who\'ve read the books',url:'https://claude.ai/artifact/QB3XRCuR5QD4FB1eJuFGYn',
-  screen:'#14112a',body:'#3a2f6e',btn:'#8f6214',tile:'#14112a',word:'#f3e9d2',mark:VERSED_MARK,
-  facts:'206 cited questions from scripture, myth and old chronicles. Take on the computer in a quiz duel, or see how deep you can go.',
-  modes:[['Quiz Duel','#c23a3a','<rect x="6" y="14" width="34" height="48" rx="6" fill="#f3e9d2" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14112a" transform="rotate(10 47 34)"/><circle cx="47" cy="34" r="7" fill="#e8b54a"/>'],
-   ['Descent','#3a2f6e','<path d="M8 14h16v14h16v14h16v14h8" stroke="#f3e9d2" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="18" r="7" fill="#e8b54a"/>']]}
+   ['Bad Print','#7a3fd0','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,7 +199,7 @@ const logo=g=>{const L=lines(g.name);if(L.length<2)return `<svg viewBox="0 0 ${M
 
 /* Arcade cabinets: side panel (shadow plane), front, light edge, screen, control deck, base. */
 const cab=(g,i)=>{
-  const x=45+i*300, live=!g.soon;
+  const x=45+(4-GAMES.length)*150+i*300, live=!g.soon; /* the hall fits four cabinets; fewer sit centred */
   const scr=live?`${lines(g.name).length>1?`<g transform="translate(${x+94} 76) scale(1.1)">${g.mark}</g><text text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="21" fill="${g.word}"><tspan x="${x+110}" y="132">${esc(lines(g.name)[0])}</tspan><tspan x="${x+110}" y="155">${esc(lines(g.name).slice(1).join(' '))}</tspan></text>`:`<g transform="translate(${x+90} 80) scale(1.35)">${g.mark}</g><text x="${x+110}" y="150" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="24" fill="${g.word}">${esc(g.name)}</text>`}<text class="blink" x="${x+110}" y="180" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="13" fill="${g.word}" opacity=".85">PRESS PLAY</text>`
     :`<text x="${x+110}" y="146" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#c9cbe0">Coming soon</text>`;
   const sheet=g.soon?`<path d="M${x-6} 60 Q${x+110} 40 ${x+226} 60 L${x+236} 300 Q${x+180} 312 ${x+150} 300 Q${x+110} 316 ${x+70} 300 Q${x+30} 312 ${x-16} 300Z" fill="#ffffff" opacity=".22"/>`:'';
@@ -243,7 +237,7 @@ document.getElementById('cards').innerHTML=GAMES.map(g=>`
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
-const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Bad Print':'badprint','Quiz Duel':'quizduel','Descent':'descent'};
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Bad Print':'badprint'};
 const PLAYS={};
 const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
 const ranked=Object.keys(PLAYS).length>0;
