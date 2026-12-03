@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and cookies · Crank it!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--muted:light-dark(#5d6078,#a4a8cc);--hall:light-dark(#ff5a36,#c63a1c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+header{background:var(--hall);color:#fff;padding:14px max(5vw,16px)}
+header a{color:#fff;font:800 24px/1 Montserrat,sans-serif;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1{font:800 clamp(30px,5vw,42px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:800 22px/1.2 Montserrat,sans-serif;margin:32px 0 8px}
+.date{color:var(--muted);margin:0 0 24px}
+a{color:inherit}
+button{font:600 16px Montserrat,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#1d2bd8;color:#fff;cursor:pointer}
+button[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a href="/">Crank it!</a></header>
+<main>
+<h1>Privacy and cookies</h1>
+<p class="date">Last updated December 2026</p>
+
+<p>Crank it! makes free browser games. You don't need an account, and we don't ask for your name or email to play. This page explains what is stored when you visit and who stores it.</p>
+
+<h2>What we keep</h2>
+<p>Your best scores and a few game settings are saved in your own browser (local storage) so the games remember them next time. They never leave your device, and you can delete them by clearing your browser's site data.</p>
+<p>If you send feedback from the home page, it opens your own email app and the message goes to us like any other email. We use it only to reply and fix the games.</p>
+
+<h2>Advertising</h2>
+<p>We show ads to keep the games free. The ads are served by Google AdSense, which is a third-party vendor. Google and its partners use cookies to serve ads based on your earlier visits to this site and other sites.</p>
+<ul>
+  <li>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</li>
+  <li>You can turn off personalised advertising in Google's <a href="https://myadcenter.google.com/">My Ad Center</a>, or opt out of some other vendors' personalised ads at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
+</ul>
+<p>If you're in the European Economic Area, the UK or Switzerland, we ask for your consent before any ad cookies are used, through a message from Google. You can change your choice at any time.</p>
+<p><button id="consent" type="button" hidden>Change my privacy and cookie choices</button></p>
+
+<h2>Hosting</h2>
+<p>The site is hosted on Cloudflare, which processes basic technical data such as IP addresses to deliver pages and protect the site from abuse. Fonts load from Google Fonts.</p>
+
+<h2>Children</h2>
+<p>The games are made for a general audience and are not directed at children under 13.</p>
+
+<h2>Contact</h2>
+<p>Questions about this page? Use the feedback form on the <a href="/#feedback">home page</a>.</p>
+</main>
+<script>
+/* "Change my choices" reopens Google's consent message (AdSense Privacy & messaging). It shows only where that message runs. */
+window.googlefc = window.googlefc || {}; googlefc.callbackQueue = googlefc.callbackQueue || [];
+googlefc.callbackQueue.push({CONSENT_DATA_READY: () => {
+  const b = document.getElementById('consent');
+  if (typeof googlefc.showRevocationMessage === 'function') { b.hidden = false; b.onclick = () => googlefc.showRevocationMessage(); }
+}});
+</script>
+</body>
+</html>

@@ -10,7 +10,8 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
 | `games/versed/` | Versed: quiz games built on a verified question bank |
 | `games/dashboard/` | Dashboard page |
-| `games/shared/` | The shared end screen and rules screen. Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
+| `games/site/` | Site-wide pages copied to the site root, such as `/privacy/` |
+| `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 
 Each game folder's `OVERVIEW.md` describes it in more detail.
 
@@ -32,3 +33,13 @@ Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which
 - leaves out the internal dashboard and the `data-tools` folders
 
 To check a build locally: `node build.mjs`, then `cd dist` and `python -m http.server 8000`.
+
+## Ads (Google AdSense)
+
+Ads are off until `site.config.json` has your AdSense publisher ID. Then the build adds the AdSense script to every page, writes `/ads.txt`, and shows a display ad in two places only: on the home page between the games list and About us, and on each game's end screen under "Keep playing". Nothing shows during play.
+
+1. Put your publisher ID (`ca-pub-` and 16 digits) in `adsenseClient`. That alone lets AdSense verify the site.
+2. Once the site is approved, create two display ad units in AdSense (Ads > By ad unit) and put their IDs in `adSlots.home` and `adSlots.end`.
+3. The EU/UK/Swiss consent banner is AdSense's own: turn on Privacy & messaging > European regulations in AdSense. No code needed.
+
+Local copies and the claude.ai artifact versions never load ads.
