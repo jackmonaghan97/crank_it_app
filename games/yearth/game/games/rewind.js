@@ -1,6 +1,20 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
-SC.G.rewind = function (app) {
-  const N = 5, today = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date()), Y0 = SC.REWIND_MIN, Y1 = SC.REWIND_MAX, $ = id => app.querySelector('#' + id);
+/* daily puzzle: the same five rounds for everyone on a date (shared/daily.js, id 'yearth'); opt.daily from the #daily route */
+SC.rewindSet = (key, N) => SC.shuffle(SC.REWIND.map((_, k) => k), SC.rng('rewind' + key)).slice(0, N || 5);
+/* yesterday's answers and one fun fact: how a figure from that year compares with today's */
+SC.rewindYesterday = () => {
+  const y = ARCADE.day(-1); if (y.n < 1) return null;
+  const set = SC.rewindSet(y.key).map(k => SC.REWIND[k]), rand = SC.rng('fact' + y.key), facts = [];
+  for (const d of set) {
+    const now = SC.SNAP.find(x => x.i === d.i); if (!now) continue;
+    if (d.le && now.le && Math.abs(now.le - d.le) >= 5) facts.push(`In ${d.y}, people in ${d.c} could expect to live ${Math.round(d.le)} years. By ${SC.SNAP_YEAR} it was ${Math.round(now.le)}.`);
+    if (d.f && now.f && Math.abs(now.f - d.f) >= 1) facts.push(`In ${d.y}, women in ${d.c} had ${d.f.toFixed(1)} babies on average. By ${SC.SNAP_YEAR} it was ${now.f.toFixed(1)}.`);
+    if (d.im && now.im && d.im / now.im >= 2) facts.push(`In ${d.y}, ${Math.round(d.im)} of every 1,000 babies born in ${d.c} died before their first birthday. By ${SC.SNAP_YEAR} it was ${+now.im.toFixed(1)}.`);
+  }
+  return {n: y.n, items: set.map(d => `${d.c}: ${d.y}`), fact: facts.length ? facts[Math.floor(rand() * facts.length)] : ''};
+};
+SC.G.rewind = function (app, opt) {
+  const N = 5, today = ARCADE.day().key, Y0 = SC.REWIND_MIN, Y1 = SC.REWIND_MAX, $ = id => app.querySelector('#' + id);
   app.innerHTML = SC.head('rewind', 'One real country, one moment in time, six official statistics. Slide the dial to the year you think it is. Closer guesses earn more points.') + `
   <div class="row" style="justify-content:flex-start;margin:0 0 12px"><button class="btn" id="tD" style="background:var(--soft);color:var(--ink)">Daily puzzle</button><button class="btn" id="tP" style="background:var(--soft);color:var(--ink)">Practice</button></div>
   <section class="stage" style="--c:#1d2bd8" aria-live="polite"><div id="body"></div></section>
@@ -10,9 +24,9 @@ SC.G.rewind = function (app) {
   function start(m) {
     mode = m; r = 0; res = [];
     $('tD').style.outline = m === 'daily' ? '3px solid #1d2bd8' : ''; $('tP').style.outline = m === 'practice' ? '3px solid #1d2bd8' : '';
-    set = SC.shuffle(SC.REWIND.map((_, k) => k), m === 'daily' ? SC.rng('rewind' + today) : Math.random).slice(0, N);
-    const done = m === 'daily' && SC.store.get('dr_' + today);
-    if (done) { res = done; finish(); return; }
+    set = m === 'daily' ? SC.rewindSet(today, N) : SC.shuffle(SC.REWIND.map((_, k) => k)).slice(0, N);
+    const saved = m === 'daily' && ARCADE.daily.load('yearth');
+    if (saved) { res = saved.res || []; r = res.length; if (saved.done || r >= N) { finish(true); return; } }
     round();
   }
   function round() {
@@ -38,6 +52,7 @@ SC.G.rewind = function (app) {
   function lock() {
     const d = SC.REWIND[set[r]], g = +$('yr').value, diff = Math.abs(g - d.y), pts = Math.max(0, 1000 - 40 * diff);
     res.push({c: d.c, y: d.y, g, pts, diff});
+    if (mode === 'daily') ARCADE.daily.save('yearth', {res});
     const pos = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2) + '%', lo = Math.min(g, d.y), hi = Math.max(g, d.y);
     $('pn').innerHTML = `<div class="pop"><div class="big">+${pts}</div>
       <p class="msg">${diff === 0 ? `Spot on: it's ${d.y}!` : `It was ${d.y}. You were ${diff} year${diff > 1 ? 's' : ''} ${g < d.y ? 'early' : 'late'}.`}</p>
@@ -51,18 +66,19 @@ SC.G.rewind = function (app) {
     const host = $('pn').firstElementChild;
     SC.bonus(host, d.i, b => {
       res[res.length - 1].pts += b;
+      if (mode === 'daily') ARCADE.daily.save('yearth', {res});
       host.insertAdjacentHTML('beforeend', `<button class="go" id="nx">${r === N - 1 ? 'See my score' : 'Next round'}</button>`);
       $('nx').onclick = () => { r++; r >= N ? finish() : round(); }; $('nx').focus();
     });
   }
-  function finish() {
-    const t = res.reduce((s, x) => s + x.pts, 0);
-    if (mode === 'daily') SC.store.set('dr_' + today, res);
-    SC.end($('body'), {id: 'rewind', label: mode === 'daily' ? 'Daily puzzle · ' + today : 'Practice', total: t, max: 5500,
+  function finish(revisit) {
+    const t = res.reduce((s, x) => s + x.pts, 0), grid = res.map(sq).join('');
+    SC.end($('body'), {id: 'rewind', label: mode === 'daily' ? 'Daily puzzle #' + ARCADE.day().n : 'Practice', total: t, max: 5500,
       rank: t >= 4800 ? 'Time lord' : t >= 3600 ? 'Seasoned historian' : t >= 2500 ? 'Good sense of time' : t >= 1500 ? 'A bit jet-lagged' : 'Lost in time',
       head: ['Country', 'Real', 'You', 'Points'], rows: res.map(x => [x.c, x.y, x.g, x.pts]),
-      share: (mode === 'daily' ? today + ' ' : '') + res.map(sq).join(''), again: () => start('practice')});
+      share: grid, again: () => start('practice'),
+      daily: mode === 'daily' ? {id: 'yearth', grid, revisit, yesterday: SC.rewindYesterday()} : null});
   }
-  $('tD').onclick = () => start('daily'); $('tP').onclick = () => start('practice');
-  start('daily');
+  $('tD').onclick = () => { if (location.hash === '#daily') start('daily'); else location.hash = 'daily'; }; $('tP').onclick = () => start('practice');
+  start(opt && opt.daily ? 'daily' : 'practice');
 };

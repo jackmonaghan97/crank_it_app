@@ -1,22 +1,40 @@
 /* Search Off: two terms, vote for the one looked up more over the whole window, then both curves on one chart. */
 window.PS = window.PS || {}; PS.G = PS.G || {};
-PS.G.versus = function (app) {
-  const D = PS.DATA, N = 8, PLAN = [1, 1, 1, 2, 2, 2, 3, 3], $ = id => app.querySelector('#' + id);
+/* the eight matchups, easy to hard. rand: a date seed for the daily puzzle (shared/daily.js, id 'searchparty') */
+PS.versusRounds = (rand = Math.random) => {
+  const D = PS.DATA, PLAN = [1, 1, 1, 2, 2, 2, 3, 3], used = new Set(), out = [];
+  for (const lv of PLAN) {
+    const p = PS.shuffle(D.pairs.filter(p => p.level === lv && !used.has(p.a) && !used.has(p.b)), rand)[0]
+      || PS.shuffle(D.pairs.filter(p => !used.has(p.a) && !used.has(p.b)), rand)[0];
+    if (!p) break;
+    used.add(p.a); used.add(p.b);
+    const A = [p.a, p.a], B = [p.b, p.b];
+    out.push(rand() < .5 ? { a: A, b: B, g: p.g } : { a: B, b: A, g: p.g });
+  }
+  return out;
+};
+PS.versusYesterday = () => {
+  const y = ARCADE.day(-1); if (y.n < 1) return null;
+  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key)), rand = ARCADE.rng('fact' + y.key), facts = [];
+  const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a, r = Math.max(sa, sb) / Math.min(sa, sb);
+    const ser = PS.ser(W[1], g), pk = ser.indexOf(Math.max(...ser));
+    if (r >= 2) facts.push(`People searched ${W[0]} ${r >= 10 ? Math.round(r) : r.toFixed(1)} times as much as ${L[0]}. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
+    else facts.push(`${W[0]} beat ${L[0]} by just ${Math.round((r - 1) * 100)}%. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
+    return `${W[0]} beat ${L[0]}`; });
+  return { n: y.n, items, fact: facts.length ? facts[Math.floor(rand() * facts.length)] : '' };
+};
+PS.G.versus = function (app, opt) {
+  const D = PS.DATA, N = 8, $ = id => app.querySelector('#' + id);
+  let daily = !!(opt && opt.daily);
   app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Two searches, one vote: which did the world search more, from ${PS.esc(PS.span())}? It starts easy and ends neck and neck. 100 points per right call, ${N} rounds.</p><section id="body" aria-live="polite"></section>`;
   let rounds, t, score, log, okd;
-  function pick() {
-    const used = new Set(), out = [];
-    for (const lv of PLAN) {
-      const p = PS.shuffle(D.pairs.filter(p => p.level === lv && !used.has(p.a) && !used.has(p.b)))[0]
-        || PS.shuffle(D.pairs.filter(p => !used.has(p.a) && !used.has(p.b)))[0];
-      if (!p) break;
-      used.add(p.a); used.add(p.b);
-      const A = [p.a, p.a], B = [p.b, p.b];
-      out.push(Math.random() < .5 ? { a: A, b: B, g: p.g } : { a: B, b: A, g: p.g });
-    }
-    return out;
+  function start(isDaily) {
+    daily = isDaily === true;
+    rounds = PS.versusRounds(daily ? ARCADE.rng('versus' + ARCADE.day().key) : Math.random); t = 0; score = 0; log = []; okd = [];
+    const saved = daily && ARCADE.daily.load('searchparty');
+    if (saved) { log = saved.res.log; okd = saved.res.okd; t = okd.length; score = 100 * okd.filter(Boolean).length; if (saved.done || t >= rounds.length) { finish(true); return; } }
+    ask();
   }
-  function start() { rounds = pick(); t = 0; score = 0; log = []; okd = []; ask(); }
   const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts</span></div>`;
   function ask() {
     const { a, b } = rounds[t];
@@ -30,6 +48,7 @@ PS.G.versus = function (app) {
     const W = win === 'a' ? a : b, Lo = win === 'a' ? b : a, ratio = Math.max(sa, sb) / Math.min(sa, sb);
     if (ok) score += 100; okd.push(ok);
     log.push([`${a[0]} vs ${b[0]}`, W[0], ok ? '+100' : '0']);
+    if (daily) ARCADE.daily.save('searchparty', { res: { log, okd } });
     const gap = ratio >= 2 ? `${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)} times the search interest of` : `${Math.round((ratio - 1) * 100)}% more search interest than`;
     $('body').innerHTML = head() + `<div class="pop"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Right call!' : 'Not this time.'}</p>
       <p style="margin:0 0 6px;font-size:17px"><b>${PS.esc(W[0])}</b> drew ${gap} ${PS.esc(Lo[0])} since ${PS.esc(PS.mlabel(0))}.</p>
@@ -40,10 +59,11 @@ PS.G.versus = function (app) {
     PS.mount($('body'));
     $('nx').onclick = () => { t++; t < rounds.length ? ask() : finish(); }; $('nx').focus({ preventScroll: true });
   }
-  function finish() {
-    const r = score / (rounds.length * 100);
+  function finish(revisit) {
+    const r = score / (rounds.length * 100), grid = okd.map(o => o ? '🟩' : '🟥').join('');
     const rank = r === 1 ? 'Trend oracle' : r >= .75 ? 'Zeitgeist reader' : r >= .5 ? 'Casual browser' : 'Off the grid';
-    PS.end($('body'), { id: 'versus', total: score, max: rounds.length * 100, rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: okd.map(o => o ? '🟩' : '🟥').join(''), again: start });
+    PS.end($('body'), { id: 'versus', total: score, max: rounds.length * 100, rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: grid, again: () => start(false), label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
+      daily: daily ? { id: 'searchparty', grid, revisit, yesterday: PS.versusYesterday() } : null });
   }
-  start();
+  start(daily);
 };
