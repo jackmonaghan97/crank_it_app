@@ -16,3 +16,4 @@ desktop.ini
 # Build output (made by build.mjs)
 dist/
 .wrangler/
+mobile-check-out/

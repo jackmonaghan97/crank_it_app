@@ -13,7 +13,7 @@
   function init() {
     if (!document.querySelector('[data-legal]')) {
       const s = document.createElement('style');
-      s.textContent = '.ca-legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;padding:18px 16px 24px;font-size:13px;opacity:.8}.ca-legal a{color:inherit;padding:6px 0}';
+      s.textContent = '.ca-legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;padding:18px 16px 24px;font-size:13px;opacity:.8}.ca-legal a{color:inherit;padding:12px 0}';
       document.head.appendChild(s);
       const nav = document.createElement('nav');
       nav.className = 'ca-legal'; nav.setAttribute('aria-label', 'Legal');
