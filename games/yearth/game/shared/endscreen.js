@@ -40,7 +40,6 @@
   A.SITE = [
     {brand: 'Yearth', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
     {brand: 'Stock Jock', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of Nasdaq in four quick trades.'},
-    {brand: 'Versed', url: 'https://claude.ai/artifact/QB3XRCuR5QD4FB1eJuFGYn', c: '#5a3fc0', d: 'Quiz duels on scripture, myth and old chronicles.'},
     {brand: 'Search Party', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
 

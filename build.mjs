@@ -4,7 +4,8 @@
 // Links to the games' claude.ai artifact versions are rewritten to the site's own paths.
 //   dist/            <- games/site/ (site-wide pages such as /privacy/)
 //   dist/ads.js      <- games/shared/ads.js (the games carry their own copy in shared/)
-// The internal dashboard (games/dashboard) and the data-tools folders are not published.
+// The internal dashboard (games/dashboard), the data-tools folders and archive/ (shelved games) are not published.
+// Shelved games' old URLs are redirected to the home page by games/site/_redirects.
 // Ads: when site.config.json has an adsenseClient (ca-pub-...), every page gets the AdSense script and the slot IDs,
 // and dist/ads.txt is written. With it empty the site builds with no ads at all.
 // GDPR: every page gets /legal.js (privacy policy and cookie settings links); Google Fonts links are swapped for the
@@ -17,13 +18,12 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { join } from 'node:path';
 
 const OUT = 'dist';
-const GAMES = { yearth: 'yearth', bullpit: 'bullpit', popularsearch: 'search', versed: 'versed' }; // source folder -> URL path
+const GAMES = { yearth: 'yearth', bullpit: 'bullpit', popularsearch: 'search' }; // source folder -> URL path
 const LINKS = {                                    // claude.ai artifact id -> site path
   H4BnMfnfhPKo4oXBbiaBhY: '/',                     // home
   CmXVeMzk2CUzkGaAxMaAXS: '/yearth/',
   '5yfruMxCP6x26opaLsAcFf': '/bullpit/',
   RZFVWV39smCg4kxL6N71n3: '/search/',
-  QB3XRCuR5QD4FB1eJuFGYn: '/versed/',
 };
 
 rmSync(OUT, { recursive: true, force: true });
