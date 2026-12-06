@@ -1,10 +1,11 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
 /* daily puzzle: the same five rounds for everyone on a date (shared/daily.js, id 'yearth'); opt.daily from the #daily route */
-SC.rewindSet = (key, N) => SC.shuffle(SC.REWIND.map((_, k) => k), SC.rng('rewind' + key)).slice(0, N || 5);
+/* puzzle #n's five rounds, dealt so no round comes back until all have been used, and no country two days running */
+SC.rewindSet = n => ARCADE.deal('rewind', n, [{pool: SC.REWIND.map((_, k) => k), count: 5}], (a, b) => SC.REWIND[a].i === SC.REWIND[b].i)[0];
 /* yesterday's answers and one fun fact: how a figure from that year compares with today's */
 SC.rewindYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const set = SC.rewindSet(y.key).map(k => SC.REWIND[k]), rand = SC.rng('fact' + y.key), facts = [];
+  const set = SC.rewindSet(y.n).map(k => SC.REWIND[k]), rand = SC.rng('fact' + y.key), facts = [];
   for (const d of set) {
     const now = SC.SNAP.find(x => x.i === d.i); if (!now) continue;
     if (d.le && now.le && Math.abs(now.le - d.le) >= 5) facts.push(`In ${d.y}, people in ${d.c} could expect to live ${Math.round(d.le)} years. By ${SC.SNAP_YEAR} it was ${Math.round(now.le)}.`);
@@ -14,7 +15,7 @@ SC.rewindYesterday = () => {
   return {n: y.n, items: set.map(d => `${d.c}: ${d.y}`), fact: facts.length ? facts[Math.floor(rand() * facts.length)] : ''};
 };
 SC.G.rewind = function (app, opt) {
-  const N = 5, today = ARCADE.day().key, Y0 = SC.REWIND_MIN, Y1 = SC.REWIND_MAX, $ = id => app.querySelector('#' + id);
+  const N = 5, today = ARCADE.day().n, Y0 = SC.REWIND_MIN, Y1 = SC.REWIND_MAX, $ = id => app.querySelector('#' + id);
   app.innerHTML = SC.head('rewind', 'One real country, one moment in time, six official statistics. Slide the dial to the year you think it is. Closer guesses earn more points.') + `
   <div class="row" style="justify-content:flex-start;margin:0 0 12px"><button class="btn" id="tD" style="background:var(--soft);color:var(--ink)">Daily puzzle</button><button class="btn" id="tP" style="background:var(--soft);color:var(--ink)">Practice</button></div>
   <section class="stage" style="--c:#1d2bd8" aria-live="polite"><div id="body"></div></section>
@@ -24,7 +25,7 @@ SC.G.rewind = function (app, opt) {
   function start(m) {
     mode = m; r = 0; res = [];
     $('tD').style.outline = m === 'daily' ? '3px solid #1d2bd8' : ''; $('tP').style.outline = m === 'practice' ? '3px solid #1d2bd8' : '';
-    set = m === 'daily' ? SC.rewindSet(today, N) : SC.shuffle(SC.REWIND.map((_, k) => k)).slice(0, N);
+    set = m === 'daily' ? SC.rewindSet(today) : SC.shuffle(SC.REWIND.map((_, k) => k)).slice(0, N);
     const saved = m === 'daily' && ARCADE.daily.load('yearth');
     if (saved) { res = saved.res || []; r = res.length; if (saved.done || r >= N) { finish(true); return; } }
     round();

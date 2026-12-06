@@ -20,6 +20,10 @@ Each game folder's `OVERVIEW.md` describes it in more detail.
 Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Rewind, Stock Jock's Ghost Chart and Search Party's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
 
 - The puzzle is picked from the date, so everyone gets the same one on the same calendar date. It resets at each player's own midnight, like Wordle. Puzzle #1 was 3 Dec 2026.
+- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Search Party term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Rewind has 31 rounds (about every 6 days), Ghost Chart 98 companies (about every 20 days), Search Off 125 matchups (about every 16 days).
+- `node tools/daily-check/check.mjs` checks the next three years of puzzles for every game. The build runs it, so a deploy stops if a change breaks it.
+- Changing a game's data (adding rounds, a data refresh) re-deals the puzzles from that day on, including today's for anyone halfway through it. Deploy data changes overnight if you can.
+- If midnight passes while a daily is open, the next answer isn't saved; the page reloads with the new day's puzzle.
 - One attempt a day: progress is saved after every answer (localStorage), so reloading carries on instead of restarting.
 - Streaks ("🔥 5 days in a row"), today's result and the best streak are saved in the player's browser only.
 - The end screen shows the emoji grid, the streak, a live countdown to the next puzzle, yesterday's answers with a fun fact, and "Share my result" (the phone's share sheet, or copy on a computer). Share text has no answers in it.

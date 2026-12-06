@@ -4,6 +4,7 @@
 
    How the day works (like Wordle): the puzzle is picked from the date, so everyone gets the same puzzle on the same
    calendar date, and it resets at the player's own local midnight. Puzzle #1 was 3 Dec 2026 (EPOCH below).
+   Each game deals its rounds with A.deal (no repeats until the pool is used up); tools/daily-check/check.mjs tests it.
    Nothing is sent anywhere: today's progress, the result and the streak live in this browser's localStorage:
      arcade_daily_<id>   today's puzzle: {key, n, res (the game's own progress), done, total, max, grid}
      arcade_streak_<id>  {last: 'YYYY-MM-DD' of the last finished daily, count, best}
@@ -12,6 +13,7 @@
    ARCADE.DAILY lists each game's daily (id -> brand, mini-game, page path). Games use:
      ARCADE.day(offset)       {key:'2026-12-03', n:1, label:'Thu 3 Dec'}; offset -1 = yesterday
      ARCADE.rng(seed)         seeded random numbers 0..1 (same seed, same numbers)
+     ARCADE.deal(seed, n, lanes, clash)  puzzle #n's picks from the pools, no repeats until a pool is used up
      ARCADE.daily.load(id)    today's saved state or null      ARCADE.daily.save(id, {res})
      ARCADE.daily.streak(id)  {count, best, today}             ARCADE.daily.status(id)
    and pass `daily: {id, grid, yesterday}` to ARCADE.end, which records the finish, the streak, and shows the
@@ -42,12 +44,62 @@
   A.rng = seed => { let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
     return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
 
+  /* A.deal(seed, n, lanes, clash): what daily puzzle #n uses, dealt like cards so nothing repeats too soon.
+     lanes: [{pool, count}] (one lane per difficulty, or just one). Returns one array of picks per lane.
+     Each lane's pool is shuffled into a deck (seeded, so it's the same for everyone) and each day takes the next cards.
+     A card comes back only once the rest of its deck has been dealt (and a whole puzzle never comes back). clash(a, b) (default: same item) says two cards
+     can't be on the same day, or on two days in a row; e.g. two rounds about the same country. If a pool is too
+     small for that, the "not yesterday" rule is dropped, never the "not twice today" one.
+     The deal is replayed from puzzle #1, so it depends only on the pools: keep them in a fixed order (the data files
+     do). Adding items to a pool re-deals the days after the change, which is fine; it never repeats sooner. */
+  const DEALS = {};
+  const mix = (a, rand) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(rand() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  A.deal = (seed, n, lanes, clash = (a, b) => a === b) => {
+    const id = seed + '|' + lanes.map(l => l.pool.length + 'x' + l.count).join(',');
+    const st = DEALS[id] = DEALS[id] || {days: [], seen: new Set(), bags: lanes.map(() => []), decks: lanes.map(() => 0), used: lanes.map(() => new Map())};
+    const total = lanes.reduce((s, l) => s + l.count, 0), key = (li, x) => li + ':' + lanes[li].pool.indexOf(x);
+    while (st.days.length < Math.max(1, n)) {
+      const day = st.days.length, prev = day ? st.days[day - 1].flat() : [], today = [], keys = [];
+      st.days.push(lanes.map((ln, li) => {
+        const bag = st.bags[li], got = [], used = st.used[li];
+        /* a new deck: cards dealt in the last half-deck's worth of days go to its end, so they don't come straight back */
+        const refill = () => {
+          const fresh = mix(ln.pool.filter(x => !bag.includes(x)), A.rng(seed + ':' + li + ':' + st.decks[li]++)), gap = ln.pool.length / ln.count / 2;
+          const recent = x => used.has(x) && day - used.get(x) < gap;
+          bag.push(...fresh.filter(x => !recent(x)), ...fresh.filter(recent));
+        };
+        for (const strict of [true, false]) {
+          for (let pass = 0; pass < 2 && got.length < ln.count; pass++) {
+            if (pass || !bag.length) refill();
+            for (let i = 0; i < bag.length && got.length < ln.count;) {
+              const x = bag[i], k = key(li, x);
+              const last = today.length === total - 1 && st.seen.has([...keys, k].sort().join());   /* never a whole puzzle twice */
+              if (!today.some(y => clash(x, y)) && !(strict && (prev.some(y => clash(x, y)) || last))) { bag.splice(i, 1); got.push(x); today.push(x); keys.push(k); used.set(x, day); } else i++;
+            }
+          }
+          if (got.length >= ln.count) break;
+        }
+        return got;
+      }));
+      st.seen.add(keys.sort().join());
+    }
+    return st.days[Math.max(1, n) - 1];
+  };
+
+  const ON = {};   /* the day each daily was opened on */
   A.daily = {
-    load(id) { const s = get('arcade_daily_' + id); return s && s.key === A.day().key ? s : null; },
-    save(id, part) { const d = A.day(), s = A.daily.load(id) || {key: d.key, n: d.n}; Object.assign(s, part); set('arcade_daily_' + id, s); return s; },
+    load(id) { const k = A.day().key, s = get('arcade_daily_' + id); ON[id] = k; return s && s.key === k ? s : null; },
+    /* if midnight passed while the puzzle was open, the answer belongs to yesterday's puzzle: don't save it under
+       today's, just reload so the player gets today's puzzle */
+    save(id, part) {
+      const d = A.day();
+      if (ON[id] && ON[id] !== d.key) { try { location.reload(); } catch (e) {} return null; }
+      const s = A.daily.load(id) || {key: d.key, n: d.n}; Object.assign(s, part); set('arcade_daily_' + id, s); return s;
+    },
     /* marks today's puzzle finished and moves the streak on (only once a day) */
     finish(id, part) {
       const s = A.daily.save(id, Object.assign({done: true}, part)), t = A.day().key, y = A.day(-1).key;
+      if (!s) return null;
       const k = get('arcade_streak_' + id) || {last: null, count: 0, best: 0};
       if (k.last !== t) { k.count = k.last === y ? k.count + 1 : 1; k.best = Math.max(k.best || 0, k.count); k.last = t; set('arcade_streak_' + id, k); }
       return s;
