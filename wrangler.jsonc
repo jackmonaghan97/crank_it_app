@@ -7,5 +7,8 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Needed by Workers Builds on PR branches, which run `wrangler preview`. Empty is fine:
+  // assets and compatibility settings above apply to previews too.
+  "previews": {}
 }
