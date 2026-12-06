@@ -65,7 +65,9 @@ Local copies and the claude.ai artifact versions never load ads.
 
 Each page's `<title>` and `<meta name="description">` (in its own `index.html`) are what Google shows in results, and the `og:` tags are what WhatsApp, iMessage, X and others show when someone shares a link. Keep titles under about 60 characters and descriptions under about 155.
 
-Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap. Once live, submit the sitemap in Google Search Console.
+Put the live address in `siteUrl` in `site.config.json` (like `https://crankit-game.com`). The build then adds each page's canonical link and the share image (`games/site/share.png`, 1200x630), and writes `/sitemap.xml`. `/robots.txt` is always written. Add new public pages to `PAGES` in `build.mjs` so they go in the sitemap.
+
+Each game page also gets a plain-HTML "About <game>" guide under the game (intro, how to play each mini-game, data sources, tips), so the page has real readable content before any script runs; Google AdSense rejects sites it sees as thin. The how-to-play steps come from each game's `rules.js`; the rest is in `guides.json`. The guide hides while a mini-game is open. `/about/` and `/contact/` live in `games/site/`. Once live, submit the sitemap in Google Search Console.
 
 `games/site/googlecea050c845999dd8.html` is the Google Search Console ownership file (served at `/googlecea050c845999dd8.html`). Never delete or edit it, or Google stops treating the site as verified.
 

@@ -1,0 +1,44 @@
+{
+  "_help": "Text for the 'About this game' guide that build.mjs adds under each game's main area, so the page has readable content for visitors and search engines (and for Google AdSense's content review) before the game script runs. Keys are the game folders in games/. The 'How to play' part is built from each game's own rules.js, so only the intro, data and tips live here.",
+  "yearth": {
+    "name": "Yearth",
+    "intro": [
+      "Yearth is a set of five short geography and history games built on real country statistics. Every number you see, from a country's population and life expectancy to its internet use and GDP per person, comes from the World Bank's World Development Indicators. Flags, official languages, driving sides and independence dates are added from public reference sources and checked by hand.",
+      "Each game takes about three minutes. You can play the daily puzzle, where everyone in the world gets the same rounds that day and you can compare scores, or practise as often as you like with new rounds every time."
+    ],
+    "data": "Statistics come from the World Bank (CC BY 4.0), country names and languages from the open mledoze/countries dataset (ODbL), and driving sides, languages and independence days from Wikidata and Wikipedia, restated in our own words. The full list, with licences, is on our credits page.",
+    "tips": [
+      "In Data Rewind, internet use is the best clock: almost every country was near zero before 1995 and climbed fast after 2005.",
+      "Fertility rates and infant deaths have fallen almost everywhere since 1960, so high values usually mean an early year.",
+      "In Data Duel, pick the stat where your country is strongest for its continent; the computer's card is hidden but its continent is not.",
+      "In Bullseye a narrow range scores big, but a miss scores nothing. Go wide when you are unsure."
+    ]
+  },
+  "bullpit": {
+    "name": "Stock Jock",
+    "intro": [
+      "Stock Jock is a set of four quick stock market games about the 100 companies in the Nasdaq-100 index. Revenue, profit and share counts come from companies' public SEC filings, and share prices from the SEC's published daily data, so every chart and number is real.",
+      "You don't need to know anything about investing to play. Each game teaches you something about how big companies grow, fall and recover, in about three minutes a round. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown."
+    ],
+    "data": "Company financials come from the SEC's public EDGAR filings, closing share prices from the SEC's published fails-to-deliver data, and the list of companies from the current members of the Nasdaq-100 index. Details and licences are on our credits page.",
+    "tips": [
+      "In Ghost Chart, look at the market-wide lines first: most stocks fell through 2022, so the size of that drop tells you how risky the company is.",
+      "In Pair Trade you can win even when both stocks fall. Only the gap between your long and your short matters.",
+      "In Bad Print, the fake fact is usually a number that is too round or too big for the company's size.",
+      "In Stock Duel, save your 3x bets for rounds where your card's stat is far ahead."
+    ]
+  },
+  "popularsearch": {
+    "name": "Search Party",
+    "intro": [
+      "Search Party is a higher or lower game about what the world searches for. Two quick games use real, month-by-month search interest going back to 2004, so you can see how fads, news stories, holidays and pandemics showed up in what people typed into a search box.",
+      "Every round ends with the real chart, so even a wrong guess shows you something surprising. Search Party uses Google Trends data and is not affiliated with Google."
+    ],
+    "data": "Search interest figures come from Google Trends, which reports each term's searches on a 0 to 100 scale relative to its own peak. We compare terms over the same period and region (worldwide). Details are on our credits page.",
+    "tips": [
+      "Everyday words often beat famous names, because people search them all year round, not only when they are in the news.",
+      "In Curve Match, a spike that repeats every year is a holiday or a season; one huge spike that fades is usually news or a viral moment.",
+      "Look at where a curve starts: a term that is flat until 2015 or 2020 is a newer app, product or event."
+    ]
+  }
+}
