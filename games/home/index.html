@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quick, curious, a little cheeky; every game runs on real, sourced facts
-   IDEA: an arcade hall where each cabinet is one game, lit up and waiting for a coin
-   PICTURE: a row of drawn arcade cabinets, one per game, screens showing each game's own mark; the last one under a dust sheet
+   IDEA: a row of quiz-show flip boards, each one spelling out a game and waiting to be played
+   PICTURE: drawn split-flap signs on posts, one per game, each with the game's own mark in a badge above its name in flaps
    COLOUR and TYPE: tomato hall, white floor of cards, each game keeps its own colour; Montserrat + Montserrat, as in the games
-   LAYOUT: header, tomato hero with the cabinet row, game cards in a grid, how we make games, footer */
+   LAYOUT: header, tomato hero with the flip-board row, game cards in a grid, how we make games, footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -51,7 +51,10 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .cabwrap:focus{outline:none}
 .blink{animation:blink 1.6s steps(2,end) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.blink{animation:none}.cab{transition:none}}
+.flap{transform-box:fill-box;transform-origin:center}
+.cabwrap:hover .flap,.cabwrap:focus-visible .flap{animation:flap .36s var(--d) ease-in-out}
+@keyframes flap{50%{transform:scaleY(.05)}}
+@media(prefers-reduced-motion:reduce){.blink,.flap{animation:none!important}.cab{transition:none}}
 .sec h2{font:800 clamp(28px,4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
 .about{background:var(--soft)}.about .in{max-width:720px}.about h2{margin-bottom:14px}.about p{margin:0 0 12px;font-size:17px}.about .more{font-weight:700;margin:18px 0 0}
 .fb .in{max-width:720px}
@@ -70,7 +73,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
 .list .go{font-weight:700;font-size:15px;white-space:nowrap}
 @media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
-.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;text-align:left}
+.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;padding-bottom:clamp(28px,4vw,56px);text-align:left}
 .daily h2{font:800 clamp(24px,3.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-align:center}
 .daily>p{margin:6px auto 16px;text-align:center}
 .daily .tm{font-variant-numeric:tabular-nums}
@@ -117,12 +120,12 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <h1>Think you know stuff? Prove it.</h1>
   <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
   <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
+  <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Flip boards, one for each game"></svg></div>
   <div class="daily" id="daily" hidden>
     <h2>Today's daily puzzles</h2>
     <p>The same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
     <div class="dgrid" id="dgrid"></div>
   </div>
-  <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Arcade cabinets, one for each game"></svg></div>
 </section>
 
 <section class="band sec" id="games"><div class="in">
@@ -220,32 +223,29 @@ const logo=g=>{const L=lines(g.name);if(L.length<2)return `<svg viewBox="0 0 ${M
   const w=Math.round(44+Math.max(...L.map(l=>l.length))*17.5);
   return `<svg class="two" viewBox="0 0 ${w} 62" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,16)">${g.mark}</g><text font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}"><tspan x="38" y="26">${esc(L[0])}</tspan><tspan x="38" y="56">${esc(L.slice(1).join(' '))}</tspan></text></svg>`};
 
-/* Arcade cabinets: side panel (shadow plane), front, light edge, screen, control deck, base. */
-const cab=(g,i)=>{
-  const x=45+(4-GAMES.length)*150+i*300, live=!g.soon; /* the hall fits four cabinets; fewer sit centred */
-  const scr=live?`${lines(g.name).length>1?`<g transform="translate(${x+94} 76) scale(1.1)">${g.mark}</g><text text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="21" fill="${g.word}"><tspan x="${x+110}" y="132">${esc(lines(g.name)[0])}</tspan><tspan x="${x+110}" y="155">${esc(lines(g.name).slice(1).join(' '))}</tspan></text>`:`<g transform="translate(${x+90} 80) scale(1.35)">${g.mark}</g><text x="${x+110}" y="150" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="24" fill="${g.word}">${esc(g.name)}</text>`}<text class="blink" x="${x+110}" y="180" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="13" fill="${g.word}" opacity=".85">PRESS PLAY</text>`
-    :`<text x="${x+110}" y="146" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#c9cbe0">Coming soon</text>`;
-  const sheet=g.soon?`<path d="M${x-6} 60 Q${x+110} 40 ${x+226} 60 L${x+236} 300 Q${x+180} 312 ${x+150} 300 Q${x+110} 316 ${x+70} 300 Q${x+30} 312 ${x-16} 300Z" fill="#ffffff" opacity=".22"/>`:'';
+/* Flip boards: a split-flap sign per game on a post, the game's mark in a badge, its name spelt out in flaps.
+   The flaps flip over in turn when the board is hovered or focused. */
+const board=(g,i)=>{
+  const cx=155+(4-GAMES.length)*150+i*300, live=!g.soon; /* the row fits four boards; fewer sit centred */
+  const rows=live?g.name.toUpperCase().split(' '):['SOON'], longest=Math.max(...rows.map(r=>r.length));
+  const tw=Math.min(27,Math.floor(196/longest)-3), th=40, gap=8, top=rows.length>1?140:164;
+  let n=0;const flaps=rows.map((r,ri)=>[...r].map((ch,k)=>{const fx=cx-r.length*(tw+3)/2+k*(tw+3)+1.5, fy=top+ri*(th+gap);
+    return `<g class="flap" style="--d:${(n++)*45}ms"><rect x="${fx}" y="${fy}" width="${tw}" height="${th}" rx="4" fill="#2a2633"/><text x="${fx+tw/2}" y="${fy+30}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="${Math.min(26,tw)}" fill="#fff">${esc(ch)}</text><rect x="${fx}" y="${fy+th/2-1}" width="${tw}" height="2" fill="#000" opacity=".75"/></g>`}).join('')).join('');
+  const body=live?g.body:'#c9cbe0';
   const inner=`<g class="cab">
-   <ellipse cx="${x+118}" cy="338" rx="128" ry="12" fill="#000" opacity=".18"/>
-   <path d="M${x+220} 36 l24 10 v284 l-24 -6z" fill="${g.body}" style="filter:brightness(.62)"/>
-   <path d="M${x} 36 h220 v288 h-220z" fill="${g.body}"/>
-   <path d="M${x} 36 h220 v8 h-220z" fill="#fff" opacity=".28"/>
-   <rect x="${x+14}" y="6" width="192" height="34" rx="8" fill="#14110f"/>
-   <text x="${x+110}" y="29" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#ffc629">${live?esc(g.name.toUpperCase()):'SOON'}</text>
-   <rect x="${x+16}" y="62" width="188" height="140" rx="12" fill="#14110f"/>
-   <rect x="${x+24}" y="70" width="172" height="124" rx="8" fill="${g.tile||g.screen}"/>
-   ${scr}
-   <path d="M${x-8} 218 h236 l-14 34 h-208z" fill="#14110f"/>
-   <circle cx="${x+50}" cy="232" r="9" fill="#ff5a36"/><circle cx="${x+80}" cy="236" r="9" fill="#ffc629"/>
-   <rect x="${x+140}" y="226" width="8" height="18" rx="4" fill="#ddd"/><circle cx="${x+144}" cy="224" r="8" fill="#ff5a36"/>
-   <rect x="${x+86}" y="268" width="48" height="30" rx="5" fill="#14110f" opacity=".55"/>
-   <rect x="${x+106}" y="274" width="8" height="18" rx="2" fill="#ffc629"/>
-   ${sheet}</g>`;
+   <ellipse cx="${cx}" cy="338" rx="128" ry="12" fill="#000" opacity=".18"/>
+   <rect x="${cx-5}" y="280" width="10" height="50" fill="#14110f"/><rect x="${cx-44}" y="322" width="88" height="10" rx="3" fill="#14110f"/>
+   <rect x="${cx-120}" y="30" width="240" height="262" rx="16" fill="${body}"/>
+   <path d="M${cx-120} 46a16 16 0 0 1 16-16h208a16 16 0 0 1 16 16v4h-240z" fill="#fff" opacity=".28"/>
+   <circle cx="${cx}" cy="84" r="34" fill="${live?(g.tile||'#fff'):'#fff'}" stroke="#14110f" stroke-width="5"/>
+   ${live?`<g transform="translate(${cx-22} 62) scale(1.45)">${g.mark}</g>`:SOON_MARK.replace('<circle',`<g transform="translate(${cx-22} 62) scale(1.45)"><circle`)+'</g>'}
+   <rect x="${cx-106}" y="128" width="212" height="${rows.length>1?112:64}" rx="10" fill="#14110f" transform="translate(0 ${rows.length>1?0:24})"/>
+   ${flaps}
+   ${live?`<text class="blink" x="${cx}" y="276" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="${g.body==='#ffc629'?'#14110f':'#fff'}">PRESS PLAY</text>`:''}</g>`;
   return live?`<a class="cabwrap" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)}">${inner}</a>`:`<g aria-hidden="true">${inner}</g>`;
 };
 document.getElementById('hall').innerHTML=
-  `<rect x="0" y="330" width="1240" height="30" fill="#000" opacity=".12"/>`+GAMES.map(cab).join('');
+  `<rect x="0" y="330" width="1240" height="30" fill="#000" opacity=".12"/>`+GAMES.map(board).join('');
 
 document.getElementById('cards').innerHTML=GAMES.map(g=>`
  <article class="card${g.soon?' soon':''}">
