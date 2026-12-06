@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Data Rewind** | blue | See one country's six stats for a hidden year, slide a dial to guess the year. Has a **Daily puzzle** (same set for everyone that day, seeded by date) and Practice mode. Share text uses 🟩🟨🟧🟥 squares. | 5 rounds; 1,000 for exact year, minus 40 per year off, plus 100-pt bonus question |
 | **Era Stack** | teal | Four historical events from one country, shuffled; tap them oldest to newest. | 5 countries; 250 per card in place, plus bonus question |
-| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). Computer picks its strongest stat relative to the deck. | 8 rounds, 125 per win |
+| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. | 8 rounds, 125 per win |
 | **Bullseye** | yellow | Set a range on a slider for a real number (life expectancy, area, population, income…). Narrower correct range scores more, a miss scores 0. | 5 rounds |
 | **Impostor** | purple | Four facts about a country (numbers, flag, language, driving side, independence); one is generated fake. Find it. | 5 rounds |
 

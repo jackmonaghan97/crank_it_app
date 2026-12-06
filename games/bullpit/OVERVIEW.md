@@ -6,7 +6,7 @@
 
 | Game | Colour | How it plays | Data window | Scoring |
 |---|---|---|---|---|
-| **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop). Turns alternate; the computer plays its card's strongest stat vs the deck. Before every reveal you size your bet 1x/2x/3x. | Last 6 months + latest annual report | 8 rounds; win +100×bet, lose −50×bet, floor 0; max 2,400 |
+| **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop). You pick the stat every round; the computer never picks. Before every reveal you size your bet 1x/2x/3x. | Last 6 months + latest annual report | 8 rounds; win +100×bet, lose −50×bet, floor 0; max 2,400 |
 | **Pair Trade** | green | Two companies (same sector half the time); go long one, short the other, $10,000 a side. Reveal shows both 6-month charts. | Last 6 months | Book = total P&L in dollars; best possible book shown |
 | **Ghost Chart** | blue | Unlabelled 6-month weekly price chart; pick which of four companies drew it. Optional hint (sector + market cap) halves the points. | Last 6 months | 5 charts; 200 clean, 100 with hint |
 | **Bad Print** | purple | Four facts about a company, one fake. Facts include revenue now and 5 years ago, profit margin, market cap, 6-month move, HQ, state of incorporation, fiscal year end, sector and former company names. | Any period (filings up to ~5+ years back) | 5 companies; 200 per catch |
