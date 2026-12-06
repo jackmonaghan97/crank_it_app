@@ -15,7 +15,7 @@ Both finish on the shared end screen (`game/shared/endscreen.js`, mode `score`, 
 - Source: Google Trends "Interest over time" CSVs, Worldwide, 2004 - present, downloaded by hand by Jack. Raw files in `data-tools/trends-raw/`.
 - Google allows reusing Trends data with the citation "Data source: Google Trends (https://www.google.com/trends)" (support.google.com/trends/answer/4365538). That citation is in the footer and under each chart. Automated pulling (pytrends or the site's hidden endpoints) breaks Google's terms, so it isn't used. Google's name appears only in the citation and a non-affiliation note, not in the branding.
 - Each export is a group whose terms share one 0-100 scale, so head-to-head pairs come only from terms in the same export (a four-term export = 6 pairs). `<1` counts as 0.5. The current, partial month is dropped.
-- Build: `python3 -I data-tools/merge_trends.py data-tools/trends-raw/ data-tools/trends-all.csv game/data.js`. Duplicate exports are skipped. `trends-all.csv` is the combined long-format CSV (group, term, month, interest).
+- Build: `python3 -I data-tools/merge_trends.py data-tools/trends-raw/ data-tools/trends-all.csv game/data.js`. Duplicate exports are skipped. Both Trends download layouts work: the older `multiTimeline.csv` and the newer `time_series_Worldwide_<from>_<to>.csv` (region read from the file name). `trends-all.csv` is the combined long-format CSV (group, term, month, interest).
 - Link lists for downloads: `trends-export-links.md` (batch 1) and `trends-export-links-batch2.md` (24 four-way matchups).
 - `build_data.py` + `terms.json` are an unused Wikipedia-pageviews alternative (needs wikimedia.org network access).
 
@@ -28,5 +28,6 @@ Both finish on the shared end screen (`game/shared/endscreen.js`, mode `score`, 
 - Trends data is sampled; re-downloading the same comparison can shift values by a point or two.
 
 ## Change log
+**6 Dec 2026:** new export Nelson Mandela / Amy Winehouse / Paris / Met Gala (the first in the newer `time_series_` layout), with definitions. Now 46 exports, 121 terms, 131 pairs.
 **6 Dec 2026:** one-line definitions under every search term in both games.
 **2 Dec 2026:** first prototype. By end of day: 44 exports, 114 terms, 119 head-to-head pairs, Jan 2004 to Nov 2026.
