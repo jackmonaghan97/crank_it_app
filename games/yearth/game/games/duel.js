@@ -2,13 +2,12 @@ window.SC = window.SC || {}; SC.G = SC.G || {};
 SC.G.duel = function (app) {
   const N = 8, K = ['p', 'a', 'le', 'f', 'im', 'g', 'n'], $ = id => app.querySelector('#' + id);
   const DECK = SC.SNAP.filter(d => K.every(k => d[k] !== null));
-  app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Whoever's turn it is picks a statistic, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
+  app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Every round you pick a statistic from your card, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
   <section class="stage" style="--c:#e8452c" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>The computer is smart</b><p>When it's the computer's turn, it picks its card's strongest stat compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Ties score nothing for either side.</p></div></div>`;
-  let you, cpu, t, turn, won, lost, log;
+  <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card is strongest compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Ties score nothing for either side.</p></div></div>`;
+  let you, cpu, t, won, lost, log;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
-  const pct = (k, v) => DECK.filter(d => beats(k, v, d[k])).length / (DECK.length - 1);
-  function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; turn = 'you'; won = 0; lost = 0; log = []; render(); }
+  function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; won = 0; lost = 0; log = []; render(); }
   function card(d, o) {
     if (o.hidden) return `<div style="background:#14110f;color:#fff;border-radius:18px;padding:16px;min-height:clamp(180px,32vh,420px);display:grid;place-items:center;text-align:center"><div><div style="font:800 64px/1 Montserrat,sans-serif;color:#ffc629">?</div><div style="margin-top:8px;opacity:.85">Computer's card</div>${o.from && SC.continent(o.from) ? `<div style="margin-top:10px;font:700 18px/1.2 Montserrat,sans-serif">A country in ${SC.continent(o.from)}</div>` : ''}${o.k ? `<div style="margin-top:12px;background:#ffc629;color:#14110f;border-radius:999px;padding:4px 14px;font-weight:700">Plays: ${SC.IND[o.k].k}</div>` : ''}</div></div>`;
     const bg = o.res === 'win' ? '#1f9d55' : o.res === 'lose' ? '#5d6078' : '#14110f';
@@ -23,18 +22,12 @@ SC.G.duel = function (app) {
   }
   function frame(left, right, below, title) {
     $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><span class="dots">${SC.dots(N, t)}</span><span>You ${won} · Computer ${lost}</span></div>
-      <h2 class="ctitle" style="font-size:clamp(24px,4vw,34px)">${title || (turn === 'you' ? 'Your turn: pick a stat' : "Computer's turn")}</h2>
+      <h2 class="ctitle" style="font-size:clamp(24px,4vw,34px)">${title || 'Pick a stat'}</h2>
       <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${left}${right}</div>${below || ''}`;
   }
   function render() {
-    if (turn === 'you') {
-      frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}));
-      $('body').querySelectorAll('[data-k]').forEach(b => b.onclick = () => play(b.dataset.k));
-    } else {
-      const k = K.reduce((a, b) => pct(b, cpu[t][b]) > pct(a, cpu[t][a]) ? b : a);
-      frame(card(you[t], {who: 'Your card', k}), card(null, {hidden: true, k, from: cpu[t].i}), `<button class="go" id="rv" style="background:#14110f">Reveal the computer's card</button>`);
-      $('rv').onclick = () => play(k); $('rv').focus();
-    }
+    frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}));
+    $('body').querySelectorAll('[data-k]').forEach(b => b.onclick = () => play(b.dataset.k));
   }
   function play(k) {
     const a = you[t][k], b = cpu[t][k], w = a === b ? 'tie' : beats(k, a, b) ? 'win' : 'lose';
@@ -44,7 +37,6 @@ SC.G.duel = function (app) {
       `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? 'You win!' : w === 'lose' ? 'Computer wins' : 'Tie'}</div>
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
       <p class="src">Source: World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
-    if (w === 'lose') turn = 'cpu'; else if (w === 'win') turn = 'you';
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }
   function finish() {
