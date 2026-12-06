@@ -39,7 +39,7 @@ PS.G.versus = function (app, opt) {
   function ask() {
     const { a, b } = rounds[t];
     $('body').innerHTML = head() + `<p class="q">Which was ${PS.VERB} more?</p>
-      <div class="pick pop"><button data-k="a" style="--c:var(--a)">${PS.GLASS}${PS.esc(a[0])}</button><span class="vs">vs</span><button data-k="b" style="--c:var(--b)">${PS.GLASS}${PS.esc(b[0])}</button></div>`;
+      <div class="pick pop"><button data-k="a" style="--c:var(--a)">${PS.GLASS}${PS.term(a[0])}</button><span class="vs">vs</span><button data-k="b" style="--c:var(--b)">${PS.GLASS}${PS.term(b[0])}</button></div>`;
     app.querySelectorAll('[data-k]').forEach(btn => btn.onclick = () => reveal(btn.dataset.k));
     app.querySelector('[data-k=a]').focus({ preventScroll: true });
   }

@@ -25,12 +25,12 @@ PS.G.curves = function (app) {
     const card = (c, i) => {
       const got = as[i], right = done && got && got[1] === c[1];
       return `<button class="cv ${done ? (right ? 'ok' : 'no') : ''}" data-c="${i}" ${done ? 'disabled' : ''} aria-label="Curve ${KEYS[i]}${got ? ', matched to ' + PS.esc(got[0]) : ''}">
-        <div class="lab"><span class="k">${KEYS[i]}</span><span class="t ${got ? 'f' : ''}">${got ? PS.esc(got[0]) : 'Tap a term, then here'}</span>${done && !right ? `<span class="fix">${PS.esc(c[0])}</span>` : ''}</div>
+        <div class="lab"><span class="k">${KEYS[i]}</span><span class="t ${got ? 'f' : ''}">${got ? PS.term(got[0]) : 'Tap a term, then here'}</span>${done && !right ? `<span class="fix">${PS.esc(c[0])}</span>` : ''}</div>
         ${PS.chart([{ v: PS.ser(c[1], R.g), col: COLS[i], w: 2.2 }], { max: 100, small: true, label: 'Curve ' + KEYS[i] })}</button>`;
     };
     const placed = new Set(as.filter(Boolean).map(x => x[1]));
     $('body').innerHTML = head() + (done ? '' : `<p class="hint">${sel ? `Now tap the curve for <b>${PS.esc(sel[0])}</b>.` : 'Pick a term first.'}</p>
-      <div class="chips">${R.terms.map((x, j) => `<button class="chip ${sel && sel[1] === x[1] ? 'on' : ''} ${placed.has(x[1]) ? 'used' : ''}" data-t="${j}">${PS.esc(x[0])}</button>`).join('')}</div>`) +
+      <div class="chips">${R.terms.map((x, j) => `<button class="chip ${sel && sel[1] === x[1] ? 'on' : ''} ${placed.has(x[1]) ? 'used' : ''}" data-t="${j}">${PS.term(x[0])}</button>`).join('')}</div>`) +
       `<div class="cgrid">${R.curves.map(card).join('')}</div>` +
       (done ? `<p class="src">Worldwide monthly search interest, all four on one scale (100 = the busiest month of any of them). Data source: Google Trends. Hover or tap a curve for any month.</p><button class="go" id="nx">${t + 1 < rounds.length ? 'Next round' : 'See my score'}</button>`
         : `<p style="margin-top:14px"><button class="go t" id="ck" ${as.every(Boolean) ? '' : 'disabled'}>Check my matches</button></p>`);

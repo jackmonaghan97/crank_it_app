@@ -19,9 +19,14 @@ Both finish on the shared end screen (`game/shared/endscreen.js`, mode `score`, 
 - Link lists for downloads: `trends-export-links.md` (batch 1) and `trends-export-links-batch2.md` (24 four-way matchups).
 - `build_data.py` + `terms.json` are an unused Wikipedia-pageviews alternative (needs wikimedia.org network access).
 
+### Term definitions
+- `game/defs.js` (`PS.DEFS`) gives every term a one-line definition, shown under the term on the Search Off buttons, the Curve Match term chips and matched curve cards, and the home page example. It says which sense is meant ("Cows" = the farm animal, "Queen" = the band). Hand-written, kept under about 50 characters for phones. Add one whenever a new export brings a new term.
+- "Grinder" was exported as typed; its definition says it means Grindr, the dating app, though Trends counts every search for the word.
+
 ### Known data quirks
 - "ChatGPT" as a search term reads near zero until 2025 in these exports, so it's left out of Curve Match (still used in Search Off, where the numbers are what Trends shows).
 - Trends data is sampled; re-downloading the same comparison can shift values by a point or two.
 
 ## Change log
+**6 Dec 2026:** one-line definitions under every search term in both games.
 **2 Dec 2026:** first prototype. By end of day: 44 exports, 114 terms, 119 head-to-head pairs, Jan 2004 to Nov 2026.
