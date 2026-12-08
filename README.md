@@ -53,6 +53,8 @@ GitHub runs these on every pull request (`.github/workflows/checks.yml`). Don't 
 
 Run them yourself with `npm ci`, `npx playwright install`, then `npm run lint` and `npm test` (add `--project desktop-safari` for one browser). `npm run test:live` runs the browser checks against crankit-game.com.
 
+A plain-English list of every check, what it costs and how to switch each on or off is in `docs/QUALITY-CHECKS.md`.
+
 Every Monday at 07:00 UTC, `.github/workflows/weekly-live-check.yml` runs the same checks against the live site and opens a GitHub issue if anything fails. You can also start it by hand from the Actions tab.
 
 ## Deploy (Cloudflare)
