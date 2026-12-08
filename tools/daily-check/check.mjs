@@ -38,6 +38,7 @@ const GAMES = {
   'Search Party · Search Off': {
     game: 'popularsearch', files: ['data.js', 'shared/daily.js', 'games/versus.js'],
     pool: c => c.PS.DATA.pairs.length, perDay: 8,
+    lanes: c => [[1, 3], [2, 3], [3, 2]].map(([lv, count]) => ({ size: c.PS.DATA.pairs.filter(p => p.level === lv).length, count })), // must match PS.versusDaily
     day: (c, n) => c.PS.versusDaily(n).map(p => p.a + ' v ' + p.b),
     group: (c, n) => c.PS.versusDaily(n).flatMap(p => [p.a, p.b]),    // no search term two days running
   },
@@ -62,8 +63,10 @@ for (const [name, g] of Object.entries(GAMES)) {
     }
     for (const x of d) { if (last.has(x)) minGap = Math.min(minGap, i - last.get(x)); last.set(x, i); }
   });
-  // a round can't come back before the rest of its pool has been dealt (when a deck runs out the cards from the last few days go to the end of the new one, so allow half a deck)
-  const want = Math.floor(P / g.perDay / 2);
+  // a round can't come back before the rest of its pool has been dealt (when a deck runs out the cards from the last few days go to the end of the new one, so allow half a deck).
+  // Games that deal from several lanes (one per difficulty) have a deck per lane, so the shortest allowed gap is the smallest lane's half deck.
+  const lanes = g.lanes ? g.lanes(c) : [{ size: P, count: g.perDay }];
+  const want = Math.min(...lanes.map(l => Math.floor(l.size / l.count / 2)));
   if (minGap < Math.max(2, want)) fail(`a round came back after only ${minGap} days (expected at least ${Math.max(2, want)})`);
   if (failed === before) console.log(`  ok: ${DAYS} puzzles, all different, no round on two days in a row, shortest gap before a round repeats ${minGap} days`);
 }
