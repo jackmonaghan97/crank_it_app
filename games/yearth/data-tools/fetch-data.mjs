@@ -206,7 +206,7 @@ async function main() {
   }
   log(`Era Stack: ${Object.keys(EV).length} countries (${Object.keys(CUR.EVENTS).length} hand-written)`);
   L.push(Object.entries(EV).map(([k, v]) => ` ${k}:${JSON.stringify(v)}`).join(',\n'), '};', '');
-  L.push('/* Flags: Unicode flag emoji, drawn with Google\'s Noto Color Emoji font so they look the same on every device */');
+  L.push('/* Flags: Unicode flag emoji, drawn by the device, or with Google\'s Noto Color Emoji font where it has no flags */');
   L.push('SC.ISO2 = ' + J(Object.fromEntries(snap.map(({c}) => [c.i, c.iso2]))) + ';');
   L.push('SC.flagChar = iso => String.fromCodePoint(...[...SC.ISO2[iso]].map(c => 127397 + c.charCodeAt(0)));');
   L.push('/* flags people often mix up: used for trickier wrong answers */');
