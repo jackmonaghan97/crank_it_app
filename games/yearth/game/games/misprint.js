@@ -20,10 +20,11 @@ SC.misprintRound = (idx, rand, prev = []) => {
   /* a history fact: an event from this country that had (or had not yet) happened by that year */
   const ev = SC.EVENTS[d.i] || [], before = ev.filter(e => e[0] <= d.y - 2), after = ev.filter(e => e[0] >= d.y + 6);
   const facts = [];
-  /* random order, but facts the previous round showed go last, so consecutive rounds show different facts */
-  const keys = nums.map(k => [rand() + (prev.includes(k) ? 1 : 0), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  const withEvent = before.length && after.length;
-  for (const k of keys.slice(0, withEvent ? 2 : 3)) facts.push({k, v: d[k], today: now[k]});
+  const keys = nums.map(k => [rand(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const withEvent = before.length && after.length, pick = keys.slice(0, withEvent ? 2 : 3);
+  /* back-to-back rounds may share facts, but at least one number must be new */
+  if (pick.every(k => prev.includes(k))) { const fresh = keys.find(k => !prev.includes(k)); if (fresh) pick[pick.length - 1] = fresh; }
+  for (const k of pick) facts.push({k, v: d[k], today: now[k]});
   if (withEvent) facts.push({k: 'ev', real: one(before), fake: one(after)});
   const fk = Math.floor(rand() * facts.length);
   facts.forEach((f, j) => {
