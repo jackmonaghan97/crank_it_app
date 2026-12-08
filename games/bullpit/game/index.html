@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock Jock: stock market game and Nasdaq quiz | Crank it!</title>
-<meta name="description" content="Free stock market game on the 100 biggest Nasdaq companies. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
+<title>Stock Jock: stock market game and company quiz | Crank it!</title>
+<meta name="description" content="Free stock market game on the 100 companies in the Nasdaq-100 index. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crank it!">
-<meta property="og:title" content="Stock Jock: stock market game and Nasdaq quiz | Crank it!">
-<meta property="og:description" content="Free stock market game on the 100 biggest Nasdaq companies. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
+<meta property="og:title" content="Stock Jock: stock market game and company quiz | Crank it!">
+<meta property="og:description" content="Free stock market game on the 100 companies in the Nasdaq-100 index. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: trading-floor banter, quick and confident; every number is real and sourced
-   IDEA: four arcade "desks" about the last six months of the biggest Nasdaq companies
+   IDEA: four arcade "desks" about the last six months of the Nasdaq-100 companies
    COLOUR and TYPE: deep navy floor, ticker green and red for moves, one accent per game; Montserrat throughout
    LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
 :root{color-scheme:dark;--bg:#0a0f1e;--ink:#eef2ff;--soft:#121a30;--line:#24304f;--muted:#94a0c2;--up:#19c37d;--dn:#ff4d5e;--gold:#ffc629;--link:#8fb4ff}
@@ -185,7 +185,7 @@ BP.GAMES=[
   ic:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/><path d="M38 40l7-9 5 5 7-10" stroke="#19c37d" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(10 47 34)"/>'},
  {id:'pair',t:'Pair Trade',c:'#0c8a5f',d:'Two companies. Go long one and short the other, then see the real six-month spread land in your book.',
   ic:'<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
- {id:'ghost',t:'Ghost Chart',c:'#3a4fd8',d:'An unlabelled six-month price chart. Which of four big Nasdaq names drew it?',
+ {id:'ghost',t:'Ghost Chart',c:'#3a4fd8',d:'An unlabelled six-month price chart. Which of four big companies drew it?',
   ic:'<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="58" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#ffc629" text-anchor="middle">?</text>'},
  {id:'badprint',t:'Bad Print',c:'#7a3fd0',d:'Four facts about a company, from its filings over the years. One is a bad print. Find it.',
   ic:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/><text x="52.5" y="60" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">!</text>'}
@@ -225,7 +225,7 @@ BP.chart=(lines,o={})=>{
 BP.MACRO=[['20220224','Russia invades Ukraine'],['20221130','ChatGPT launches, kicking off the AI boom'],['20230310','Silicon Valley Bank collapses'],['20240805','Global market sell-off as a popular yen-funded trade unwinds'],['20241105','US presidential election'],['20250127','A cheap Chinese AI model rattles AI and chip stocks'],['20250402','Sweeping US import tariffs announced']];
 BP.macroFor=dates=>{const out=[],gap=Math.max(3,Math.round(dates.length/30));BP.MACRO.forEach(([d,t])=>{const i=dates.findIndex(g=>g>=d);if(i>0&&d>=dates[0]&&(!out.length||i-out[out.length-1].i>=gap))out.push({i,t})});return out};
 function landing(app){
-  app.innerHTML=`<section class="hero"><h1>Six months of Nasdaq in four quick trades</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade, name the ghost chart and catch the bad print.</p></section>
+  app.innerHTML=`<section class="hero"><h1>Six months of the stock market in four quick trades</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade, name the ghost chart and catch the bad print.</p></section>
   <div id="daily-card">${ARCADE.dailyCard('stockjock','#daily')}</div>
   <div class="cabs">${BP.GAMES.map(g=>{const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Every number comes from public SEC data. Window: ${BP.WIN}.</p></div><div><b>The Nasdaq-100</b><p>All 100 current members, including foreign names like ASML and Arm. Market caps are worked out from SEC data.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
@@ -235,12 +235,12 @@ function tape(){
   const t=BP.CO.filter(c=>c.mv!==null).slice(0,40);
   BP.$('tape').innerHTML=`<div>${t.map(c=>`<span><b>${c.t}</b><span class="${BP.cls(c.mv)}">${BP.pct(c.mv,1)}</span></span>`).join('')}<span>6-month moves, ${BP.WIN}</span></div>`;
 }
-BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Chart pins come from each company's SEC filings; market-event lines and Bad Print's CEO, product and biggest-business facts are written by us from public knowledge as of mid-2026. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
+BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). No Nasdaq market data is used, and Stock Jock is not affiliated with Nasdaq, Inc. Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Chart pins come from each company's SEC filings; market-event lines and Bad Print's CEO, product and biggest-business facts are written by us from public knowledge as of mid-2026. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
 function route(){
   const id=location.hash.slice(1),app=BP.$('app');
   if(id==='daily'){const m=BP.meta('ghost');BP.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Stock Jock';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:BP.RULES&&BP.RULES.ghost},()=>{BP.G.ghost(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
   BP.$('nav').innerHTML='<a href="#daily">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
-  if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Stock Jock';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Stock Jock: stock market game and Nasdaq quiz | Crank it!';landing(app)}
+  if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Stock Jock';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Stock Jock: stock market game and company quiz | Crank it!';landing(app)}
   window.scrollTo(0,0);
 }
 tape();
