@@ -1,0 +1,30 @@
+{
+  "_note": "Read by merge_trends.py. rename: exported term (after the automatic capitalisation) -> name players see. drop: terms left out of every group because their line is near flat (peak under 5 on their export's scale), which makes a dull Search Off reveal and an unreadable Curve Match curve.",
+  "rename": {
+    "Día De Los Muertos": "Día de los Muertos",
+    "Giro D'Italia": "Giro d'Italia",
+    "Tour De France": "Tour de France",
+    "Cinco De Mayo": "Cinco de Mayo"
+  },
+  "drop": [
+    "AI Bubble",
+    "Dark Web",
+    "Heat Stroke",
+    "Las Posadas",
+    "Midsummer",
+    "Monsoon Rains",
+    "Mulled Wine",
+    "Notre-Dame Fire",
+    "Paris Marathon",
+    "Prime Day",
+    "Rickroll",
+    "6/7",
+    "Singles Day",
+    "Ski Holiday",
+    "Summer Holiday",
+    "Tax Return",
+    "Time Person of the Year",
+    "Allergies",
+    "Veganuary"
+  ]
+}
