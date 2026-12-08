@@ -16,7 +16,7 @@
  *
  * Environment overrides for testing against a mirror: WB_BASE, META_URL, WD_SPARQL.
  */
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -177,8 +177,19 @@ async function main() {
   L.push('SC.FACT = {', snap.map(({c}) => ` ${c.i}:${J(c.fact)}`).join(',\n'), '};');
   L.push('SC.POWERS = ' + JSON.stringify(CUR.POWERS) + ';');
   L.push(...readFileSync(resolve(HERE, 'static-overlap.js'), 'utf8').replace(/\r/g, '').trimEnd().split('\n'), '');
-  L.push('/* Timeline events: widely documented events and their years. ic = drawn emblem. */', 'SC.EVENTS = {');
-  L.push(Object.entries(CUR.EVENTS).filter(([k]) => kept.has(k)).map(([k, v]) => ` ${k}:${JSON.stringify(v)}`).join(',\n'), '};', '');
+  L.push('/* Timeline events. Hand-written (curated.json) or generated from Wikidata events with 50,000+ English Wikipedia views a year (events.json). ic = drawn emblem. */', 'SC.EVENTS = {');
+  /* hand-written events win; generated ones (events.json from fetch-events.mjs) fill the other countries */
+  const GEN = existsSync(resolve(HERE, 'events.json')) ? JSON.parse(readFileSync(resolve(HERE, 'events.json'), 'utf8')).events : {};
+  const drop = new Set(CUR.EVENT_DROP || []);
+  const EV = {};
+  for (const iso of [...kept].sort()) {
+    if (CUR.EVENTS[iso]) { EV[iso] = CUR.EVENTS[iso]; continue; }
+    if ((CUR.EVENT_SKIP || []).includes(iso)) continue;
+    const L = (GEN[iso] || []).filter(e => !drop.has(`${iso}:${e[1]}`));
+    if (L.length >= 4) EV[iso] = L;
+  }
+  log(`Era Stack: ${Object.keys(EV).length} countries (${Object.keys(CUR.EVENTS).length} hand-written)`);
+  L.push(Object.entries(EV).map(([k, v]) => ` ${k}:${JSON.stringify(v)}`).join(',\n'), '};', '');
   L.push('/* Flags: Unicode flag emoji, drawn with Google\'s Noto Color Emoji font so they look the same on every device */');
   L.push('SC.ISO2 = ' + J(Object.fromEntries(snap.map(({c}) => [c.i, c.iso2]))) + ';');
   L.push('SC.flagChar = iso => String.fromCodePoint(...[...SC.ISO2[iso]].map(c => 127397 + c.charCodeAt(0)));');
@@ -186,7 +197,7 @@ async function main() {
   L.push('SC.LOOK = ' + J(Object.fromEntries(Object.entries(CUR.LOOK).filter(([k]) => kept.has(k)).map(([k, v]) => [k, v.filter(x => kept.has(x))]))) + ';');
   L.push("SC.flagOpts = (iso, n) => { const look = SC.shuffle(SC.LOOK[iso] || []), rest = SC.shuffle(Object.keys(SC.ISO2).filter(x => x !== iso && !look.includes(x))); return [...look, ...rest].slice(0, n); };");
   mkdirSync(dirname(OUT), {recursive: true});
-  writeFileSync(OUT, L.join('\r\n') + '\r\n');
+  writeFileSync(OUT, L.join('\n') + '\n');
   log(`Wrote ${OUT}: ${snap.length} countries, ${rewind.length} Rewind rounds, snapshot ${SNAP_YEAR}.`);
 }
 
