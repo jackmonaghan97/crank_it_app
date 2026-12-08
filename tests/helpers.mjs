@@ -3,11 +3,13 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 
-export const PAGES = ['/', '/yearth/', '/stock-jock/', '/search-party/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/'];
+// Game pages come from site-names.json, so a renamed or new game is tested without editing this file.
+const NAMES = JSON.parse(readFileSync('site-names.json', 'utf8'));
+export const GAMES = Object.fromEntries(NAMES.games.map(g => [g.source, g.path])); // source folder -> page path
+export const PAGES = ['/', ...Object.values(GAMES), '/about/', '/contact/', '/privacy/', '/terms/', '/credits/'];
 
-// Game pages and their mini-games, read from each game's own list ({id:'duel',t:'Data Duel',...}) so new mini-games
+// Each game's mini-games, read from each game's own list ({id:'duel',t:'Data Duel',...}) so new mini-games
 // are tested without editing this file. Every game also has a daily puzzle at #daily.
-export const GAMES = { yearth: '/yearth/', bullpit: '/stock-jock/', popularsearch: '/search-party/' };
 export const MINI_GAMES = Object.entries(GAMES).flatMap(([src, path]) => {
   const html = readFileSync(`games/${src}/game/index.html`, 'utf8');
   return [...new Set([...html.matchAll(/\{id:'([a-z]+)',t:'([^']+)'/g)].map(m => m[1]))].concat('daily')

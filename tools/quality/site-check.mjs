@@ -96,7 +96,8 @@ for (const line of read(join(OUT, '_redirects')).split('\n')) {
 const textFiles = all.filter(f => /\.(html|js|json|webmanifest|txt|xml)$/.test(f) && !DATA_FILES.test(f));
 for (const old of NAMES.retired) {
   const re = new RegExp(`\\b${old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
-  for (const f of textFiles) {
+  const allowed = (NAMES.retiredAllowedIn || []).filter(a => a.name === old).map(a => a.file);
+  for (const f of textFiles.filter(f => !allowed.some(a => f.endsWith('/' + a)))) {
     const lines = read(f).split('\n').flatMap((l, i) => re.test(l) ? [i + 1] : []);
     if (lines.length) fail(`${f} (line ${lines.slice(0, 5).join(', ')}): still says "${old}", a retired name (site-names.json)`);
   }

@@ -37,7 +37,7 @@ Use it to decide what to switch on, or as the brief if you ever want someone (or
 Runs on the entire site every time, whatever the change touched.
 
 - **Links and files:** every internal link, script, image and font on every page exists; links to a `#section` land on a real section; every page can be reached from the home page; every page is in the sitemap; redirects go to real pages.
-- **Game names:** the names in `site-names.json` must appear in each game's page title, link-preview title, guide, home page card, About page, Credits page, daily puzzle, end screens and feedback form. Retired names (Bullpit, Popular Search, Versed) must not appear anywhere.
+- **Game names:** the names in `site-names.json` must appear in each game's page title, link-preview title, guide, home page card, About page, Credits page, daily puzzle, end screens and feedback form. Retired names (Search Party, Bullpit, Popular Search, Versed) must not appear anywhere.
 - **Consistency:** each daily puzzle's title matches the mini-game it opens; each game's copy of the shared files matches the original.
 - **To rename a game:** change the name in `site-names.json`, add the old name to `retired`, and the check lists every place still to change.
 - **Where:** `tools/quality/site-check.mjs` and `site-names.json`.
