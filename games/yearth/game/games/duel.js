@@ -1,11 +1,21 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
 SC.G.duel = function (app) {
   const N = 8, K = ['p', 'a', 'le', 'f', 'im', 'g', 'n'], $ = id => app.querySelector('#' + id);
+  const FUN = Object.keys(SC.XIND || {});                     /* the extra stats: obesity, coffee, McDonald's… */
   const DECK = SC.SNAP.filter(d => K.every(k => d[k] !== null));
-  app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Every round you pick a statistic from your card, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
+  /* each round offers 5 stats: 3 of the core ones and 2 extras, shuffled, and only stats both cards have */
+  const offer = (a, b) => {
+    const both = k => a[k] !== null && a[k] !== undefined && b[k] !== null && b[k] !== undefined;
+    const core = SC.shuffle(K.filter(both)), fun = SC.shuffle(FUN.filter(both));
+    const pick = [...core.slice(0, 3), ...fun.slice(0, 2)];
+    return pick.length < 5 ? [...pick, ...core.slice(3, 3 + 5 - pick.length)] : pick;
+  };
+  const lowerWins = k => !SC.IND[k].hi;
+  const srcOf = k => SC.IND[k].src ? `${SC.IND[k].src}, ${SC.IND[k].y}` : `World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2' : SC.IND[k].code}, ${SC.SNAP_YEAR}`;
+  app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Every round your card shows five statistics, a different mix each time. Pick one, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
   <section class="stage" style="--c:#e8452c" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card is strongest compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Rounds won in a row multiply your points, up to ×2 at five. Ties score nothing and keep your combo.</p></div></div>`;
-  let you, cpu, t, won, lost, log, cb, total;
+  let you, cpu, t, won, lost, log, cb, total, keys;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
   function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; won = 0; lost = 0; log = []; cb = ARCADE.combo(); total = 0; render(); }
   function card(d, o) {
@@ -13,8 +23,8 @@ SC.G.duel = function (app) {
     const bg = o.res === 'win' ? '#1f9d55' : o.res === 'lose' ? '#5d6078' : '#14110f';
     return `<div style="background:#fff;color:#14110f;border-radius:18px;padding:12px 14px;border:4px solid ${o.res ? bg : '#fff'}">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px"><b style="font:800 21px/1.15 Montserrat,sans-serif;overflow-wrap:anywhere">${SC.flag(d.i, 26)} ${SC.esc(d.c)}</b><span style="font-size:13px;color:#5d6078;white-space:nowrap">${o.who}</span></div>
-      ${K.map(k => {
-        const m = SC.IND[k], hl = o.k === k, inner = `<span style="color:#5d6078;font-size:14px">${m.k}${k === 'im' ? ' <i style="font-style:normal;font-size:12px">(lower wins)</i>' : ''}</span><b style="font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere">${SC.esc(m.fmt(d[k]))}</b>`;
+      ${(o.keys || keys).map(k => {
+        const m = SC.IND[k], hl = o.k === k, inner = `<span style="color:#5d6078;font-size:14px">${m.k}${lowerWins(k) ? ' <i style="font-style:normal;font-size:12px">(lower wins)</i>' : ''}</span><b style="font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere">${SC.esc(m.fmt(d[k]))}</b>`;
         const st = `display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;min-height:44px;padding:6px 10px;margin-top:4px;border-radius:10px;text-align:left;border:0;background:${hl ? (o.res === 'win' ? '#dff5e8' : o.res === 'lose' ? '#eceef5' : '#fff1c2') : '#f6f6f8'}`;
         return o.click ? `<button data-k="${k}" style="${st};cursor:pointer;color:#14110f">${inner}</button>` : `<div style="${st}">${inner}</div>`;
       }).join('')}
@@ -26,6 +36,7 @@ SC.G.duel = function (app) {
       <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${left}${right}</div>${below || ''}`;
   }
   function render() {
+    keys = offer(you[t], cpu[t]);
     frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}));
     $('body').querySelectorAll('[data-k]').forEach(b => b.onclick = () => play(b.dataset.k));
   }
@@ -38,7 +49,7 @@ SC.G.duel = function (app) {
     frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
       `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? 'Computer wins' : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
-      <p class="src">Source: World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
+      <p class="src">Source: ${SC.esc(srcOf(k))}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
     const pn = $('body').querySelector('.panel'); if (h) ARCADE.fx.good(pn, '+' + h.pts, h); else if (near) ARCADE.fx.near(pn); else if (w === 'lose') ARCADE.fx.bad(pn);
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }

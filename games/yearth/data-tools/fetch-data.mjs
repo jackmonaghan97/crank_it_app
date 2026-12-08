@@ -19,6 +19,7 @@
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {extraStats} from './extra-stats.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : undefined; };
@@ -139,6 +140,17 @@ async function main() {
 
   /* Data Rewind: curated picks first (values refreshed), then automatic picks */
   const kept = new Set(snap.map(s => s.c.i)), nameOf = Object.fromEntries(snap.map(s => [s.c.i, s.c.c]));
+
+  /* extra Data Duel stats (extra-stats.mjs): values rounded to 3 significant decimals, plus the year range each covers */
+  const XS = await extraStats({meta: rc, names: nameOf, pop: Object.fromEntries(snap.map(s => [s.c.i, s.d.p]))});
+  const X = {}, XY = {};
+  for (const [k, v] of Object.entries(XS)) {
+    X[k] = {}; const ys = [];
+    for (const iso of kept) if (v[iso] && v[iso][0] !== null && isFinite(v[iso][0])) { X[k][iso] = +(+v[iso][0]).toPrecision(4); if (v[iso][1]) ys.push(v[iso][1]); }
+    const lo = Math.min(...ys), hi = Math.max(...ys);
+    XY[k] = ys.length ? (lo === hi ? String(lo) : `${lo}–${hi}`) : '';
+    log(`  ${k}: ${Object.keys(X[k]).length} of ${kept.size} countries, ${XY[k]}`);
+  }
   const rewRow = (iso, y) => {
     const r = {c: nameOf[iso], i: iso, y}; for (const k of ['p', 'le', 'f', 'im', 'g', 'n']) r[k] = round(val(k, iso, y), DIGITS[k]);
     return CORE.every(k => r[k] !== null) ? r : null;
@@ -172,6 +184,10 @@ async function main() {
   L.push('SC.SNAP.forEach(d => d.a = SC.AREA[d.i]);');
   L.push("SC.fmtArea = a => a >= 1e6 ? (a / 1e6).toFixed(2) + ' million km²' : a < 100 ? (+a.toFixed(1)) + ' km²' : Math.round(a).toLocaleString('en-US') + ' km²';");
   L.push("SC.IND.a = {k: 'Area', u: 'square kilometres (' + SC.SNAP_YEAR + ')', fmt: SC.fmtArea, hi: true, code: 'AG.SRF.TOTL.K2'};", '');
+  L.push('/* Extra Data Duel stats by ISO3, and the year(s) they cover. Sources: see SC.XIND below and data-tools/extra-stats.mjs */');
+  L.push('SC.X = {', Object.entries(X).map(([k, v]) => ` ${k}:${J(v)}`).join(',\n'), '};');
+  L.push('SC.XY = ' + JSON.stringify(XY) + ';');
+  L.push(...readFileSync(resolve(HERE, 'static-extra.js'), 'utf8').replace(/\r/g, '').trimEnd().split('\n'), '');
   L.push('/* Country facts. Hand-written in curated.json where present, otherwise mledoze/countries (language) and Wikidata (driving side).');
   L.push('   d: driving side, l: official language(s), x: independence year and from whom (hand-written only) */');
   L.push('SC.FACT = {', snap.map(({c}) => ` ${c.i}:${J(c.fact)}`).join(',\n'), '};');

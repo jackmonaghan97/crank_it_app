@@ -24,8 +24,8 @@ SC.RULES = {
   "headline": "Beat the computer",
   "steps": [
    "You and the computer each get 8 country cards.",
-   "You pick a stat on your card every round. The computer never picks.",
-   "The higher number wins the round, except infant deaths, where lower wins.",
+   "Every round your card shows five stats: three classics and two odd ones, like coffee or McDonald's per person. Pick one. The computer never picks.",
+   "The higher number wins the round, except infant deaths, where lower wins. A stat only shows up when both countries have a figure for it.",
    "The computer's card stays hidden until the reveal, but you can see which continent it is from."
   ],
   "score": "125 points per round won. Win more rounds than the computer to win the game."
