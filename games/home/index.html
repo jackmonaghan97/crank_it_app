@@ -102,6 +102,22 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
 .pill{align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;border:2px dashed var(--line);color:var(--muted);border-radius:999px;padding:10px 18px}
+.trophies .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.tstat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.tstat b{font:800 20px/1.2 Montserrat,sans-serif}
+.tstat .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.tstat .bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.tstat .bar i{display:block;height:100%;background:#ffc629;border-radius:5px}
+.tstat small{font-size:14px;color:var(--muted)}
+.trophies .bh{font:800 22px/1.2 Montserrat,sans-serif;margin:26px 0 10px}.trophies .bh span{font-size:16px;color:var(--muted);font-weight:600}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.badges li.on{border-color:#ffc629;background:color-mix(in srgb,#ffc629 12%,transparent)}
+.badges li i{font-style:normal;font-size:30px;flex:none;width:40px;text-align:center;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.badges li:not(.on) i{filter:grayscale(1);opacity:.35}
+.badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+.list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
+@media(max-width:900px){.trophies .tgrid{grid-template-columns:1fr}}
 footer{background:var(--hall);color:var(--hallink);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer .brand{font-size:22px}
@@ -113,7 +129,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 <body>
 <header><div class="in">
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
-  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -139,6 +155,14 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <ol class="list" id="list"></ol>
 </div></section>
 
+<section class="band sec trophies" id="badges" hidden><div class="in">
+  <h2>Your trophy shelf</h2>
+  <p class="lede">Stars, streaks and badges you've earned. They're saved in this browser only, so nobody else sees them.</p>
+  <div class="tgrid" id="tstats"></div>
+  <h3 class="bh">Badges <span id="bcount"></span></h3>
+  <ul class="badges" id="blist"></ul>
+</div></section>
+
 <div class="band" id="ad-home" hidden></div>
 
 <section class="band sec about" id="about"><div class="in">
@@ -153,7 +177,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <p class="lede">Tell us what's broken, what's wrong or what you'd add. We read everything and fix the games from it.</p>
   <form id="fbf" novalidate>
     <div class="row">
-      <label>Game<select id="fbg"><option>Search Party</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
+      <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
       <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
     </div>
     <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
@@ -164,11 +188,12 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 
 <footer class="band"><div class="in">
   <a class="brand" href="#top" aria-label="Back to top"><span class="word"></span></a>
-  <p>Made for the know-it-all in you. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Search Party uses Google Trends data and is not affiliated with Google.</p>
+  <p>Made for the know-it-all in you. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
   <p data-legal><a href="/about/">About us</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms of use</a> · <a href="/credits/">Credits</a> · <a href="/privacy/">Privacy policy</a> · <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
 </div></footer>
 
 <script src="daily.js"></script>
+<script src="rewards.js"></script>
 <script>
 {
 /* Studio name: change it here and every mention on the page follows.
@@ -186,7 +211,7 @@ const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="n
 const SOON_MARK='<circle cx="15" cy="15" r="12" fill="none" stroke="#8a8fb0" stroke-width="3" stroke-dasharray="4 4"/><text x="15" y="21" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#8a8fb0">?</text>';
 
 const GAMES=[
- {name:'Search Party',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
+ {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
   screen:'#14110f',body:'#ffc629',btn:'#2f49ff',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   facts:'Monthly search interest since 2004. Data source: Google Trends.',
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
@@ -199,9 +224,9 @@ const GAMES=[
    ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>']]},
- {name:'Stock Jock',daily:'stockjock',tagline:'Six months of Nasdaq in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
-  facts:'The 100 biggest Nasdaq companies, from free SEC filings, refreshed nightly',
+  facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
    ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
@@ -271,6 +296,21 @@ document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.h
 if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
   dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
   document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
+
+/* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.
+   Only the live site shares one browser storage between the home page and the games, so only it fills this in. */
+if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
+  const sh=document.getElementById('badges'),A=ARCADE,got=A.badges.all();
+  document.getElementById('tstats').innerHTML=GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const s=A.stars.brand(g.name),k=A.daily.streak(g.daily);
+    return `<div class="tstat"><b>${esc(g.name)}</b><div class="row"><span>⭐ ${s.stars} of ${s.max} stars</span><span>${s.played} of ${A.GAME_COUNT[g.name]||0} played</span></div>
+    <div class="bar" role="img" aria-label="${s.stars} of ${s.max} stars"><i style="width:${s.max?Math.round(100*s.stars/s.max):0}%"></i></div>
+    <small>${k.count?`🔥 ${k.count}-day daily streak`:'No daily streak yet'}${k.best>k.count?` · best ${k.best}`:''}${k.frz?` · 🧊 ${k.frz} freeze${k.frz>1?'s':''}`:''}</small></div>`}).join('');
+  document.getElementById('bcount').textContent=`${A.BADGES.filter(b=>got[b.id]).length} of ${A.BADGES.length}`;
+  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}"><i aria-hidden="true">${b.i}</i><span><b>${esc(b.t)}${got[b.id]?'':' <span style="display:inline;font-weight:600">· locked</span>'}</b><span>${esc(b.d)}</span></span></li>`).join('');
+  sh.hidden=false;
+  /* mini stars on the All games list */
+  document.querySelectorAll('#list li').forEach((li,i)=>{const m=all[i],id=MODE_IDS[m.n],n=id?A.stars.get(m.g,id):null;if(n!==null)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
+}
 
 const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
 fbf.addEventListener('submit',ev=>{ev.preventDefault();

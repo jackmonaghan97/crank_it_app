@@ -5,6 +5,7 @@
 //   dist/            <- games/site/ (site-wide pages such as /privacy/)
 //   dist/ads.js      <- games/shared/ads.js (the games carry their own copy in shared/)
 //   dist/daily.js    <- games/shared/daily.js (daily puzzles, streaks, countdown; for the home page)
+//   dist/rewards.js  <- games/shared/rewards.js (stars and badges; for the home page's trophy shelf)
 // The internal dashboard (games/dashboard), the data-tools folders and archive/ (shelved games) are not published.
 // Shelved games' old URLs are redirected to the home page by games/site/_redirects.
 // Ads: when site.config.json has an adsenseClient (ca-pub-...), every page gets the AdSense script and the slot IDs,
@@ -26,12 +27,12 @@ import { runInNewContext } from 'node:vm';
 execFileSync(process.execPath, ['tools/daily-check/check.mjs'], { stdio: 'inherit' });
 
 const OUT = 'dist';
-const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'search-party' }; // source folder -> URL path
+const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'popularity-contest' }; // source folder -> URL path
 const LINKS = {                                    // claude.ai artifact id -> site path
   H4BnMfnfhPKo4oXBbiaBhY: '/',                     // home
   CmXVeMzk2CUzkGaAxMaAXS: '/yearth/',
   '5yfruMxCP6x26opaLsAcFf': '/stock-jock/',
-  RZFVWV39smCg4kxL6N71n3: '/search-party/',
+  RZFVWV39smCg4kxL6N71n3: '/popularity-contest/',
 };
 
 rmSync(OUT, { recursive: true, force: true });
@@ -41,6 +42,7 @@ for (const [src, path] of Object.entries(GAMES)) cpSync(join('games', src, 'game
 cpSync('games/site', OUT, { recursive: true });
 cpSync('games/shared/ads.js', join(OUT, 'ads.js'));
 cpSync('games/shared/daily.js', join(OUT, 'daily.js')); // the home page's "Today's daily puzzles" cards
+cpSync('games/shared/rewards.js', join(OUT, 'rewards.js')); // the home page's trophy shelf (stars, streaks, badges)
 
 const CONFIG = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const CLIENT = (CONFIG.adsenseClient || '').trim();
@@ -75,7 +77,7 @@ const localFonts = (html, f) => html
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
-const PAGES = ['/', '/yearth/', '/stock-jock/', '/search-party/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
+const PAGES = ['/', '/yearth/', '/stock-jock/', '/popularity-contest/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
 const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
 <meta property="og:url" content="${SITE}${pagePath(f)}">

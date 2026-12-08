@@ -19,8 +19,9 @@ SC.G.rewind = function (app, opt) {
   app.innerHTML = SC.head('rewind', 'One real country, one moment in time, six official statistics. Slide the dial to the year you think it is. Closer guesses earn more points.') + `
   <div class="row" style="justify-content:flex-start;margin:0 0 12px"><button class="btn" id="tD" style="background:var(--soft);color:var(--ink)">Daily puzzle</button><button class="btn" id="tP" style="background:var(--soft);color:var(--ink)">Practice</button></div>
   <section class="stage" style="--c:#1d2bd8" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Read the readouts</b><p>Babies per woman, infant deaths and internet use change fast over the decades. They're your best clues.</p></div><div><b>Mind the dollars</b><p>Income is in US dollars of that year, so inflation is a clue too.</p></div><div><b>Score</b><p>1,000 points for the exact year, 40 off for every year you're out, plus a 100-point bonus question about the country.</p></div></div>`;
-  let mode, set, r, res;
+  <div class="tips"><div><b>Read the readouts</b><p>Babies per woman, infant deaths and internet use change fast over the decades. They're your best clues.</p></div><div><b>Mind the dollars</b><p>Income is in US dollars of that year, so inflation is a clue too.</p></div><div><b>Score</b><p>1,000 points for the exact year, 40 off for every year you're out, plus a 100-point bonus question about the country. Within 5 years keeps your combo going: up to ×2 points at five in a row.</p></div></div>`;
+  let mode, set, r, res, cb;
+  const HIT = 5, MAX = ARCADE.comboMax(1000, N) + 100 * N;  /* within 5 years counts as a hit for the combo */
   const sq = x => x.diff <= 2 ? '🟩' : x.diff <= 7 ? '🟨' : x.diff <= 15 ? '🟧' : '🟥';
   function start(m) {
     mode = m; r = 0; res = [];
@@ -28,11 +29,12 @@ SC.G.rewind = function (app, opt) {
     set = m === 'daily' ? SC.rewindSet(today) : SC.shuffle(SC.REWIND.map((_, k) => k)).slice(0, N);
     const saved = m === 'daily' && ARCADE.daily.load('yearth');
     if (saved) { res = saved.res || []; r = res.length; if (saved.done || r >= N) { finish(true); return; } }
+    cb = ARCADE.combo(res.map(x => x.diff <= HIT));
     round();
   }
   function round() {
     const d = SC.REWIND[set[r]], tot = res.reduce((s, x) => s + x.pts, 0);
-    $('body').innerHTML = `<div class="bar"><span>Round ${r + 1} of ${N}</span><span class="dots">${SC.dots(N, r)}</span><span>${tot.toLocaleString('en-US')} pts</span></div>
+    $('body').innerHTML = `<div class="bar"><span>Round ${r + 1} of ${N}</span><span class="dots">${SC.dots(N, r)}</span><span>${tot.toLocaleString('en-US')} pts${cb.tag()}</span></div>
     <h2 class="ctitle">${SC.esc(d.c)}</h2>
     <div class="grid3">${['p', 'le', 'f', 'im', 'g', 'n'].map(k => SC.stat(k, d[k])).join('')}</div>
     <div class="panel" id="pn">
@@ -51,12 +53,14 @@ SC.G.rewind = function (app, opt) {
     $('lock').onclick = lock;
   }
   function lock() {
-    const d = SC.REWIND[set[r]], g = +$('yr').value, diff = Math.abs(g - d.y), pts = Math.max(0, 1000 - 40 * diff);
-    res.push({c: d.c, y: d.y, g, pts, diff});
+    const d = SC.REWIND[set[r]], g = +$('yr').value, diff = Math.abs(g - d.y), base = Math.max(0, 1000 - 40 * diff);
+    const c = diff <= HIT ? cb.hit(base) : (cb.miss(), null), pts = c ? c.pts : base, near = !c && diff <= HIT + 3;
+    res.push({c: d.c, y: d.y, g, pts, diff, cb: c ? c.bonus : 0});
     if (mode === 'daily') ARCADE.daily.save('yearth', {res});
     const pos = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2) + '%', lo = Math.min(g, d.y), hi = Math.max(g, d.y);
-    $('pn').innerHTML = `<div class="pop"><div class="big">+${pts}</div>
-      <p class="msg">${diff === 0 ? `Spot on: it's ${d.y}!` : `It was ${d.y}. You were ${diff} year${diff > 1 ? 's' : ''} ${g < d.y ? 'early' : 'late'}.`}</p>
+    $('pn').innerHTML = `<div class="pop"><div class="big">+${pts.toLocaleString('en-US')}</div>
+      <p class="msg">${diff === 0 ? `Spot on: it's ${d.y}!` : `It was ${d.y}. You were ${diff} year${diff > 1 ? 's' : ''} ${g < d.y ? 'early' : 'late'}.`}${c && c.bonus ? ` Combo bonus +${c.bonus}.` : ''}</p>
+      ${near ? ARCADE.nearHtml(`Within ${HIT} years would have kept your combo.`) : ''}
       <div style="position:relative;height:54px;margin:14px 8px 0">
         <div style="position:absolute;left:0;right:0;top:22px;height:6px;border-radius:3px;background:#dfe2f2"></div>
         <div style="position:absolute;top:22px;height:6px;background:#ff5a36;left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
@@ -65,6 +69,7 @@ SC.G.rewind = function (app, opt) {
       </div>
       <p class="src">Source: World Bank WDI, ${SC.esc(d.c)} ${d.y}. <a href="https://data.worldbank.org/country/${d.i}">See ${SC.esc(d.c)} today</a></p></div>`;
     const host = $('pn').firstElementChild;
+    if (c) ARCADE.fx.good($('pn'), '+' + pts.toLocaleString('en-US'), c); else if (near) ARCADE.fx.near($('pn')); else ARCADE.fx.bad($('pn'));
     SC.bonus(host, d.i, b => {
       res[res.length - 1].pts += b;
       if (mode === 'daily') ARCADE.daily.save('yearth', {res});
@@ -73,9 +78,9 @@ SC.G.rewind = function (app, opt) {
     });
   }
   function finish(revisit) {
-    const t = res.reduce((s, x) => s + x.pts, 0), grid = res.map(sq).join('');
-    SC.end($('body'), {id: 'rewind', label: mode === 'daily' ? 'Daily puzzle #' + ARCADE.day().n : 'Practice', total: t, max: 5500,
-      rank: t >= 4800 ? 'Time lord' : t >= 3600 ? 'Seasoned historian' : t >= 2500 ? 'Good sense of time' : t >= 1500 ? 'A bit jet-lagged' : 'Lost in time',
+    const t = res.reduce((s, x) => s + x.pts, 0), b = t - res.reduce((s, x) => s + (x.cb || 0), 0), grid = res.map(sq).join('');
+    SC.end($('body'), {id: 'rewind', label: mode === 'daily' ? 'Daily puzzle #' + ARCADE.day().n : 'Practice', total: t, max: MAX,
+      rank: b >= 4800 ? 'Time lord' : b >= 3600 ? 'Seasoned historian' : b >= 2500 ? 'Good sense of time' : b >= 1500 ? 'A bit jet-lagged' : 'Lost in time',
       head: ['Country', 'Real', 'You', 'Points'], rows: res.map(x => [x.c, x.y, x.g, x.pts]),
       share: grid, again: () => start('practice'),
       daily: mode === 'daily' ? {id: 'yearth', grid, revisit, yesterday: SC.rewindYesterday()} : null});

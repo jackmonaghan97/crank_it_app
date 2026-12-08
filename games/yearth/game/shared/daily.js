@@ -7,7 +7,8 @@
    Each game deals its rounds with A.deal (no repeats until the pool is used up); tools/daily-check/check.mjs tests it.
    Nothing is sent anywhere: today's progress, the result and the streak live in this browser's localStorage:
      arcade_daily_<id>   today's puzzle: {key, n, res (the game's own progress), done, total, max, grid}
-     arcade_streak_<id>  {last: 'YYYY-MM-DD' of the last finished daily, count, best}
+     arcade_streak_<id>  {last: 'YYYY-MM-DD' of the last finished daily, count, best, frz (streak freezes banked),
+                          saved / earned (day a freeze was last used / earned)}
    One attempt a day: games save progress after every answer, so reloading resumes instead of restarting.
 
    ARCADE.DAILY lists each game's daily (id -> brand, mini-game, page path). Games use:
@@ -28,7 +29,7 @@
   A.DAILY = {
     yearth: {brand: 'Yearth', game: 'rewind', title: 'Data Rewind', path: '/yearth/', c: '#1d2bd8', d: 'Five countries, five hidden years. Guess each year.'},
     stockjock: {brand: 'Stock Jock', game: 'ghost', title: 'Ghost Chart', path: '/stock-jock/', c: '#0c8a5f', d: 'Five unlabelled price charts. Name the company.'},
-    searchparty: {brand: 'Search Party', game: 'versus', title: 'Search Off', path: '/search-party/', c: '#ff5a36', d: 'Eight head-to-heads. Which did the world search more?'}
+    searchparty: {brand: 'Popularity Contest', game: 'versus', title: 'Search Off', path: '/popularity-contest/', c: '#ff5a36', d: 'Eight head-to-heads. Which did the world search more?'}
   };
   A.dailyFor = brand => Object.keys(A.DAILY).find(k => A.DAILY[k].brand === brand) || null;
 
@@ -101,14 +102,26 @@
       const s = A.daily.save(id, Object.assign({done: true}, part)), t = A.day().key, y = A.day(-1).key;
       if (!s) return null;
       const k = get('arcade_streak_' + id) || {last: null, count: 0, best: 0};
-      if (k.last !== t) { k.count = k.last === y ? k.count + 1 : 1; k.best = Math.max(k.best || 0, k.count); k.last = t; set('arcade_streak_' + id, k); }
+      if (k.last !== t) {
+        /* a streak freeze covers one missed day: earned at every 7 days in a row, at most 2 banked */
+        const frz = k.frz || 0, saved = k.last === A.day(-2).key && frz > 0 && k.count > 0;
+        if (saved) { k.frz = frz - 1; k.saved = t; }
+        k.count = k.last === y || saved ? k.count + 1 : 1; k.best = Math.max(k.best || 0, k.count); k.last = t;
+        if (k.count % 7 === 0) { k.frz = Math.min(2, (k.frz || 0) + 1); k.earned = t; }
+        set('arcade_streak_' + id, k);
+      }
+      if (A.badges) A.badges.onStreak(A.daily.streak(id));
       return s;
     },
-    /* current streak: still alive if the last finish was today or yesterday */
+    /* current streak: still alive if the last finish was today or yesterday, or the day before with a streak freeze
+       banked (finishing today uses it). frz: freezes banked; saved/earned: a freeze was used/earned today;
+       milestone: today's finish reached one of ARCADE.MILESTONES */
     streak(id) {
       const k = get('arcade_streak_' + id), t = A.day().key, y = A.day(-1).key;
-      if (!k) return {count: 0, best: 0, today: false};
-      return {count: k.last === t || k.last === y ? k.count : 0, best: k.best || 0, today: k.last === t};
+      if (!k) return {count: 0, best: 0, today: false, frz: 0};
+      const alive = k.last === t || k.last === y || (k.last === A.day(-2).key && (k.frz || 0) > 0);
+      return {count: alive ? k.count : 0, best: k.best || 0, today: k.last === t, frz: alive ? k.frz || 0 : 0, saved: k.saved === t, earned: k.earned === t,
+        atRisk: alive && k.last === A.day(-2).key, milestone: k.last === t && (A.MILESTONES || []).includes(k.count)};
     },
     status(id) { const s = A.daily.load(id); return {n: A.day().n, done: !!(s && s.done), started: !!s, total: s && s.total, max: s && s.max, grid: s && s.grid}; }
   };
@@ -158,7 +171,7 @@
   A.dailyCard = (id, href) => {
     A.dailyCss();
     const g = A.DAILY[id], st = A.daily.status(id), k = A.daily.streak(id), d = A.day();
-    const streak = k.count ? `<span>${esc(A.streakText(k.count))}</span>` : '';
+    const streak = k.count ? `<span>${esc(A.streakText(k.count))}</span>${k.atRisk && !st.done ? '<span>🧊 You missed yesterday. Play today and a streak freeze saves your streak.</span>' : k.frz ? `<span title="Each streak freeze covers one missed day">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''}</span>` : ''}` : '';
     if (st.done) return `<a class="dy done" href="${esc(href)}" style="--c:${g.c}"><span class="dt"><small>${esc(g.brand)} daily #${d.n} · done ✓</small><b>${esc(g.title)}: ${esc(st.grid || '')}</b><span class="ds">${streak}<span>Next puzzle in <span class="tm" data-cd></span></span></span></span><span class="dg">See result</span></a>`;
     return `<a class="dy" href="${esc(href)}" style="--c:${g.c}"><span class="dt"><small>${esc(g.brand)} daily #${d.n} · ${esc(d.label)}</small><b>${esc(g.title)}</b><span class="dd">${esc(g.d)}</span>${streak || st.started ? `<span class="ds">${streak}${st.started ? '<span>Half done. Pick up where you left off.</span>' : ''}</span>` : ''}</span><span class="dg">${st.started ? 'Keep going' : "Play today's puzzle"}</span></a>`;
   };
