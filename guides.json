@@ -29,10 +29,10 @@
     ]
   },
   "popularsearch": {
-    "name": "Search Party",
+    "name": "Popularity Contest",
     "intro": [
-      "Search Party is a higher or lower game about what the world searches for. Two quick games use real, month-by-month search interest going back to 2004, so you can see how fads, news stories, holidays and pandemics showed up in what people typed into a search box.",
-      "Every round ends with the real chart, so even a wrong guess shows you something surprising. Search Party uses Google Trends data and is not affiliated with Google."
+      "Popularity Contest is a higher or lower game about what the world searches for. Two quick games use real, month-by-month search interest going back to 2004, so you can see how fads, news stories, holidays and pandemics showed up in what people typed into a search box.",
+      "Every round ends with the real chart, so even a wrong guess shows you something surprising. Popularity Contest uses Google Trends data and is not affiliated with Google."
     ],
     "data": "Search interest figures come from Google Trends, which reports each term's searches on a 0 to 100 scale relative to its own peak. We compare terms over the same period and region (worldwide). Details are on our credits page.",
     "tips": [

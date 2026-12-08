@@ -35,7 +35,7 @@ const GAMES = {
     pool: c => c.BP.ghostKit().POOL.length, perDay: 5,
     day: (c, n) => (c.K = c.K || c.BP.ghostKit()).daily(n).map(x => x.t),
   },
-  'Search Party · Search Off': {
+  'Popularity Contest · Search Off': {
     game: 'popularsearch', files: ['data.js', 'shared/daily.js', 'games/versus.js'],
     pool: c => c.PS.DATA.pairs.length, perDay: 8,
     lanes: c => [[1, 3], [2, 3], [3, 2]].map(([lv, count]) => ({ size: c.PS.DATA.pairs.filter(p => p.level === lv).length, count })), // must match PS.versusDaily

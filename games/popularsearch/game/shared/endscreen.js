@@ -29,7 +29,7 @@
    countdown to tomorrow's puzzle and yesterday's answers; "Share my result" opens the phone share sheet or copies
    spoiler-free text. Other finishes link to today's daily if it isn't done yet.
    Every finish also plays a 2-second celebration of the game's own icons (A.CELEBRATE: globes for Yearth, arrows
-   and coins for Stock Jock, magnifiers for Search Party; light beams on a win or new best, a lighter burst otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
+   and coins for Stock Jock, magnifiers for Popularity Contest; light beams on a win or new best, a lighter burst otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
    in this game plus a different game on the site (ARCADE.SITE below: add new games there).
    On the live site an ad sits under "Keep playing" (shared/ads.js; load it before this file).
    With shared/rewards.js loaded (before this file) the score counts up, the finish earns 1 to 3 stars (best kept per
@@ -46,7 +46,7 @@
   A.SITE = [
     {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
     {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of the stock market in four quick trades.'},
-    {brand: 'Search Party', path: '/search-party/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
+    {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
 
   /* personal best; null means no score recorded yet */
@@ -116,7 +116,7 @@
   const RETRY = '<svg class="ae-badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M46 20a18 18 0 1 0 4 16" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 8v14H36" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* 2-second celebration over the whole page, themed per game: icon cannons from both bottom corners, a burst from
      the middle, a shower from the top, a flash and shockwave, and (big wins) sweeping light beams.
-     Yearth: globes and clocks. Stock Jock: green up-arrows and gold coins. Search Party: magnifiers and question marks.
+     Yearth: globes and clocks. Stock Jock: green up-arrows and gold coins. Popularity Contest: magnifiers and question marks.
      Each icon pops in, pulses and spins. Canvas, no library; removes itself. Skipped under prefers-reduced-motion. */
   const TAU = Math.PI * 2;
   const ICON = {
@@ -137,7 +137,7 @@
       x.strokeText('?', 0, 0); x.fillStyle = p.k % 2 ? '#ff5a36' : '#ffc629'; x.fillText('?', 0, 0); },
     spark(x, r) { x.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * .3 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = '#ffc629'; x.fill(); }
   };
-  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Search Party': ['lens', 'query']};
+  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Popularity Contest': ['lens', 'query']};
   A.celebrate = (big, brand, canvas) => {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cv = canvas;

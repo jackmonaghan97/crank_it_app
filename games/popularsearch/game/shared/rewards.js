@@ -125,11 +125,21 @@
 
   /* ---------- stars: 1 to 3 per mini-game, by share of the best possible score ---------- */
   A.STAR_AT = [0.3, 0.55, 0.8];
-  A.GAME_COUNT = {'Yearth': 5, 'Stock Jock': 4, 'Search Party': 2};
+  A.GAME_COUNT = {'Yearth': 5, 'Stock Jock': 4, 'Popularity Contest': 2};
   A.starsFor = (total, max) => !max || max <= 0 || total <= 0 ? 0 : A.STAR_AT.filter(x => total / max >= x - 1e-9).length;
   A.starsNeed = (n, max, fmt) => n >= 3 || !max ? '' : `${(fmt || (v => v.toLocaleString('en-US')))(Math.ceil(A.STAR_AT[n] * max))} for ${n + 1} star${n ? 's' : ''}`;
   A.stars = {
-    all() { return get('arcade_stars') || {}; },
+    /* Popularity Contest was called Search Party until Dec 2026: move its stars to the new name once */
+    all() {
+      const a = get('arcade_stars') || {}; let moved = false;
+      for (const k of Object.keys(a)) if (k.startsWith('Search Party:')) {
+        const n = 'Popularity Contest:' + k.slice(13);
+        if (typeof a[n] !== 'number' || a[k] > a[n]) a[n] = a[k];
+        delete a[k]; moved = true;
+      }
+      if (moved) set('arcade_stars', a);
+      return a;
+    },
     get(brand, id) { const s = A.stars.all()[brand + ':' + id]; return typeof s === 'number' ? s : null; },
     /* keeps the best stars per mini-game; returns {n, prev, up} */
     record(brand, id, n) {
@@ -158,7 +168,7 @@
     {id: 'victory', i: '🥊', t: 'Beat the machine', d: 'Win a card battle against the computer.'},
     {id: 'stars10', i: '🌟', t: 'Star collector', d: 'Collect 10 stars in total.'},
     {id: 'stars33', i: '🌌', t: 'Constellation', d: 'Earn all 3 stars in every game on the site.'},
-    {id: 'explorer', i: '🧭', t: 'Explorer', d: 'Play Yearth, Stock Jock and Search Party.'},
+    {id: 'explorer', i: '🧭', t: 'Explorer', d: 'Play Yearth, Stock Jock and Popularity Contest.'},
     {id: 'complete', i: '🗺️', t: 'Completionist', d: 'Finish every game on the site at least once.'},
     {id: 'hattrick', i: '🎩', t: 'Hat trick', d: 'Finish all three daily puzzles on the same day.'},
     {id: 'streak3', i: '🔥', t: '3-day streak', d: 'Finish a daily puzzle 3 days in a row.'},
