@@ -28,8 +28,8 @@
    Daily puzzle (needs shared/daily.js): records today's finish and streak, shows the streak, the emoji grid, a live
    countdown to tomorrow's puzzle and yesterday's answers; "Share my result" opens the phone share sheet or copies
    spoiler-free text. Other finishes link to today's daily if it isn't done yet.
-   Every finish also plays a 2-second celebration (confetti and light beams on a win or new best,
-   a lighter shower otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
+   Every finish also plays a 2-second celebration of the game's own icons (A.CELEBRATE: globes for Yearth, arrows
+   and coins for Stock Jock, magnifiers for Search Party; light beams on a win or new best, a lighter burst otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
    in this game plus a different game on the site (ARCADE.SITE below: add new games there).
    On the live site an ad sits under "Keep playing" (shared/ads.js; load it before this file).
    With shared/rewards.js loaded (before this file) the score counts up, the finish earns 1 to 3 stars (best kept per
@@ -114,50 +114,77 @@
   }
   const TROPHY = '<svg class="ae-badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v14c0 8-6 14-12 14s-12-6-12-14Z" fill="#ffc629"/><path d="M20 12h-8c0 8 4 12 8 12M44 12h8c0 8-4 12-8 12" stroke="#e0a800" stroke-width="3" fill="none"/><rect x="29" y="36" width="6" height="10" fill="#e0a800"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#14110f"/></svg>';
   const RETRY = '<svg class="ae-badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M46 20a18 18 0 1 0 4 16" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 8v14H36" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  /* 2-second celebration over the whole page: confetti cannons from both bottom corners, a shower from the top
-     and (big wins) sweeping light beams. Canvas, no library; removes itself. */
-  A.celebrate = (big) => {
+  /* 2-second celebration over the whole page, themed per game: icon cannons from both bottom corners, a burst from
+     the middle, a shower from the top, a flash and shockwave, and (big wins) sweeping light beams.
+     Yearth: globes and clocks. Stock Jock: green up-arrows and gold coins. Search Party: magnifiers and question marks.
+     Each icon pops in, pulses and spins. Canvas, no library; removes itself. Skipped under prefers-reduced-motion. */
+  const TAU = Math.PI * 2;
+  const ICON = {
+    globe(x, r) { x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#2f7bff'; x.fill(); x.save(); x.clip(); x.fillStyle = '#19c37d';
+      x.beginPath(); x.ellipse(-r * .35, -r * .25, r * .42, r * .3, .5, 0, TAU); x.fill(); x.beginPath(); x.ellipse(r * .4, r * .35, r * .35, r * .42, -.3, 0, TAU); x.fill(); x.restore();
+      x.strokeStyle = 'rgb(255 255 255/.7)'; x.lineWidth = Math.max(1, r * .08); x.beginPath(); x.ellipse(0, 0, r * .45, r, 0, 0, TAU); x.moveTo(-r, 0); x.lineTo(r, 0); x.stroke();
+      x.beginPath(); x.arc(0, 0, r, 0, TAU); x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .1); x.stroke(); },
+    clock(x, r) { x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .16; x.strokeStyle = '#1d2bd8'; x.stroke();
+      x.strokeStyle = '#14110f'; x.lineWidth = r * .12; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r * .6); x.moveTo(0, 0); x.lineTo(r * .45, 0); x.stroke(); },
+    arrow(x, r) { x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .8, 0); x.lineTo(r * .32, 0); x.lineTo(r * .32, r); x.lineTo(-r * .32, r); x.lineTo(-r * .32, 0); x.lineTo(-r * .8, 0); x.closePath();
+      x.fillStyle = '#19c37d'; x.fill(); x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .12); x.stroke(); },
+    coin(x, r, p) { const s = Math.cos(p.age * .3), w = Math.max(.08, Math.abs(s)); x.scale(w, 1);
+      x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = s > 0 ? '#e0a800' : '#c88f00'; x.fill(); x.beginPath(); x.arc(0, 0, r * .8, 0, TAU); x.fillStyle = s > 0 ? '#ffd23f' : '#f2b705'; x.fill();
+      if (w > .4) { x.fillStyle = '#b07d00'; x.font = `800 ${r * 1.1}px Montserrat,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$', 0, r * .06); } },
+    lens(x, r) { x.lineCap = 'round'; x.strokeStyle = '#14110f'; x.lineWidth = r * .34; x.beginPath(); x.moveTo(r * .45, r * .45); x.lineTo(r * 1.05, r * 1.05); x.stroke();
+      x.beginPath(); x.arc(-r * .1, -r * .1, r * .7, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .2; x.strokeStyle = '#2f49ff'; x.stroke(); },
+    query(x, r, p) { x.font = `800 ${r * 2}px Montserrat,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = r * .3; x.lineJoin = 'round'; x.strokeStyle = '#14110f';
+      x.strokeText('?', 0, 0); x.fillStyle = p.k % 2 ? '#ff5a36' : '#ffc629'; x.fillText('?', 0, 0); },
+    spark(x, r) { x.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * .3 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = '#ffc629'; x.fill(); }
+  };
+  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Search Party': ['lens', 'query']};
+  A.celebrate = (big, brand, canvas) => {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const old = document.querySelector('.ae-fx'); if (old) old.remove();
-    const cv = document.createElement('canvas'); cv.className = 'ae-fx'; cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, x = cv.getContext('2d');
-    if (!x) { cv.remove(); return; }
-    cv.width = W * dpr; cv.height = H * dpr; x.scale(dpr, dpr);
-    const COL = ['#ff5a36', '#ffc629', '#1d2bd8', '#19c37d', '#6b3fd6', '#ff4fa3', '#36c5f0'], R = Math.random, P = [];
-    const add = (px, py, ang, spd) => P.push({x: px, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: R() * 6.28, vr: (R() - .5) * .4,
-      w: 6 + R() * 6, h: 8 + R() * 8, c: COL[(R() * COL.length) | 0], round: R() < .25});
-    const n = big ? 90 : 40;
-    for (let k = 0; k < n; k++) {
-      add(0, H, -Math.PI / 2 + .25 + R() * .55, (.9 + R() * .9) * H / 55);
-      add(W, H, -Math.PI / 2 - .25 - R() * .55, (.9 + R() * .9) * H / 55);
+    let cv = canvas;
+    if (!cv) { const old = document.querySelector('.ae-fx'); if (old) old.remove(); cv = document.createElement('canvas'); cv.className = 'ae-fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, x = cv.getContext('2d');
+    if (!x) { if (!canvas) cv.remove(); return; }
+    cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const kinds = A.CELEBRATE[brand] || ['globe', 'arrow', 'lens'], R = Math.random, P = [], S = Math.min(W, H), sz = S * .032 + 7;
+    const add = (px, py, ang, spd, o) => P.push(Object.assign({x: px, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: R() * TAU, vr: (R() - .5) * .35,
+      s: sz * (.75 + R() * .7), kind: kinds[P.length % kinds.length], k: P.length, age: 0, g: .28, ph: R() * 6}, o || {}));
+    const n = big ? 34 : 18;
+    for (let k = 0; k < n; k++) {  /* two cannons, in three quick volleys */
+      const d = -Math.floor(k / n * 3) * 7;
+      add(0, H, -Math.PI / 2 + .2 + R() * .6, (1 + R() * .85) * H / 48, {age: d});
+      add(W, H, -Math.PI / 2 - .2 - R() * .6, (1 + R() * .85) * H / 48, {age: d});
     }
-    for (let k = 0; k < (big ? 70 : 30); k++) add(R() * W, -20 - R() * H * .4, Math.PI / 2, 1 + R() * 3);
+    const cx = W / 2, cy = H * .42;
+    for (let k = 0; k < (big ? 26 : 12); k++) { const a = R() * TAU; add(cx, cy, a, (5 + R() * 9) * S / 700, {g: .18, age: -4}); }      /* burst from the middle */
+    for (let k = 0; k < (big ? 24 : 10); k++) add(R() * W, -30 - R() * H * .3, Math.PI / 2, 2 + R() * 3, {g: .2});                 /* shower from the top */
+    for (let k = 0; k < (big ? 30 : 14); k++) { const a = R() * TAU; add(cx, cy, a, (8 + R() * 10) * S / 700, {kind: 'spark', s: 4 + R() * 7, g: .05, age: -4}); }
     const T = 2000, t0 = performance.now();
     function frame(now) {
-      const t = now - t0, fade = t > T - 500 ? Math.max(0, (T - t) / 500) : 1;
+      if (!cv.isConnected) return;
+      const t = now - t0, fade = t > T - 450 ? Math.max(0, (T - t) / 450) : 1;
       x.clearRect(0, 0, W, H);
+      if (t < 260) { x.fillStyle = `rgba(255,255,255,${.35 * (1 - t / 260)})`; x.fillRect(0, 0, W, H); }   /* flash */
+      for (const d of [60, 260]) { const p = (t - d) / 650; if (p > 0 && p < 1) { x.save(); x.globalAlpha = 1 - p; x.strokeStyle = d > 100 ? '#fff' : '#ffc629';
+        x.lineWidth = 14 * (1 - p) + 2; x.beginPath(); x.arc(cx, cy, (1 - Math.pow(1 - p, 3)) * Math.max(W, H) * .6, 0, TAU); x.stroke(); x.restore(); } }   /* shockwaves */
       if (big) { /* light show: four rotating beams from the bottom centre, pulsing */
-        const a0 = t / 600, pulse = .5 + .5 * Math.sin(t / 120);
+        const a0 = t / 500, pulse = .5 + .5 * Math.sin(t / 90);
         x.save(); x.globalCompositeOperation = 'lighter';
         for (let k = 0; k < 4; k++) {
           const a = -Math.PI / 2 + Math.sin(a0 + k * 1.6) * .9, g = x.createLinearGradient(W / 2, H, W / 2 + Math.cos(a) * H, H + Math.sin(a) * H);
-          g.addColorStop(0, `rgba(255,${200 - k * 30},${60 + k * 50},${.28 * fade * (.6 + .4 * pulse)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+          g.addColorStop(0, `rgba(255,${200 - k * 30},${60 + k * 50},${.3 * fade * (.6 + .4 * pulse)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
           x.fillStyle = g; x.beginPath(); x.moveTo(W / 2, H);
           x.lineTo(W / 2 + Math.cos(a - .12) * H * 1.6, H + Math.sin(a - .12) * H * 1.6); x.lineTo(W / 2 + Math.cos(a + .12) * H * 1.6, H + Math.sin(a + .12) * H * 1.6);
           x.closePath(); x.fill();
         }
         x.restore();
       }
-      x.globalAlpha = fade;
       for (const p of P) {
-        p.vy += .25; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
-        if (p.round) { x.beginPath(); x.arc(0, 0, p.w / 2, 0, 6.29); x.fill(); } else x.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.r * 2)), p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
-        x.restore();
+        p.age++; if (p.age < 0) continue;
+        p.vy += p.g; p.vx *= .982; p.vy *= .982; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        const pop = p.age < 8 ? .3 + .9 * p.age / 8 : 1 + .14 * Math.sin(p.age * .45 + p.ph);   /* pops in, then pulses */
+        x.save(); x.globalAlpha = fade; x.translate(p.x, p.y); x.rotate(p.kind === 'coin' ? p.r * .2 : p.r); x.scale(pop, pop); ICON[p.kind](x, p.s, p); x.restore();
       }
-      x.globalAlpha = 1;
-      if (t < T) requestAnimationFrame(frame); else cv.remove();
+      if (t < T) requestAnimationFrame(frame); else if (canvas) x.clearRect(0, 0, W, H); else cv.remove();
     }
     requestAnimationFrame(frame);
   };
@@ -247,7 +274,7 @@
       if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));
     if (A.ad) A.ad(el.querySelector('[data-a=ad]'), 'end'); /* shared/ads.js: an ad under "Keep playing", only on the live site */
     if (A.countUp && !(dy && dy.revisit)) A.countUp(el.querySelector('.ae-score'), o.total, f);
-    if (!(dy && dy.revisit)) A.celebrate(win || (st && st.up && st.n === 3) || (k && k.milestone));
+    if (!(dy && dy.revisit)) A.celebrate(win || (st && st.up && st.n === 3) || (k && k.milestone), o.brand);
     return b;
   };
 })();
