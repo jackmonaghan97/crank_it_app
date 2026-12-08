@@ -1,9 +1,11 @@
 # Shelved games: send their old URLs to the home page (302, so we can bring them back later).
 /versed /  302
 /versed/* /  302
-# Search Party moved from /search/ to /search-party/ (permanent).
-/search /search-party/ 301
-/search/* /search-party/:splat 301
+# Popularity Contest (formerly Search Party) lives at /popularity-contest/. Its old URLs /search/ and /search-party/ redirect there permanently.
+/search /popularity-contest/ 301
+/search/* /popularity-contest/:splat 301
+/search-party /popularity-contest/ 301
+/search-party/* /popularity-contest/:splat 301
 # Stock Jock moved from /bullpit/ to /stock-jock/ (permanent).
 /bullpit /stock-jock/ 301
 /bullpit/* /stock-jock/:splat 301
