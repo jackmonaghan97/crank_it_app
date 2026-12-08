@@ -7,13 +7,16 @@ BP.ghostKit = () => {
   /* chart from the first week with a price, up to five years */
   const view = c => { const s = c.pl.findIndex(v => v); return { px: c.pl.slice(s), dates: LG.slice(s), s }; };
   const move = c => { const v = view(c); return (v.px[v.px.length - 1] / v.px[0] - 1) * 100; };
-  const rounds = (N, rand = Math.random) => BP.shuffle(POOL, rand).slice(0, N)
+  /* cs: the companies to use (the daily's, from ARCADE.deal); otherwise N at random */
+  const rounds = (N, rand = Math.random, cs) => (cs || BP.shuffle(POOL, rand).slice(0, N))
     .map(c => ({ c, opts: BP.shuffle([c, ...BP.shuffle(POOL.filter(o => o !== c && Math.abs(move(o) - move(c)) >= 8), rand).slice(0, 3)], rand) }));
-  return { POOL, view, move, rounds };
+  /* puzzle #n's companies: dealt so none comes back until every company has been used, and never two days running */
+  const daily = n => ARCADE.deal('ghost', n, [{ pool: POOL, count: 5 }])[0];
+  return { POOL, view, move, rounds, daily };
 };
 BP.ghostYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const K = BP.ghostKit(), cs = K.rounds(5, ARCADE.rng('ghost' + y.key)).map(r => r.c), rand = ARCADE.rng('fact' + y.key), facts = [];
+  const K = BP.ghostKit(), cs = K.daily(y.n), rand = ARCADE.rng('fact' + y.key), facts = [];
   for (const c of cs) {
     const v = K.view(c), mv = K.move(c), yrs = Math.round(v.dates.length / 52);
     if (Math.abs(mv) >= 50) facts.push(`${c.n} ${mv > 0 ? 'rose' : 'fell'} ${BP.pct(Math.abs(mv))} over the ${yrs}-year chart${c.known && c.known.length ? `. It's best known for ${c.known.slice(0, 2).join(' and ')}` : ''}.`);
@@ -30,7 +33,8 @@ BP.G.ghost = function (app, opt) {
   let rounds, t, score, log, hint;
   function start(isDaily) {
     daily = isDaily === true;
-    rounds = K.rounds(N, daily ? ARCADE.rng('ghost' + ARCADE.day().key) : Math.random);
+    const d = ARCADE.day();
+    rounds = daily ? K.rounds(N, ARCADE.rng('ghost' + d.key), K.daily(d.n)) : K.rounds(N);
     t = 0; score = 0; log = [];
     const saved = daily && ARCADE.daily.load('stockjock');
     if (saved) { log = saved.res || []; t = log.length; score = log.reduce((s, l) => s + +l[2], 0); if (saved.done || t >= N) { finish(true); return; } }
