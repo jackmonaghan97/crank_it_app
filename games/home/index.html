@@ -224,13 +224,12 @@ const GAMES=[
    ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>']]},
- {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
   facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Bad Print','#7a3fd0','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>']]}
+   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -285,7 +284,7 @@ document.getElementById('cards').innerHTML=GAMES.map(g=>`
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
-const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Bad Print':'badprint'};
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
 const PLAYS={};
 const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
 const ranked=Object.keys(PLAYS).length>0;

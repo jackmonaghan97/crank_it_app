@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written relatable facts for Bad Print, in our own words. ceo = chief executive as of 8 December 2026 (checked against SEC 8-K filings and company news; null where a change is uncertain); known = best-known products or brands; mkt = biggest business or market. CEOs change: re-check every few months.",
+ "_note": "Hand-written relatable facts, in our own words (Ghost Chart shows the best-known products). ceo = chief executive as of 8 December 2026 (checked against SEC 8-K filings and company news; null where a change is uncertain); known = best-known products or brands; mkt = biggest business or market. CEOs change: re-check every few months.",
  "AAPL": {"ceo": "John Ternus", "known": ["iPhone", "Mac", "AirPods"], "mkt": "iPhone sales"},
  "NVDA": {"ceo": "Jensen Huang", "known": ["GeForce graphics cards", "data-center AI chips", "CUDA software"], "mkt": "data-center AI chips"},
  "MSFT": {"ceo": "Satya Nadella", "known": ["Windows", "Office", "Xbox", "Azure cloud"], "mkt": "cloud services"},

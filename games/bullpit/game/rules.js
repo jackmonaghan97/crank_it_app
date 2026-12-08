@@ -22,22 +22,13 @@ BP.RULES = {
   "score": "Your book is your total profit across the 5 trades. The best possible book is shown at the end."
  },
  "ghost": {
-  "headline": "Name the chart",
+  "headline": "Tell the two stocks apart",
   "steps": [
-   "You see an unlabelled price chart. Pins mark the stock's big moments, lines mark market-wide events.",
-   "Pick which of the four companies drew it.",
-   "Stuck? A hint shows the sector and size, but halves the points.",
+   "One chart, two lines: A and B. Each shows what $1,000 put into a stock became over the same stretch of time.",
+   "You get the two companies' names. Tap the one that drew line A; the other drew line B.",
+   "Numbered dashed lines mark market-wide events, like the AI boom and the 2025 tariff shock.",
    "5 charts."
   ],
-  "score": "200 points for a clean call, 100 with the hint."
- },
- "badprint": {
-  "headline": "Catch the bad print",
-  "steps": [
-   "You see four facts about a Nasdaq-100 company.",
-   "Three are true. One is a bad print.",
-   "Tap the fake. 5 companies."
-  ],
-  "score": "200 points for each catch, plus a 50-point streak bonus for every catch in a row."
+  "score": "100 points for each right call. Right calls in a row multiply your points."
  }
 };
