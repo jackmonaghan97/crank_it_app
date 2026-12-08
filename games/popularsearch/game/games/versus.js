@@ -1,8 +1,16 @@
 /* Search Off: two terms, vote for the one looked up more over the whole window, then both curves on one chart. */
 window.PS = window.PS || {}; PS.G = PS.G || {};
-/* the eight matchups, easy to hard. rand: a date seed for the daily puzzle (shared/daily.js, id 'searchparty') */
-PS.versusRounds = (rand = Math.random) => {
+/* the eight matchups, easy to hard. n: the daily puzzle's number (shared/daily.js, id 'searchparty'), with rand a
+   date seed for which side each term is on; without n, eight at random */
+PS.versusDaily = n => {
+  const P = PS.DATA.pairs, lane = (lv, count) => ({ pool: P.filter(p => p.level === lv), count });
+  /* dealt so no matchup comes back until its level's whole list has been used; a term is never in two matchups
+     on one day, or on two days running */
+  return ARCADE.deal('versus', n, [lane(1, 3), lane(2, 3), lane(3, 2)], (x, y) => x.a === y.a || x.a === y.b || x.b === y.a || x.b === y.b).flat();
+};
+PS.versusRounds = (rand = Math.random, n) => {
   const D = PS.DATA, PLAN = [1, 1, 1, 2, 2, 2, 3, 3], used = new Set(), out = [];
+  if (n) return PS.versusDaily(n).map(p => { const A = [p.a, p.a], B = [p.b, p.b]; return rand() < .5 ? { a: A, b: B, g: p.g } : { a: B, b: A, g: p.g }; });
   for (const lv of PLAN) {
     const p = PS.shuffle(D.pairs.filter(p => p.level === lv && !used.has(p.a) && !used.has(p.b)), rand)[0]
       || PS.shuffle(D.pairs.filter(p => !used.has(p.a) && !used.has(p.b)), rand)[0];
@@ -15,7 +23,7 @@ PS.versusRounds = (rand = Math.random) => {
 };
 PS.versusYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key)), rand = ARCADE.rng('fact' + y.key), facts = [];
+  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key), y.n), rand = ARCADE.rng('fact' + y.key), facts = [];
   const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a, r = Math.max(sa, sb) / Math.min(sa, sb);
     const ser = PS.ser(W[1], g), pk = ser.indexOf(Math.max(...ser));
     if (r >= 2) facts.push(`People searched ${W[0]} ${r >= 10 ? Math.round(r) : r.toFixed(1)} times as much as ${L[0]}. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
@@ -30,7 +38,8 @@ PS.G.versus = function (app, opt) {
   let rounds, t, score, log, okd;
   function start(isDaily) {
     daily = isDaily === true;
-    rounds = PS.versusRounds(daily ? ARCADE.rng('versus' + ARCADE.day().key) : Math.random); t = 0; score = 0; log = []; okd = [];
+    const d = ARCADE.day();
+    rounds = daily ? PS.versusRounds(ARCADE.rng('versus' + d.key), d.n) : PS.versusRounds(); t = 0; score = 0; log = []; okd = [];
     const saved = daily && ARCADE.daily.load('searchparty');
     if (saved) { log = saved.res.log; okd = saved.res.okd; t = okd.length; score = 100 * okd.filter(Boolean).length; if (saved.done || t >= rounds.length) { finish(true); return; } }
     ask();
@@ -39,7 +48,7 @@ PS.G.versus = function (app, opt) {
   function ask() {
     const { a, b } = rounds[t];
     $('body').innerHTML = head() + `<p class="q">Which was ${PS.VERB} more?</p>
-      <div class="pick pop"><button data-k="a" style="--c:var(--a)">${PS.GLASS}${PS.esc(a[0])}</button><span class="vs">vs</span><button data-k="b" style="--c:var(--b)">${PS.GLASS}${PS.esc(b[0])}</button></div>`;
+      <div class="pick pop"><button data-k="a" style="--c:var(--a)">${PS.GLASS}${PS.term(a[0])}</button><span class="vs">vs</span><button data-k="b" style="--c:var(--b)">${PS.GLASS}${PS.term(b[0])}</button></div>`;
     app.querySelectorAll('[data-k]').forEach(btn => btn.onclick = () => reveal(btn.dataset.k));
     app.querySelector('[data-k=a]').focus({ preventScroll: true });
   }

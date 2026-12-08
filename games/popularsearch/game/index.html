@@ -91,6 +91,14 @@ footer p{margin:0 0 6px}
 .chip{min-height:44px;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;background:var(--soft)}
 .chip.on{border-color:var(--sun);background:var(--sun);color:#15161c}
 .chip.used{opacity:.45}
+/* one-line definition under a search term, so players know which sense is meant */
+.dfn{display:block;font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+.pick button .nm{display:flex;flex-direction:column;gap:3px}
+.pick button .dfn{font-size:clamp(13px,2vw,15px)}
+.sb .nm{display:flex;flex-direction:column;gap:2px}.sb .dfn{font-size:14px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
+.chip .dfn{font-size:12.5px;margin-top:2px}.chip.on .dfn{color:#15161c}
+.cv .lab .t{display:flex;flex-direction:column}.cv .lab .t .dfn{font-size:12.5px}
 .hint{font-size:14px;color:var(--muted);margin:0 0 6px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
 </style>
@@ -110,6 +118,7 @@ footer p{margin:0 0 6px}
   <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
 <script src="data.js"></script>
+<script src="defs.js"></script>
 <script src="shared/ads.js"></script>
 <script src="shared/daily.js"></script>
 <script src="shared/endscreen.js"></script>
@@ -130,6 +139,7 @@ PS.ser=(t,g)=>{if(g===undefined)g=D.groups.findIndex(x=>x.terms.includes(t));con
 PS.sum=(t,g)=>PS.ser(t,g).reduce((a,b)=>a+b,0);
 PS.dots=(n,k,ok)=>Array.from({length:n},(_,i)=>`<i class="${i<k?(ok&&ok[i]?'c':'d'):''}"></i>`).join('');
 PS.VERB='searched';
+PS.term=t=>`<span class="nm">${PS.esc(t)}${PS.def(t)?`<span class="dfn">${PS.esc(PS.def(t))}</span>`:''}</span>`; /* name + its one-line definition */
 PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 PS.GAMES=[
   {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
@@ -173,7 +183,7 @@ function landing(app){
   const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
   app.innerHTML=`<section class="hero">
     <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div>
-    <div class="sb a">${PS.GLASS}${PS.esc(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.esc(ex2)}</div></section>
+    <div class="sb a">${PS.GLASS}${PS.term(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.term(ex2)}</div></section>
     <div id="daily-card">${ARCADE.dailyCard('searchparty','#daily')}</div>
     <div class="cards">${PS.GAMES.map((g,k)=>`<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>
       <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>

@@ -24,7 +24,7 @@ SC.RULES = {
   "headline": "Beat the computer",
   "steps": [
    "You and the computer each get 8 country cards.",
-   "On your turn, pick a stat on your card. On the computer's turn, it picks.",
+   "You pick a stat on your card every round. The computer never picks.",
    "The higher number wins the round, except infant deaths, where lower wins.",
    "The computer's card stays hidden until the reveal, but you can see which continent it is from."
   ],

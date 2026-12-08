@@ -5,7 +5,7 @@ BP.RULES = {
   "headline": "Beat the computer",
   "steps": [
    "You and the computer each get 8 company cards.",
-   "Turns alternate. On your turn you pick a stat; on the computer's turn it picks.",
+   "You pick the stat every round. The computer never picks.",
    "The higher number wins, except worst drop, where the smaller fall wins.",
    "Before each reveal, bet 1x, 2x or 3x."
   ],

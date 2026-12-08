@@ -15,10 +15,15 @@
 // Search: with siteUrl in site.config.json, every page gets a canonical link, og:url and the share image (/share.png),
 // and dist/sitemap.xml lists the public pages. dist/robots.txt is always written (it names the sitemap once there is one).
 // Home bar: every page except the home page gets /home.js, a "Back to Crank it!" bar that asks before quitting mid-game.
+// Daily puzzles: the build first runs tools/daily-check/check.mjs and stops if a daily puzzle would repeat too soon.
 // Icons: every page gets the Crank it! tab icon (the word Crank from the logo) from the files in games/site/.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+
+// stop the deploy if a change would make a daily puzzle repeat or match yesterday's (tools/daily-check/check.mjs)
+execFileSync(process.execPath, ['tools/daily-check/check.mjs'], { stdio: 'inherit' });
 
 const OUT = 'dist';
 const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'search-party' }; // source folder -> URL path

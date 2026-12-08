@@ -40,7 +40,7 @@ header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
 header nav a:hover{background:rgb(255 255 255/.16)}
-.hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:0;text-align:center}
+.hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(28px,4vw,56px);text-align:center}
 .hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;max-width:18ch;text-wrap:balance}
 .hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
 .fig{position:relative;margin:clamp(18px,3vw,34px) auto 0;max-width:1180px}
@@ -73,7 +73,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
 .list .go{font-weight:700;font-size:15px;white-space:nowrap}
 @media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
-.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;padding-bottom:clamp(28px,4vw,56px);text-align:left}
+.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;text-align:left}
 .daily h2{font:800 clamp(24px,3.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-align:center}
 .daily>p{margin:6px auto 16px;text-align:center}
 .daily .tm{font-variant-numeric:tabular-nums}
@@ -83,7 +83,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .dgrid .dy .dg{text-align:center}
 .dgrid .dy.done{background:#fff;color:#14110f}
 @media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid .dy{flex-direction:row;align-items:center}.dgrid .dy .dt{flex:1 1 220px}}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
 .sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
@@ -119,13 +119,13 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 <section class="band hero" id="top">
   <h1>Think you know stuff? Prove it.</h1>
   <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
-  <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
   <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Flip boards, one for each game"></svg></div>
   <div class="daily" id="daily" hidden>
     <h2>Today's daily puzzles</h2>
     <p>The same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
     <div class="dgrid" id="dgrid"></div>
   </div>
+  <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
 </section>
 
 <section class="band sec" id="games"><div class="in">
