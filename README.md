@@ -39,6 +39,20 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
+## Quality checks (every pull request)
+
+GitHub runs these on every pull request (`.github/workflows/checks.yml`). Don't merge until **All checks passed** is green.
+
+- **Code quality:** `npm run lint` (ESLint) looks for real mistakes in the scripts and in each page's `<script>` blocks: undefined names, typos, unused variables, unreachable code. Config in `eslint.config.mjs`.
+- **Build:** `node build.mjs`, which also runs the daily puzzle check.
+- **GDPR scan:** `node tools/quality/gdpr-scan.mjs` checks the built site for analytics and trackers, and fails if a page loads anything from an outside host that isn't on its allow-list. Adding a host there means naming it in the privacy policy too, and loading it only after consent.
+- **Browsers and devices:** `npm test` (Playwright) opens every page, starts every mini-game and daily puzzle and plays a few turns in desktop Chrome, Edge, Firefox and Safari (WebKit), on an iPad, an iPhone and an Android phone. It fails on script errors, missing files, sideways scrolling, text squeezed into a narrow column, or a game guide that isn't under the game at full width.
+- **GDPR in the browser:** the same run checks that, before any consent choice, no page sets a cookie, stores anything that looks like a visitor ID, or contacts any outside host other than Google's AdSense loader and consent message (`PRE_CONSENT_HOSTS` in `tests/helpers.mjs`).
+
+Run them yourself with `npm ci`, `npx playwright install`, then `npm run lint` and `npm test` (add `--project desktop-safari` for one browser). `npm run test:live` runs the browser checks against crankit-game.com.
+
+Every Monday at 07:00 UTC, `.github/workflows/weekly-live-check.yml` runs the same checks against the live site and opens a GitHub issue if anything fails. You can also start it by hand from the Actions tab.
+
 ## Deploy (Cloudflare)
 
 Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
