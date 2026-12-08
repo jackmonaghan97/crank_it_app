@@ -91,7 +91,7 @@ if UNIVERSE:
     cand = []
     for row in csv.DictReader(open(UNIVERSE)):
         tk, cik = row["ticker"], int(row["cik"])
-        r = {"cik": cik, "ticker": tk, "name": row["sec_name"] or row["name"], "exchange": "Nasdaq"}
+        r = {"cik": cik, "ticker": tk, "name": row["sec_name"], "exchange": "Nasdaq"}
         p = px.get(tk)
         cand.append(((p[max(p)] * shares[cik] / ADS.get(tk, 1)) if p and cik in shares else 0, r))
 cand.sort(key=lambda x: -x[0])
