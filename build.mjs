@@ -128,7 +128,11 @@ ${how}
 for (const [src, path] of Object.entries(GAMES)) {
   const f = join(OUT, path, 'index.html'), s = readFileSync(f, 'utf8'), gh = guideHtml(src);
   if (gh && (s.split('</main>').length !== 2)) throw new Error(`${f}: needs exactly one </main> for the game guide`);
-  if (gh) writeFileSync(f, s.replace('</head>', GUIDE_CSS + '</head>').replace('</main>', '</main>\n' + gh));
+  // The game pages lay out <main> between two ad rails in a 3-column .wrap grid, so the guide goes after that grid
+  // closes (after the right rail and the .wrap </div>); inside it, it would be squeezed into the right rail's column.
+  const AFTER_WRAP = /<\/main>(\s*<aside class="rail"[^]*?<\/aside>\s*<\/div>)/;
+  if (gh && !AFTER_WRAP.test(s)) throw new Error(`${f}: expected </main>, the right ad rail and the .wrap </div> for the game guide`);
+  if (gh) writeFileSync(f, s.replace('</head>', GUIDE_CSS + '</head>').replace(AFTER_WRAP, (m, rest) => '</main>' + rest + '\n' + gh));
 }
 
 const files = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]);
