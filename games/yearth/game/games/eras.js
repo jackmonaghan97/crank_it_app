@@ -84,7 +84,7 @@ SC.G.eras = function (app) {
   }
   function finish() {
     const t = res.reduce((a, x) => a + x.pts, 0), b = t - res.reduce((a, x) => a + x.cb, 0);
-    SC.end($('body'), {id: 'eras', right: res.reduce((a, x) => a + x.right, 0), of: 4 * N, total: t, max: MAX,
+    SC.end($('body'), {id: 'eras', right: res.reduce((a, x) => a + x.right, 0), of: res.reduce((a, x) => a + x.n, 0), total: t, max: MAX,
       rank: b >= 4800 ? 'Master archivist' : b >= 3600 ? 'Sharp historian' : b >= 2500 ? 'Decent sense of history' : 'Time-scrambled',
       head: ['Round', 'Correct', 'Points'], rows: res.map(x => [x.who, x.right + ' / ' + x.n, x.pts]),
       share: res.map(x => x.right === x.n ? '🟩' : x.right >= 1 ? '🟨' : '🟥').join(''), again: start});
