@@ -10,6 +10,7 @@
 | **Era Stack** | teal | Historical events, shuffled; tap them oldest to newest. Rounds: 3 events from one country, 2 from two countries, 3 from one, 2 from two, 3 from three. The reveal shows the right order next to yours. | 5 rounds; 1,000 for a perfect order, else 300 per card in place, plus bonus question |
 | **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. | 8 rounds, 125 per win |
 | **Bullseye** | yellow | Set a range on a slider for a real number (life expectancy, area, population, income…). Narrower correct range scores more, a miss scores 0. | 5 rounds |
+| **Misprint** | pink | A real country in a real year (Data Rewind snapshots) and three facts: two true, one misprint (a far-off number or an event that hadn't happened yet). Today's figure is shown under each number. Has its own daily puzzle (`yearthmisprint`, route `#misprint-daily`). | 5 rounds; 1,000 per catch with combo |
 | **Impostor** | purple | Four facts about a country (numbers, flag, language, driving side, independence); one is generated fake. Find it. | 5 rounds |
 
 Most games add a **bonus question** after a round (driving side, official language, independence, which country is bigger, or pick the flag), worth +100.

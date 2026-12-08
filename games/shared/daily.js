@@ -28,6 +28,7 @@
   A.SITE_HOST = 'crankit-game.com';
   A.DAILY = {
     yearth: {brand: 'Yearth', game: 'rewind', title: 'Data Rewind', path: '/yearth/', c: '#1d2bd8', d: 'Five countries, five hidden years. Guess each year.'},
+    yearthmisprint: {brand: 'Yearth', game: 'misprint', title: 'Misprint', path: '/yearth/', c: '#c2185b', d: 'Five countries in five years, three facts each. Spot the misprint.'},
     stockjock: {brand: 'Stock Jock', game: 'ghost', title: 'Ghost Chart', path: '/stock-jock/', c: '#0c8a5f', d: 'Five charts, two stocks on each. Tell them apart.'},
     searchparty: {brand: 'Popularity Contest', game: 'versus', title: 'Search Off', path: '/popularity-contest/', c: '#ff5a36', d: 'Eight head-to-heads. Which did the world search more?'}
   };

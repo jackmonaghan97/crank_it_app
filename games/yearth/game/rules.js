@@ -40,6 +40,16 @@ SC.RULES = {
   ],
   "score": "Up to 1,000 points a round if the answer is inside your range. The narrower the range, the more you score. A miss scores 0."
  },
+ "misprint": {
+  "headline": "Spot the misprint",
+  "steps": [
+   "You see a real country in a real year, like Kenya in 1985, and three facts about it.",
+   "Two are true. One is a misprint: a number that is way off, or an event that had not happened yet.",
+   "Each number also shows today's figure, so you have a yardstick. Tap the misprint.",
+   "5 rounds. Daily puzzle: everyone gets the same rounds today. Practice: new rounds every time."
+  ],
+  "score": "1,000 points for each misprint you catch. Catches in a row multiply it, up to ×2 at five."
+ },
  "impostor": {
   "headline": "Find the fake fact",
   "steps": [
