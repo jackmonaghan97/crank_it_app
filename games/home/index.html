@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quick, curious, a little cheeky; every game runs on real, sourced facts
-   IDEA: a row of quiz-show flip boards, each one spelling out a game and waiting to be played
-   PICTURE: drawn split-flap signs on posts, one per game, each with the game's own mark in a badge above its name in flaps
+   IDEA: a row of quiz-show boards, one per game, each waiting to be played
+   PICTURE: signs on posts in each game's colour, each holding a white panel with the game's emoji, name, one line and Play now
    COLOUR and TYPE: tomato hall, white floor of cards, each game keeps its own colour; Montserrat + Montserrat, as in the games
-   LAYOUT: header, tomato hero with the flip-board row, game cards in a grid, how we make games, footer */
+   LAYOUT: header, tomato hero with the board row, game cards in a grid, how we make games, footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,18 +43,26 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(28px,4vw,56px);text-align:center}
 .hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;max-width:18ch;text-wrap:balance}
 .hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
-.fig{position:relative;margin:clamp(18px,3vw,34px) auto 0;max-width:1180px}
-.fig svg{display:block;width:100%;height:auto}
-.cab{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.cabwrap:hover .cab,.cabwrap:focus-visible .cab{transform:translateY(-8px)}
-.cabwrap{cursor:pointer}
-.cabwrap:focus{outline:none}
-.blink{animation:blink 1.6s steps(2,end) infinite}
-@keyframes blink{50%{opacity:0}}
-.flap{transform-box:fill-box;transform-origin:center}
-.cabwrap:hover .flap,.cabwrap:focus-visible .flap{animation:flap .36s var(--d) ease-in-out}
-@keyframes flap{50%{transform:scaleY(.05)}}
-@media(prefers-reduced-motion:reduce){.blink,.flap{animation:none!important}.cab{transition:none}}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:1080px;margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
+.board{flex:1;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14110f;position:relative;padding-bottom:12px}
+.board:focus{outline:none}
+.board .unit{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.board:hover .unit,.board:focus-visible .unit{transform:translateY(-8px)}
+.board:focus-visible .sign{outline:3px solid #fff;outline-offset:4px}
+.sign{width:100%;flex:1;display:flex;background:var(--body);border-radius:18px;padding:14px;box-shadow:inset 0 22px 0 rgb(255 255 255/.22),0 6px 0 rgb(0 0 0/.16)}
+.panel{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border-radius:12px;padding:20px 20px 18px;box-shadow:inset 0 0 0 3px #14110f}
+.panel .em{font-size:40px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.panel h2{font:800 23px/1.15 Montserrat,sans-serif;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
+.panel p{margin:0 0 14px;font-size:16px;line-height:1.4;color:#4a4d63}
+.panel .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:#fff;font:700 16px Montserrat,sans-serif;box-shadow:0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
+.board:hover .go{filter:brightness(1.08)}
+.board .post{width:10px;height:34px;background:#14110f;flex:none}
+.board .foot{width:88px;height:10px;border-radius:3px;background:#14110f;flex:none}
+.board::after{content:"";position:absolute;bottom:0;left:50%;width:min(256px,90%);height:22px;transform:translateX(-50%);border-radius:50%;background:#000;opacity:.18;z-index:-1}
+.boards li{display:flex;position:relative;z-index:0}
+.board.soon{cursor:default}.board.soon .panel{background:repeating-linear-gradient(135deg,#f4f4f8 0 14px,#fff 14px 28px);color:#5d6078}
+@media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}.panel .em{grid-row:span 2;font-size:36px}.panel h2{margin:0;font-size:21px}.panel p{margin:0;font-size:15px}.panel .go{grid-column:1/-1;margin-top:10px;justify-self:start}.board .post{height:16px}.sign{padding:10px}}
+@media(prefers-reduced-motion:reduce){.board .unit{transition:none}}
 .sec h2{font:800 clamp(28px,4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
 .about{background:var(--soft)}.about .in{max-width:720px}.about h2{margin-bottom:14px}.about p{margin:0 0 12px;font-size:17px}.about .more{font-weight:700;margin:18px 0 0}
 .fb .in{max-width:720px}
@@ -135,7 +143,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 <section class="band hero" id="top">
   <h1>Think you know stuff? Prove it.</h1>
   <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
-  <div class="fig"><svg id="hall" viewBox="0 0 1240 360" role="group" aria-label="Flip boards, one for each game"></svg></div>
+  <ul class="boards" id="hall" aria-label="Our games"></ul>
   <div class="daily" id="daily" hidden>
     <h2>Today's daily puzzles</h2>
     <p>The same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
@@ -208,15 +216,14 @@ const K_GLYPH='<svg class="k" viewBox="0 0 24 30" aria-hidden="true"><rect x="1"
 const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
 const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
 const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
-const SOON_MARK='<circle cx="15" cy="15" r="12" fill="none" stroke="#8a8fb0" stroke-width="3" stroke-dasharray="4 4"/><text x="15" y="21" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#8a8fb0">?</text>';
 
 const GAMES=[
- {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',
+ {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',emoji:'🔎',blurb:'What did the world search the most?',
   screen:'#14110f',body:'#ffc629',btn:'#2f49ff',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   facts:'Monthly search interest since 2004. Data source: Google Trends.',
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',daily:'yearth',daily2:'yearthmisprint',daily2hash:'#misprint-daily',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
+ {name:'Yearth',daily:'yearth',daily2:'yearthmisprint',daily2hash:'#misprint-daily',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   facts:'Countries, years and history from World Bank data',
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
@@ -225,7 +232,7 @@ const GAMES=[
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
    ['Misprint','#c2185b','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>']]},
- {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Read the stock market',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
   facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
@@ -248,29 +255,13 @@ const logo=g=>{const L=lines(g.name);if(L.length<2)return `<svg viewBox="0 0 ${M
   const w=Math.round(44+Math.max(...L.map(l=>l.length))*17.5);
   return `<svg class="two" viewBox="0 0 ${w} 62" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,16)">${g.mark}</g><text font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}"><tspan x="38" y="26">${esc(L[0])}</tspan><tspan x="38" y="56">${esc(L.slice(1).join(' '))}</tspan></text></svg>`};
 
-/* Flip boards: a split-flap sign per game on a post, the game's mark in a badge, its name spelt out in flaps.
-   The flaps flip over in turn when the board is hovered or focused. */
-const board=(g,i)=>{
-  const cx=155+(4-GAMES.length)*150+i*300, live=!g.soon; /* the row fits four boards; fewer sit centred */
-  const rows=live?g.name.toUpperCase().split(' '):['SOON'], longest=Math.max(...rows.map(r=>r.length));
-  const tw=Math.min(27,Math.floor(196/longest)-3), th=40, gap=8, top=rows.length>1?140:164;
-  let n=0;const flaps=rows.map((r,ri)=>[...r].map((ch,k)=>{const fx=cx-r.length*(tw+3)/2+k*(tw+3)+1.5, fy=top+ri*(th+gap);
-    return `<g class="flap" style="--d:${(n++)*45}ms"><rect x="${fx}" y="${fy}" width="${tw}" height="${th}" rx="4" fill="#2a2633"/><text x="${fx+tw/2}" y="${fy+30}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="${Math.min(26,tw)}" fill="#fff">${esc(ch)}</text><rect x="${fx}" y="${fy+th/2-1}" width="${tw}" height="2" fill="#000" opacity=".75"/></g>`}).join('')).join('');
-  const body=live?g.body:'#c9cbe0';
-  const inner=`<g class="cab">
-   <ellipse cx="${cx}" cy="338" rx="128" ry="12" fill="#000" opacity=".18"/>
-   <rect x="${cx-5}" y="280" width="10" height="50" fill="#14110f"/><rect x="${cx-44}" y="322" width="88" height="10" rx="3" fill="#14110f"/>
-   <rect x="${cx-120}" y="30" width="240" height="262" rx="16" fill="${body}"/>
-   <path d="M${cx-120} 46a16 16 0 0 1 16-16h208a16 16 0 0 1 16 16v4h-240z" fill="#fff" opacity=".28"/>
-   <circle cx="${cx}" cy="84" r="34" fill="${live?(g.tile||'#fff'):'#fff'}" stroke="#14110f" stroke-width="5"/>
-   ${live?`<g transform="translate(${cx-22} 62) scale(1.45)">${g.mark}</g>`:SOON_MARK.replace('<circle',`<g transform="translate(${cx-22} 62) scale(1.45)"><circle`)+'</g>'}
-   <rect x="${cx-106}" y="128" width="212" height="${rows.length>1?112:64}" rx="10" fill="#14110f" transform="translate(0 ${rows.length>1?0:24})"/>
-   ${flaps}
-   ${live?`<text class="blink" x="${cx}" y="276" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="${g.body==='#ffc629'?'#14110f':'#fff'}">PRESS PLAY</text>`:''}</g>`;
-  return live?`<a class="cabwrap" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)}">${inner}</a>`:`<g aria-hidden="true">${inner}</g>`;
+/* Game boards: a sign on a post per game, in the game's colour, holding a white panel with its emoji, name, one line and Play now.
+   Every panel uses the same type sizes, so a long name wraps instead of shrinking. The sign lifts on hover or focus. */
+const board=g=>{
+  const panel=`<span class="unit"><span class="sign"><span class="panel"><span class="em" aria-hidden="true">${g.soon?'❔':g.emoji}</span><h2>${g.soon?'Coming soon':esc(g.name)}</h2><p>${g.soon?'A new game is in the works':esc(g.blurb)}</p>${g.soon?'':'<span class="go">Play now</span>'}</span></span><span class="post"></span><span class="foot"></span></span>`;
+  return `<li>${g.soon?`<div class="board soon" style="--body:#c9cbe0" aria-hidden="true">${panel}</div>`:`<a class="board" href="${esc(g.url)}" target="_blank" rel="noopener" style="--body:${esc(g.body)};--btn:${esc(g.btn)}">${panel}</a>`}</li>`;
 };
-document.getElementById('hall').innerHTML=
-  `<rect x="0" y="330" width="1240" height="30" fill="#000" opacity=".12"/>`+GAMES.map(board).join('');
+document.getElementById('hall').innerHTML=GAMES.map(board).join('');
 
 document.getElementById('cards').innerHTML=GAMES.map(g=>`
  <article class="card${g.soon?' soon':''}">
