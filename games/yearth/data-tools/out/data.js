@@ -438,7 +438,7 @@ SC.fmt1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', {maximumFractio
 SC.XIND = {
   ob: {k: 'Obesity',              u: '% of adults',                 fmt: v => SC.fmt1(v) + '%', src: 'WHO via World Bank WDI (SH.STA.OB18.MA/FE.ZS), mean of men and women'},
   sm: {k: 'Tobacco use',          u: '% of adults',                 fmt: v => SC.fmt1(v) + '%', src: 'WHO via World Bank WDI (SH.PRV.SMOK)'},
-  al: {k: 'Alcohol',              u: 'litres of pure alcohol per adult per year', fmt: v => SC.fmt1(v) + ' L (about ' + Math.round(v * 789 / 14 / 52) + ' drinks a week)', src: 'WHO via World Bank WDI (SH.ALC.PCAP.LI); a drink is 14 g of alcohol'},
+  al: {k: 'Alcohol',              u: 'litres of pure alcohol per adult per year', fmt: v => SC.fmt1(v) + ' L (about ' + Math.round(v * 789 / 14 / 52) + (Math.round(v * 789 / 14 / 52) === 1 ? ' drink' : ' drinks') + ' a week)', src: 'WHO via World Bank WDI (SH.ALC.PCAP.LI); a drink is 14 g of alcohol'},
   ms: {k: 'Military spending',    u: '% of GDP',                    fmt: v => SC.fmt1(v) + '% of GDP', src: 'SIPRI via World Bank WDI (MS.MIL.XPND.GD.ZS)'},
   ma: {k: 'Age at first marriage', u: 'years, mean of men and women', fmt: v => SC.fmt1(v) + ' years', src: 'UN via World Bank (SP.DYN.SMAM.FE/MA)'},
   hw: {k: 'Hours worked',         u: 'per week, per worker',        fmt: v => SC.fmt1(v) + ' h a week', src: 'ILOSTAT, mean weekly hours actually worked (HOW_TEMP_SEX_ECO_NB)'},
@@ -774,3 +774,10 @@ SC.flagChar = iso => String.fromCodePoint(...[...SC.ISO2[iso]].map(c => 127397 +
 /* flags people often mix up: used for trickier wrong answers */
 SC.LOOK = {IDN:["POL"],POL:["IDN"],IRL:["ITA","MEX"],ITA:["IRL","MEX"],MEX:["ITA","IRL"],NOR:["SWE","EST"],SWE:["NOR","EST"],EST:["SWE","NOR"],AUS:["GBR"],GBR:["AUS","USA"],USA:["CHL","GBR"],CHL:["USA","PER"],PER:["CHL","CAN"],CAN:["PER","TUR"],TUR:["VNM","CHN"],VNM:["CHN","TUR"],CHN:["VNM","TUR"],ARG:["ESP"],ESP:["ARG"],EGY:["SAU"],SAU:["PAK","EGY"],PAK:["SAU"],ETH:["RWA","ZAF"],RWA:["ETH","ZAF"],KEN:["ZAF","ETH"],ZAF:["KEN","RWA"],JPN:["BGD","KOR"],BGD:["JPN"],KOR:["JPN"],IND:["NGA","IRL"],NGA:["IND","ITA"],BRA:["ARG","PHL"],PHL:["BRA","USA"],FRA:["ITA","NOR"],DEU:["BRA","ESP"],MAR:["VNM","TUR"],TCD:["ROU","AND"],ROU:["TCD","AND","MDA"],AND:["ROU","MDA"],MDA:["ROU","AND"],MCO:["IDN","POL"],CIV:["IRL","ITA"],NLD:["LUX","FRA"],LUX:["NLD"],NZL:["AUS","GBR"],MLI:["SEN","GIN"],SEN:["MLI","CMR"],GIN:["MLI","ROU"],CMR:["SEN"],COL:["ECU","VEN"],ECU:["COL","VEN"],VEN:["COL","ECU"],SVN:["SVK","RUS"],SVK:["SVN","RUS"],RUS:["SVN","SVK","SRB"],SRB:["RUS"],NIC:["SLV","HND"],SLV:["NIC","HND"],HND:["NIC","SLV"],JOR:["PSE","SDN"],PSE:["JOR","SDN"],SDN:["PSE","JOR"],ARE:["KWT"],KWT:["ARE"],QAT:["BHR"],BHR:["QAT"],HTI:["LIE"],LIE:["HTI"],DNK:["CHE"],CHE:["DNK"],AUT:["LVA"],LVA:["AUT"],YEM:["SYR","IRQ"],SYR:["IRQ","YEM","EGY"],IRQ:["SYR","EGY"],NER:["IND"],FIN:["ISL"],ISL:["FIN","NOR"]};
 SC.flagOpts = (iso, n) => { const look = SC.shuffle(SC.LOOK[iso] || []), rest = SC.shuffle(Object.keys(SC.ISO2).filter(x => x !== iso && !look.includes(x))); return [...look, ...rest].slice(0, n); };
+/* "Latest figures for X": two of the extra stats for a country, shown after an answer in Data Rewind and Era Stack (extra facts, never replacing a clue) */
+SC.todayFacts = (iso, n = 2) => {
+  const d = SC.SNAP.find(x => x.i === iso); if (!d) return '';
+  const ks = SC.shuffle(Object.keys(SC.XIND).filter(k => d[k] !== null && d[k] !== undefined)).slice(0, n);
+  if (!ks.length) return '';
+  return `<p class="src" style="text-align:left;margin-top:12px"><b>Latest figures for ${SC.esc(d.c)}:</b> ${ks.map(k => `${SC.esc(SC.XIND[k].k)} ${SC.esc(SC.XIND[k].fmt(d[k]))} <span style="opacity:.75">(${SC.esc(SC.XIND[k].src.split(' (')[0])}, ${SC.XY[k]})</span>`).join('; ')}.</p>`;
+};

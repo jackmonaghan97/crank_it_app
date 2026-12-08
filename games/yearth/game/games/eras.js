@@ -55,7 +55,7 @@ SC.G.eras = function (app) {
     res.push({c, right, pts, cb: h ? h.bonus : 0});
     locked = true; draw();
     $('go').remove();
-    $('out').innerHTML = `<div class="panel pop"><div class="big">+${pts.toLocaleString('en-US')}</div><p class="msg">${right === 4 ? 'Perfect order!' : `${right} of 4 in the right place.`}${h && h.bonus ? ` Combo bonus +${h.bonus}.` : ''}</p>${near ? ARCADE.nearHtml('Just two cards swapped.') : ''}</div>`;
+    $('out').innerHTML = `<div class="panel pop"><div class="big">+${pts.toLocaleString('en-US')}</div><p class="msg">${right === 4 ? 'Perfect order!' : `${right} of 4 in the right place.`}${h && h.bonus ? ` Combo bonus +${h.bonus}.` : ''}</p>${near ? ARCADE.nearHtml('Just two cards swapped.') : ''}${SC.todayFacts(iso)}</div>`;
     const host = $('out').firstElementChild;
     if (h) ARCADE.fx.good(host, '+' + pts.toLocaleString('en-US'), h); else if (near) ARCADE.fx.near(host); else ARCADE.fx.bad(host);
     SC.bonus(host, iso, b => {
