@@ -197,11 +197,13 @@ async function main() {
   /* hand-written events win; generated ones (events.json from fetch-events.mjs) fill the other countries */
   const GEN = existsSync(resolve(HERE, 'events.json')) ? JSON.parse(readFileSync(resolve(HERE, 'events.json'), 'utf8')).events : {};
   const drop = new Set(CUR.EVENT_DROP || []);
+  /* longer descriptions from enrich-events.mjs (Wikidata, CC0), keyed "ISO|clue" */
+  const DET = existsSync(resolve(HERE, 'events-detail.json')) ? JSON.parse(readFileSync(resolve(HERE, 'events-detail.json'), 'utf8')).detail : {};
   const EV = {};
   for (const iso of [...kept].sort()) {
     if (CUR.EVENTS[iso]) { EV[iso] = CUR.EVENTS[iso]; continue; }
     if ((CUR.EVENT_SKIP || []).includes(iso)) continue;
-    const L = (GEN[iso] || []).filter(e => !drop.has(`${iso}:${e[1]}`));
+    const L = (GEN[iso] || []).filter(e => !drop.has(`${iso}:${e[1]}`)).map(e => [e[0], e[1], DET[`${iso}|${e[1]}`] || e[2], e[3]]);
     if (L.length >= 4) EV[iso] = L;
   }
   log(`Era Stack: ${Object.keys(EV).length} countries (${Object.keys(CUR.EVENTS).length} hand-written)`);

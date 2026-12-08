@@ -216,21 +216,21 @@ const GAMES=[
   facts:'Monthly search interest since 2004. Data source: Google Trends.',
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',daily:'yearth',tagline:'Five quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
+ {name:'Yearth',daily:'yearth',daily2:'yearthmisprint',daily2hash:'#misprint-daily',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   facts:'Countries, years and history from World Bank data',
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
    ['Era Stack','#0f7f6f','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
    ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
-   ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>']]},
- {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in four quick trades',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
+   ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
+   ['Misprint','#c2185b','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>']]},
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
   facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Bad Print','#7a3fd0','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff4d5e"/>']]}
+   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -285,7 +285,7 @@ document.getElementById('cards').innerHTML=GAMES.map(g=>`
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
-const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Bad Print':'badprint'};
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
 const PLAYS={};
 const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
 const ranked=Object.keys(PLAYS).length>0;
@@ -294,7 +294,7 @@ document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.h
 
 /* Today's daily puzzles (shared/daily.js, copied to /daily.js by the build): one tap straight into each game's #daily */
 if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
-  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
+  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')+(g.daily2&&ARCADE.DAILY[g.daily2]?ARCADE.dailyCard(g.daily2,g.url+g.daily2hash):'')).join('');
   document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
 
 /* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.

@@ -30,9 +30,15 @@ const GAMES = {
     day: (c, n) => c.SC.rewindSet(n).map(k => c.SC.REWIND[k].c + ' ' + c.SC.REWIND[k].y),
     group: (c, n) => c.SC.rewindSet(n).map(k => c.SC.REWIND[k].c),   // no country two days running
   },
+  'Yearth · Misprint': {
+    game: 'yearth', files: ['data.js', 'shared/daily.js', 'games/misprint.js'],
+    pool: c => c.SC.REWIND.length, perDay: 5,
+    day: (c, n) => c.SC.misprintSet(n).map(k => c.SC.REWIND[k].c + ' ' + c.SC.REWIND[k].y),
+    group: (c, n) => c.SC.misprintSet(n).map(k => c.SC.REWIND[k].c),   // no country two days running
+  },
   'Stock Jock · Ghost Chart': {
     game: 'bullpit', files: ['data.js', 'shared/daily.js', 'games/ghost.js'],
-    pool: c => c.BP.ghostKit().POOL.length, perDay: 5,
+    pool: c => c.BP.ghostKit().POOL.length, perDay: 10,
     day: (c, n) => (c.K = c.K || c.BP.ghostKit()).daily(n).map(x => x.t),
   },
   'Popularity Contest · Search Off': {

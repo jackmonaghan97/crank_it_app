@@ -280,7 +280,7 @@ for mc, r in cand:
     if not rev or max(rev) < 2024:
         if not UNIVERSE:
             print("skip (no recent annual revenue):", r["ticker"]); continue
-        print("note (no annual report yet, kept for Bad Print only; market cap dropped):", r["ticker"]); rev = {}; mc = 0
+        print("note (no annual report yet, kept without a market cap):", r["ticker"]); rev = {}; mc = 0
     s = series(r["ticker"])
     companies.append(dict(r=r, mc=mc, sub=sub, rev=rev, ni=ni, s=s, pay=ceo_pay(cf)))
 

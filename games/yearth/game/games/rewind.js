@@ -79,7 +79,7 @@ SC.G.rewind = function (app, opt) {
   }
   function finish(revisit) {
     const t = res.reduce((s, x) => s + x.pts, 0), b = t - res.reduce((s, x) => s + (x.cb || 0), 0), grid = res.map(sq).join('');
-    SC.end($('body'), {id: 'rewind', label: mode === 'daily' ? 'Daily puzzle #' + ARCADE.day().n : 'Practice', total: t, max: MAX,
+    SC.end($('body'), {id: 'rewind', right: res.filter(x => x.diff <= HIT).length, of: N, label: mode === 'daily' ? 'Daily puzzle #' + ARCADE.day().n : 'Practice', total: t, max: MAX,
       rank: b >= 4800 ? 'Time lord' : b >= 3600 ? 'Seasoned historian' : b >= 2500 ? 'Good sense of time' : b >= 1500 ? 'A bit jet-lagged' : 'Lost in time',
       head: ['Country', 'Real', 'You', 'Points'], rows: res.map(x => [x.c, x.y, x.g, x.pts]),
       share: grid, again: () => start('practice'),

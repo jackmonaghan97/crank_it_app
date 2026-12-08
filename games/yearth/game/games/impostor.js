@@ -65,7 +65,7 @@ SC.G.impostor = function (app) {
   }
   function finish() {
     const t = res.reduce((a, x) => a + x.pts, 0), c = res.filter(x => x.ok).length;
-    SC.end($('body'), {id: 'impostor', label: `${c} of ${N} impostors caught`, total: t, max: ARCADE.comboMax(1000, N),
+    SC.end($('body'), {id: 'impostor', right: c, of: N, label: `${c} of ${N} impostors caught`, total: t, max: ARCADE.comboMax(1000, N),
       rank: c === 5 ? 'Master detective' : c >= 4 ? 'Sharp-eyed fact-checker' : c >= 2 ? 'Junior detective' : 'The fakes fooled you',
       head: ['Country', 'Fake was', 'Fake vs truth', 'Points'], rows: res.map(x => [x.c, label(x.fk), `${x.fv} vs ${x.rv}`, x.pts]),
       share: res.map(x => x.ok ? '🕵️' : '❌').join(''), again: start});

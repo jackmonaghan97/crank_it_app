@@ -62,7 +62,7 @@ PS.G.curves = function (app) {
   function finish() {
     const max = ARCADE.comboMax(4 * PER, rounds.length), r = base / (rounds.length * 4 * PER);
     const rank = r === 1 ? 'Curve whisperer' : r >= .75 ? 'Spike spotter' : r >= .5 ? 'Trend tourist' : 'Flatliner';
-    PS.end($('body'), { id: 'curves', total: score, max, rank, head: ['Terms', 'Matched', 'Points'], rows: log, share: log.map(l => ['⬜', '🟥', '🟧', '🟨', '🟩'][+l[1][0]]).join(''), again: start });
+    PS.end($('body'), { id: 'curves', right: log.reduce((a, l) => a + +l[1][0], 0), of: 4 * rounds.length, total: score, max, rank, head: ['Terms', 'Matched', 'Points'], rows: log, share: log.map(l => ['⬜', '🟥', '🟧', '🟨', '🟩'][+l[1][0]]).join(''), again: start });
   }
   start();
 };
