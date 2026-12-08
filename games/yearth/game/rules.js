@@ -14,11 +14,12 @@ SC.RULES = {
  "eras": {
   "headline": "Put history in order",
   "steps": [
-   "You get four events from one country's history, shuffled.",
-   "Tap them in order, from oldest to newest.",
-   "5 countries. After each one you may get a bonus question."
+   "Round 1: three events from one country. Round 2: two events from two countries, which came first?",
+   "Round 3: three events from another country. Round 4: two events from two countries. Round 5: three events from three countries.",
+   "Tap them in order, from oldest to newest. Then see the right order next to yours, with the years.",
+   "After each round you may get a bonus question."
   ],
-  "score": "250 points for every card in the right place. Bonus questions are worth 100."
+  "score": "1,000 points for a perfect order, otherwise 300 for every card in the right place. Bonus questions are worth 100."
  },
  "duel": {
   "headline": "Beat the computer",
