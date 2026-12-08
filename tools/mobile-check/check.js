@@ -11,7 +11,7 @@ const SHOT_W = 390;
 fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [
   ['home', '/'], ['privacy', '/privacy/'], ['terms', '/terms/'], ['credits', '/credits/'],
-  ['yearth', '/yearth/', ['rewind', 'eras', 'duel', 'bullseye', 'impostor']],
+  ['yearth', '/yearth/', ['rewind', 'eras', 'duel', 'bullseye', 'impostor', 'misprint']],
   ['bullpit', '/stock-jock/', null], ['search', '/popularity-contest/', null],
 ].filter(p => !ONLY || ONLY.includes(p[0]));
 const CHECK = () => {
