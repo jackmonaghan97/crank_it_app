@@ -17,14 +17,13 @@
   "bullpit": {
     "name": "Stock Jock",
     "intro": [
-      "Stock Jock is a set of four quick stock market games about the 100 companies in the Nasdaq-100 index. Revenue, profit and share counts come from companies' public SEC filings, and share prices from the SEC's published daily data, so every chart and number is real.",
+      "Stock Jock is a set of three quick stock market games about the 100 companies in the Nasdaq-100 index. Revenue, profit and share counts come from companies' public SEC filings, and share prices from the SEC's published daily data, so every chart and number is real.",
       "You don't need to know anything about investing to play. Each game teaches you something about how big companies grow, fall and recover, in about three minutes a round. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown."
     ],
     "data": "Company financials come from the SEC's public EDGAR filings, closing share prices from the SEC's published fails-to-deliver data, and the list of companies from the current members of the Nasdaq-100 index. Details and licences are on our credits page.",
     "tips": [
-      "In Ghost Chart, look at the market-wide lines first: most stocks fell through 2022, so the size of that drop tells you how risky the company is.",
+      "In Ghost Chart, look at the market-wide lines first: most stocks fell through 2022, so the line that dropped harder is usually the riskier company.",
       "In Pair Trade you can win even when both stocks fall. Only the gap between your long and your short matters.",
-      "In Bad Print, the fake fact is usually a number that is too round or too big for the company's size.",
       "In Stock Duel, save your 3x bets for rounds where your card's stat is far ahead."
     ]
   },

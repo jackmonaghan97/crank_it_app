@@ -1,6 +1,6 @@
 # Bullpit: overview
 
-**What it is:** "Yearth 2.0" for Wall Street people. A browser arcade of four quick games about the 100 biggest Nasdaq-listed companies, built only on free public SEC data. Tagline: "Six months of Nasdaq in four quick trades". Each game is about 3 minutes and ends with a score, personal best and "Copy my result" share text.
+**What it is:** "Yearth 2.0" for Wall Street people. A browser arcade of three quick games about the 100 biggest Nasdaq-listed companies, built only on free public SEC data. Tagline: "Six months of Nasdaq in four quick trades". Each game is about 3 minutes and ends with a score, personal best and "Copy my result" share text.
 
 ## The four games
 
@@ -8,8 +8,7 @@
 |---|---|---|---|---|
 | **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop). You pick the stat every round; the computer never picks. Before every reveal you size your bet 1x/2x/3x. | Last 6 months + latest annual report | 8 rounds; win +100×bet, lose −50×bet, floor 0; max 2,400 |
 | **Pair Trade** | green | Two companies (same sector half the time); go long one, short the other, $10,000 a side. Reveal shows both 6-month charts. | Last 6 months | Book = total P&L in dollars; best possible book shown |
-| **Ghost Chart** | blue | Unlabelled 6-month weekly price chart; pick which of four companies drew it. Optional hint (sector + market cap) halves the points. | Last 6 months | 5 charts; 200 clean, 100 with hint |
-| **Bad Print** | purple | Four facts about a company, one fake. Facts include revenue now and 5 years ago, profit margin, market cap, 6-month move, HQ, state of incorporation, fiscal year end, sector and former company names. | Any period (filings up to ~5+ years back) | 5 companies; 200 per catch |
+| **Ghost Chart** | blue | Two unlabelled lines, A and B, on one chart: what $1,000 in each of two companies became over the same one to five years, with a dollar axis and numbered market-event lines. The player gets both names and taps the one that drew line A. Daily puzzle: 5 charts, 10 companies dealt from the pool. | Up to 5 years | 5 charts; 100 per right call, combo up to ×2 |
 
 All games use the same universe: the 100 current Nasdaq-100 members (list from Jack's `nasdaq100_sec` data, Dec 2026), including foreign filers. Market caps are calculated from SEC data, not Nasdaq's.
 
@@ -53,3 +52,8 @@ No logos. Company names and tickers used only as text facts, with a non-affiliat
 - Ghost Chart: up to 5-year chart with a dollar price axis, numbered pins for the stock's biggest four-week rise and fall and its highest point (tied to an 8-K results release, 10-K, executive change, deal or acquisition filed that window when there is one), and lettered lines for market-wide events (`BP.MACRO` in index.html).
 - Pair Trade: each game mixes one 6-month hold with 1, 2, 3 and 5-year holds; long holds show market-event lines too.
 - Bad Print: card-style facts with stamps, streak bonus (+50 per catch in a row), cheers, "also good to know", relatable facts (CEO, famous products, biggest business, HQ, old names, CEO pay from the proxy's pay-versus-performance table). CEO/product/business facts are hand-written in `data-tools/curated/companies.json` as of mid-2026 and should be reviewed before launch (CEO left blank for PayPal, Workday and Honeywell Aerospace where a recent change was uncertain). A player never sees the same company twice in one day (localStorage `bp_badprint_seen`).
+
+
+**8 Dec 2026:** from Jack's feedback that both were too hard.
+- Ghost Chart redesigned as a two-stock match: lines A and B (value of $1,000 in each, same period, dollar axis), pick which of the two named companies drew line A. The period (1, 2, 3 or 5 years) is the one that pulls the two lines furthest apart in the daily, random with at least a 25-point gap in free play.
+- Bad Print removed from the game, the home page, guides, rules, about and terms pages. Old `#badprint` links open the Stock Jock start page. The code is in git history (games/bullpit/game/games/badprint.js before this change).
