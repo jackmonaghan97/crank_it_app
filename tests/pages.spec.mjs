@@ -10,7 +10,7 @@ for (const path of PAGES) {
     await expect(page.locator('body')).toBeVisible();
     expect((await page.locator('body').innerText()).trim().length, 'page has visible text').toBeGreaterThan(100);
     await page.waitForTimeout(300);
-    expect(await page.evaluate(LAYOUT_CHECK), 'layout problems').toEqual([]);
+    expect(await page.evaluate(LAYOUT_CHECK, page.viewportSize().width), 'layout problems').toEqual([]);
     expectClean(seen);
   });
 }

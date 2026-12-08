@@ -37,13 +37,16 @@ export function expectClean(seen) {
   expect(seen.broken, 'files on our own site that failed to load').toEqual([]);
 }
 
-// Runs in the page. Lists layout problems: sideways scrolling, and readable text squeezed into a narrow strip
-// (like the game guides that once ended up in the 160px ad column on desktop).
-export const LAYOUT_CHECK = () => {
-  const vw = innerWidth, issues = [];
+// Runs in the page (page.evaluate(LAYOUT_CHECK, width)). Lists layout problems: sideways scrolling, and readable text squeezed into a narrow strip
+// (like the game guides that once ended up in the 160px ad column on desktop, 90-150px wide). Three tip cards side
+// by side on a tablet are about 215px each, which is fine, so the limit is 180px (less on very small screens).
+// Takes the screen width from Playwright: on phones, Chrome widens innerWidth to fit content that is too wide,
+// which would hide the very overflow we're looking for.
+export const LAYOUT_CHECK = vw => {
+  const issues = [];
   const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '');
   if (document.documentElement.scrollWidth > vw + 1) issues.push(`page scrolls sideways: ${document.documentElement.scrollWidth}px wide in a ${vw}px window`);
-  const minWidth = Math.min(220, vw * 0.5);
+  const minWidth = Math.min(180, vw * 0.45);
   for (const el of document.querySelectorAll('main p, main li, main h1, main h2, section p, section li, section h2, article p')) {
     const text = el.textContent.trim(), r = el.getBoundingClientRect(), s = getComputedStyle(el);
     if (text.length < 80 || !r.width || s.visibility === 'hidden' || el.closest('[aria-hidden=true], .rail, .ar-dim')) continue;

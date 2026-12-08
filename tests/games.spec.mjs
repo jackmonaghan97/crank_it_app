@@ -17,7 +17,7 @@ for (const { path, id } of MINI_GAMES) {
     }
     const buttons = page.locator('#app button:not([disabled]):visible, #app [role=button]:visible');
     await expect(buttons.first(), 'game shows something to tap').toBeVisible();
-    expect(await page.evaluate(LAYOUT_CHECK), 'layout problems at the start of play').toEqual([]);
+    expect(await page.evaluate(LAYOUT_CHECK, page.viewportSize().width), 'layout problems at the start of play').toEqual([]);
 
     // a few turns: prefer buttons that move the game on, otherwise tap the first answer
     for (let turn = 0; turn < 8; turn++) {
@@ -29,7 +29,7 @@ for (const { path, id } of MINI_GAMES) {
       await pick.click({ timeout: 2000 }).catch(() => {});
       await page.waitForTimeout(150);
     }
-    expect(await page.evaluate(LAYOUT_CHECK), 'layout problems during play').toEqual([]);
+    expect(await page.evaluate(LAYOUT_CHECK, page.viewportSize().width), 'layout problems during play').toEqual([]);
     expectClean(seen);
   });
 }
