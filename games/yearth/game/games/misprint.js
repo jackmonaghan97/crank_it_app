@@ -5,7 +5,7 @@ window.SC = window.SC || {}; SC.G = SC.G || {};
    history facts from the Era Stack events (SC.EVENTS).
    Daily puzzle: the same five rounds and the same misprints for everyone on a date (daily id 'yearthmisprint'). */
 SC.misprintSet = n => ARCADE.deal('misprint', n, [{pool: SC.REWIND.map((_, k) => k), count: 5}], (a, b) => SC.REWIND[a].i === SC.REWIND[b].i)[0];
-SC.misprintRound = (idx, rand) => {
+SC.misprintRound = (idx, rand, prev = []) => {
   const d = SC.REWIND[idx], now = SC.SNAP.find(x => x.i === d.i) || {}, R = (a, b) => a + rand() * (b - a), one = a => a[Math.floor(rand() * a.length)];
   /* far-off misprints: a reader who knows roughly what the world looked like then should catch them */
   const FAKE = {
@@ -20,7 +20,8 @@ SC.misprintRound = (idx, rand) => {
   /* a history fact: an event from this country that had (or had not yet) happened by that year */
   const ev = SC.EVENTS[d.i] || [], before = ev.filter(e => e[0] <= d.y - 2), after = ev.filter(e => e[0] >= d.y + 6);
   const facts = [];
-  const keys = nums.map(k => [rand(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  /* random order, but facts the previous round showed go last, so consecutive rounds show different facts */
+  const keys = nums.map(k => [rand() + (prev.includes(k) ? 1 : 0), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const withEvent = before.length && after.length;
   for (const k of keys.slice(0, withEvent ? 2 : 3)) facts.push({k, v: d[k], today: now[k]});
   if (withEvent) facts.push({k: 'ev', real: one(before), fake: one(after)});
@@ -46,7 +47,8 @@ SC.G.misprint = function (app, opt) {
     mode = m; r = 0; res = [];
     $('tD').style.outline = m === 'daily' ? '3px solid #c2185b' : ''; $('tP').style.outline = m === 'practice' ? '3px solid #c2185b' : '';
     set = m === 'daily' ? SC.misprintSet(today) : SC.shuffle(SC.REWIND.map((_, k) => k)).slice(0, N);
-    rounds = set.map((idx, k) => SC.misprintRound(idx, m === 'daily' ? ARCADE.rng(`misprint:${today}:${k}`) : Math.random));
+    rounds = [];
+    set.forEach((idx, k) => rounds.push(SC.misprintRound(idx, m === 'daily' ? ARCADE.rng(`misprint:${today}:${k}`) : Math.random, k ? rounds[k - 1].facts.map(f => f.k) : [])));
     const saved = m === 'daily' && ARCADE.daily.load(ID);
     if (saved) { res = saved.res || []; r = res.length; if (saved.done || r >= N) { finish(true); return; } }
     cb = ARCADE.combo(res.map(x => x.ok));
