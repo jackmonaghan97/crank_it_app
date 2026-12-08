@@ -1,5 +1,5 @@
 {
- "_readme": "Hand-written content that no API supplies well. fetch-data.mjs keeps everything here and fills in the rest from the APIs. Edit freely: NAMES and FACT win over API values.",
+ "_readme": "Hand-written content that no API supplies well. fetch-data.mjs keeps everything here and fills in the rest from the APIs. Edit freely: NAMES, FACT and EVENTS win over API values. EVENT_DROP lists generated Era Stack clues to leave out ('ISO:clue title'); EVENT_SKIP lists countries that get no generated events.",
  "EXTRA_COUNTRIES": {
   "PSE": "Palestine",
   "XKX": "Kosovo"
@@ -1102,5 +1102,36 @@
    "CHN",
    2024
   ]
+ ],
+ "EVENT_DROP": [
+  "AUS:Anglo-Iraqi War begins",
+  "AUS:Chincha Islands War begins",
+  "CAN:Mexican War of Independence begins",
+  "CAN:Pastry War begins",
+  "MMR:Chinese Civil War begins",
+  "ISR:Gulf War begins",
+  "CHE:Baltic Entente signed",
+  "CHE:General Agreement on Tariffs and Trade signed",
+  "AUT:Strategic Arms Limitation Talks signed",
+  "KEN:African Charter on Human and Peoples' Rights signed",
+  "DEU:Potsdam Conference signed",
+  "THA:Battle of Penang",
+  "HTI:Haiti indemnity controversy signed",
+  "SYR:Israeli airstrike on the Iranian consulate in Damascus",
+  "CUB:Sand War begins",
+  "CUB:Angolan Civil War begins",
+  "AGO:Republic of the Congo civil war begins",
+  "GEO:Second Chechen War begins",
+  "GEO:Turkish–Armenian War begins",
+  "AZE:Turkish–Armenian War begins",
+  "BGR:Turkish War of Independence begins",
+  "ARG:Chaco War begins",
+  "BRA:Chaco War begins",
+  "LTU:Convention of Tauroggen signed",
+  "EST:Treaty of Tartu signed"
+ ],
+ "EVENT_SKIP": [
+  "PSE",
+  "ISR"
  ]
 }
