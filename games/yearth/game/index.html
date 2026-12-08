@@ -237,7 +237,7 @@ SC.bonus=(host,iso,done)=>{
 SC.best=(id,score)=>{const k='sc_best_'+id,b=SC.store.get(k)||0;if(score!==undefined&&score>b){SC.store.set(k,score);return score}return b};
 SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`};
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
-SC.end=(el,o)=>ARCADE.end(el,{brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
+SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Five quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges and catch fake facts.</p></section>
   <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}</div>

@@ -195,7 +195,7 @@ BP.meta=id=>BP.GAMES.find(g=>g.id===id);
 BP.best=(id,score)=>{const k='bp_best_'+id,b=BP.store.get(k)||0;if(score!==undefined&&score>b){BP.store.set(k,score);return score}return b};
 BP.head=(id,lead)=>`<div class="ghead"><h1>${BP.meta(id).t}</h1><a class="back" href="#">← All games</a></div><p class="lead">${lead}</p>`;
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
-BP.end=(el,o)=>ARCADE.end(el,{brand:'Stock Jock',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES,daily:o.daily});
+BP.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Stock Jock',key:'bp_best_'+o.id,title:BP.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,fmt:o.fmt,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:BP.GAMES,daily:o.daily});
 BP.chart=(lines,o={})=>{
   /* lines=[{px,col,w}] aligned to o.dates (default: the 6-month weekly grid), drawn as % change from each line's first price.
      o.marks=[{i,n}]: numbered pins on the first line. o.vlines=[{i,n}]: dashed market-wide event lines.

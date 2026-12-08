@@ -73,7 +73,7 @@ BP.G.badprint = function (app) {
   function finish() {
     const max = ARCADE.comboMax(200, N), caught = log.filter(l => l[2] !== '0').length;
     const rank = caught === N ? 'Forensic accountant' : caught >= 3 ? 'Sharp-eyed auditor' : caught >= 1 ? 'Reads the footnotes' : 'Fresh off the trading floor';
-    BP.end($('body'), { id: 'badprint', total: score, max, rank, head: ['Company', 'Result', 'Points'], rows: log, share: log.map(l => l[2] !== '0' ? '🟩' : '🟥').join(''), again: start });
+    BP.end($('body'), { id: 'badprint', right: caught, of: N, total: score, max, rank, head: ['Company', 'Result', 'Points'], rows: log, share: log.map(l => l[2] !== '0' ? '🟩' : '🟥').join(''), again: start });
   }
   start();
 };

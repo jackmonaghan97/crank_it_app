@@ -62,7 +62,7 @@ BP.G.pair = function (app) {
   function finish() {
     const r = best ? book / best : 0;
     const rank = r >= .8 ? 'Pair-trade legend' : r >= .4 ? 'Solid PM' : r >= 0 ? 'Flat-ish quarter' : 'Margin call';
-    BP.end($('body'), { id: 'pair', total: Math.round(book), max: Math.round(best), fmt: usd, rank, head: ['Trade', 'Spread', 'P&L'], rows: log, share: log.map(l => l[2].startsWith('−') ? '🟥' : '🟩').join(''), again: start });
+    BP.end($('body'), { id: 'pair', right: log.filter(l => !l[2].startsWith('−') && l[2] !== '$0').length, of: N, total: Math.round(book), max: Math.round(best), fmt: usd, rank, head: ['Trade', 'Spread', 'P&L'], rows: log, share: log.map(l => l[2].startsWith('−') ? '🟥' : '🟩').join(''), again: start });
   }
   start();
 };

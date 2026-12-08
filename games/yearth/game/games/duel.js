@@ -54,7 +54,7 @@ SC.G.duel = function (app) {
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }
   function finish() {
-    SC.end($('body'), {id: 'duel', mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
+    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
       rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
       head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost' : 'Tie']),
       share: log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join(''), again: start});

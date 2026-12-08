@@ -74,7 +74,7 @@ PS.G.versus = function (app, opt) {
   function finish(revisit) {
     const r = okd.filter(Boolean).length / rounds.length, grid = okd.map(o => o ? '🟩' : '🟥').join('');
     const rank = r === 1 ? 'Trend oracle' : r >= .75 ? 'Zeitgeist reader' : r >= .5 ? 'Casual browser' : 'Off the grid';
-    PS.end($('body'), { id: 'versus', total: score, max: ARCADE.comboMax(100, rounds.length), rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: grid, again: () => start(false), label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
+    PS.end($('body'), { id: 'versus', right: okd.filter(Boolean).length, of: rounds.length, total: score, max: ARCADE.comboMax(100, rounds.length), rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: grid, again: () => start(false), label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
       daily: daily ? { id: 'searchparty', grid, revisit, yesterday: PS.versusYesterday() } : null });
   }
   start(daily);

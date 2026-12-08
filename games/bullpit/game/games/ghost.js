@@ -71,7 +71,7 @@ BP.G.ghost = function (app, opt) {
   }
   function finish(revisit) {
     const grid = log.map(l => l[1] === 'Clean call' ? '🟩' : l[1] === 'With hint' ? '🟨' : '🟥').join(''), max = MAX, rank = score >= MAX * .7 ? 'Chart whisperer' : score >= MAX * .4 ? 'Technical analyst' : score >= MAX * .13 ? 'Squinting at candles' : 'Reads charts upside down';
-    BP.end($('body'), { id: 'ghost', total: score, max, rank, head: ['Company', 'Call', 'Points'], rows: log, share: grid, label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
+    BP.end($('body'), { id: 'ghost', right: log.filter(l => l[1] !== 'Missed').length, of: N, total: score, max, rank, head: ['Company', 'Call', 'Points'], rows: log, share: grid, label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
       again: () => start(false), daily: daily ? { id: 'stockjock', grid, revisit, yesterday: BP.ghostYesterday() } : null });
   }
   start(daily);

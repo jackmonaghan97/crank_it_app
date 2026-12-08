@@ -71,7 +71,7 @@ SC.G.bullseye = function (app) {
   }
   function finish() {
     const t = res.reduce((a, x) => a + x.pts, 0), b = res.reduce((a, x) => a + x.base, 0), hits = res.filter(x => x.inside).length;
-    SC.end($('body'), {id: 'bullseye', label: `${hits} of ${N} inside your range`, total: t, max: MAX,
+    SC.end($('body'), {id: 'bullseye', right: hits, of: N, label: `${hits} of ${N} inside your range`, total: t, max: MAX,
       rank: b >= 3500 ? 'Sharpshooter' : b >= 2200 ? 'Well calibrated' : hits === N ? 'Safe, but too cautious' : hits <= 2 ? 'Overconfident' : 'Getting there',
       head: ['Question', 'Your range', 'Real', 'Points'], rows: res.map(x => [`${x.c}: ${SC.IND[x.k].k}`, `${S[x.k].unit(x.a)} – ${S[x.k].unit(x.b)}`, SC.IND[x.k].fmt(x.v), x.pts]),
       share: res.map(x => !x.inside ? '🟥' : x.pts >= 600 ? '🎯' : '🟨').join(''), again: start});

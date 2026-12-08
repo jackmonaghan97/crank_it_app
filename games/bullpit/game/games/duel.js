@@ -52,7 +52,7 @@ BP.G.duel = function (app) {
     const total = Math.max(0, score), max = ARCADE.comboMax(300, N);
     const won = log.filter(r => +r[3] > 0).length, lost = log.filter(r => +r[3] < 0).length;
     const rank = total >= max * .5 ? 'Head of the desk' : total >= max * .3 ? 'Senior trader' : total >= max * .13 ? 'Junior analyst' : 'Back to the mailroom';
-    BP.end($('body'), { id: 'duel', mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `Rounds: you ${won} · computer ${lost}`, total, max, rank, head: ['Round', 'Stat', 'Bet', 'P&L'], rows: log, share: log.map(r => +r[3] > 0 ? '🟩' : +r[3] < 0 ? '🟥' : '⬜').join(''), again: start });
+    BP.end($('body'), { id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `Rounds: you ${won} · computer ${lost}`, total, max, rank, head: ['Round', 'Stat', 'Bet', 'P&L'], rows: log, share: log.map(r => +r[3] > 0 ? '🟩' : +r[3] < 0 ? '🟥' : '⬜').join(''), again: start });
   }
   start();
 };

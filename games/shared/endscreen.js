@@ -15,6 +15,8 @@
      mode: 'match' | 'score',
      result: 'win'|'lose'|'draw',// match mode only
      detail: 'You 5 · Computer 3', // optional line under the headline
+     right: 3, of: 5,            // answers right out of how many: half or more says "Congratulations!" with the celebration,
+                                 // some right "Keep going", none "Better luck next time"
      total, max,                 // score; max optional
      fmt: v => '$' + v,          // optional number format
      rank: 'Card shark',         // optional flavour title
@@ -225,6 +227,14 @@
         : b.best === o.total ? 'You matched your personal best. One more point next time.' : `${f(b.best - o.total)} short of your personal best.`;
       if (o.detail) sub = o.detail + ' · ' + sub;
     }
+    /* the headline goes by the share of answers right (o.right of o.of): half or more is a win, with the celebration */
+    let good = win;
+    if (o.of > 0 && o.right !== undefined) {
+      good = o.right / o.of >= 0.5;
+      h = good ? 'Congratulations!' : o.right > 0 ? 'Keep going' : 'Better luck next time';
+      if (!good && o.mode !== 'match') sub = (o.detail ? o.detail + ' · ' : '') + `${o.right} of ${o.of} right. ` + (o.right > 0 ? 'Half right earns the celebration.' : 'Every round is a fresh chance.');
+    }
+    const big = win; win = good;
     if (dy && dy.revisit) { win = false; h = `Daily #${dy.n} done`; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
     const k = dy ? A.daily.streak(dy.id) : null;
     /* stars (shared/rewards.js): 1 to 3 per mini-game, the best kept; then any badges this game unlocked */
@@ -261,7 +271,7 @@
       ${o.rows ? `<table><thead><tr>${o.head.map((x, k) => `<th class="${k ? 'n' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r => `<tr>${r.map((c, k) => `<td class="${k ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</div>`;
     el.querySelector('[data-a=again]').onclick = o.again;
     el.querySelector('[data-a=share]').onclick = () => {
-      const verdict = o.mode === 'match' ? (win ? 'Won' : o.result === 'draw' ? 'Drew' : 'Lost') : b.newBest ? 'New best!' : '';
+      const verdict = o.mode === 'match' ? (o.result === 'win' ? 'Won' : o.result === 'draw' ? 'Drew' : 'Lost') : b.newBest ? 'New best!' : '';
       const site = A.SITE.find(x => x.brand === o.brand), p = el.querySelector('.ae-copied');
       const txt = dy ? A.dailyShare(dy.id, {n: dy.n, grid: dy.grid, total: o.total, max: o.max, fmt: o.fmt})
         : `${o.title} on ${o.brand}\n${o.share || ''} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}${verdict ? ' · ' + verdict : ''}${site && site.path ? '\n' + (A.SITE_HOST || 'crankit-game.com') + site.path + '#' + o.id : ''}`;
@@ -274,7 +284,7 @@
       if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));
     if (A.ad) A.ad(el.querySelector('[data-a=ad]'), 'end'); /* shared/ads.js: an ad under "Keep playing", only on the live site */
     if (A.countUp && !(dy && dy.revisit)) A.countUp(el.querySelector('.ae-score'), o.total, f);
-    if (!(dy && dy.revisit)) A.celebrate(win || (st && st.up && st.n === 3) || (k && k.milestone), o.brand);
+    if (!(dy && dy.revisit) && win) A.celebrate(big || (st && st.up && st.n === 3) || (k && k.milestone), o.brand);
     return b;
   };
 })();
