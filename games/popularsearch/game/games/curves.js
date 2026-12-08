@@ -2,13 +2,13 @@
 window.PS = window.PS || {}; PS.G = PS.G || {};
 PS.G.curves = function (app) {
   const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#ff5a36', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
-  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Four interest-over-time curves, ${PS.esc(PS.span())}, all on the same scale: 100 is the busiest month of any of the four. Tap a term, then tap the curve it drew. Look for the giveaways: a pandemic spike, a viral month, a holiday that comes back every year. ${PER} points per correct match.</p><section id="body" aria-live="polite"></section>`;
+  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Four interest-over-time curves, ${PS.esc(PS.span())}, all on the same scale: 100 is the busiest month of any of the four. Tap a term, then tap the curve it drew. Look for the giveaways: a pandemic spike, a viral month, a holiday that comes back every year. ${PER} points per correct match, and perfect rounds in a row multiply them, up to ×2 at five.</p><section id="body" aria-live="polite"></section>`;
 
   /* Every round is one four-term export, so all four curves share the export's 0-100 scale (100 = the busiest month
      of any of the four). Exports with a flat, no-data term are skipped. */
   const SETS = D.groups.map((g, gi) => ({ g: gi, terms: g.terms, mx: g.v.map(v => Math.max(...v)) }))
     .filter(s => s.terms.length === 4 && s.mx.every(m => m > 1) && !s.terms.some(t => SKIP.has(t)));
-  let rounds, t, score, log, okd, as, sel;
+  let rounds, t, score, log, okd, as, sel, cb, base, last;
   function pick() {
     const out = [];
     for (const st of PS.shuffle(SETS).slice(0, PLAN.length)) {
@@ -17,8 +17,8 @@ PS.G.curves = function (app) {
     }
     return out;
   }
-  function start() { rounds = pick(); t = 0; score = 0; log = []; okd = []; ask(); }
-  const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts</span></div>`;
+  function start() { rounds = pick(); t = 0; score = 0; base = 0; log = []; okd = []; cb = ARCADE.combo(); ask(); }
+  const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts${cb.tag()}</span></div>`;
   function ask() { as = [null, null, null, null]; sel = null; render(false); }
   function render(done) {
     const R = rounds[t];
@@ -35,7 +35,11 @@ PS.G.curves = function (app) {
       (done ? `<p class="src">Worldwide monthly search interest, all four on one scale (100 = the busiest month of any of them). Data source: Google Trends. Hover or tap a curve for any month.</p><button class="go" id="nx">${t + 1 < rounds.length ? 'Next round' : 'See my score'}</button>`
         : `<p style="margin-top:14px"><button class="go t" id="ck" ${as.every(Boolean) ? '' : 'disabled'}>Check my matches</button></p>`);
     PS.mount($('body'));
-    if (done) { $('nx').onclick = () => { t++; t < rounds.length ? ask() : finish(); }; $('nx').focus({ preventScroll: true }); return; }
+    if (done) {
+      if (last.near) $('nx').insertAdjacentHTML('beforebegin', ARCADE.nearHtml('Just two curves swapped.'));
+      if (last.h) ARCADE.fx.good($('body').querySelector('.cgrid'), '+' + last.pts, last.h); else if (last.near) ARCADE.fx.near($('body').querySelector('.cgrid')); else ARCADE.fx.bad($('body').querySelector('.cgrid'));
+      $('nx').onclick = () => { t++; t < rounds.length ? ask() : finish(); }; $('nx').focus({ preventScroll: true }); return;
+    }
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const x = R.terms[+b.dataset.t]; sel = x; render(false); });
     app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const i = +b.dataset.c;
@@ -47,12 +51,16 @@ PS.G.curves = function (app) {
   }
   function check() {
     const R = rounds[t], hits = R.curves.filter((c, i) => as[i] && as[i][1] === c[1]).length;
-    score += hits * PER; okd.push(hits === 4);
-    log.push([R.curves.map(c => c[0]).join(', '), `${hits} of 4`, '+' + hits * PER]);
+    const h = hits === 4 ? cb.hit(4 * PER) : (cb.miss(), null), pts = h ? h.pts : hits * PER;
+    /* a near miss: two right and the other two swapped */
+    const wrong = R.curves.map((c, i) => i).filter(i => !(as[i] && as[i][1] === R.curves[i][1]));
+    const near = wrong.length === 2 && as[wrong[0]][1] === R.curves[wrong[1]][1] && as[wrong[1]][1] === R.curves[wrong[0]][1];
+    score += pts; base += hits * PER; okd.push(hits === 4); last = {h, near, pts};
+    log.push([R.curves.map(c => c[0]).join(', '), `${hits} of 4`, '+' + pts]);
     render(true);
   }
   function finish() {
-    const max = rounds.length * 4 * PER, r = score / max;
+    const max = ARCADE.comboMax(4 * PER, rounds.length), r = base / (rounds.length * 4 * PER);
     const rank = r === 1 ? 'Curve whisperer' : r >= .75 ? 'Spike spotter' : r >= .5 ? 'Trend tourist' : 'Flatliner';
     PS.end($('body'), { id: 'curves', total: score, max, rank, head: ['Terms', 'Matched', 'Points'], rows: log, share: log.map(l => ['⬜', '🟥', '🟧', '🟨', '🟩'][+l[1][0]]).join(''), again: start });
   }

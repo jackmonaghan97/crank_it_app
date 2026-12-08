@@ -30,8 +30,8 @@ BP.G.badprint = function (app) {
   const seenAdd = t => BP.store.set('bp_badprint_seen', { day: today(), t: [...seenGet(), t] });
   app.innerHTML = BP.head('badprint', `Four facts about a Nasdaq-100 company: its boss, what it's famous for, where it makes its money, and a few numbers from its filings. Three are true. <b>One is a bad print.</b> Find it.`) + `
   <section class="stage" style="--c:#7a3fd0" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Trust your gut</b><p>Does that boss, product or market really fit this company? Fakes are borrowed from other companies.</p></div><div><b>Numbers lie loudly</b><p>A fake number is usually off by half or double.</p></div><div><b>Score</b><p>200 for each catch, plus a streak bonus of 50 for every catch in a row. New companies every game, all day.</p></div></div>`;
-  let rounds, t, score, log, streak, fresh;
+  <div class="tips"><div><b>Trust your gut</b><p>Does that boss, product or market really fit this company? Fakes are borrowed from other companies.</p></div><div><b>Numbers lie loudly</b><p>A fake number is usually off by half or double.</p></div><div><b>Score</b><p>200 for each catch. Catches in a row multiply it: ×1.25, ×1.5, up to ×2 at five. New companies every game, all day.</p></div></div>`;
+  let rounds, t, score, log, cb, fresh;
   function make(c) {
     const keys = Object.keys(F).filter(k => F[k].has(c));
     const easy = BP.shuffle(keys.filter(k => F[k].easy)), hard = BP.shuffle(keys.filter(k => !F[k].easy));
@@ -47,11 +47,11 @@ BP.G.badprint = function (app) {
     const ok = BP.CO.filter(c => Object.keys(F).filter(k => F[k].has(c)).length >= 5);
     let pool = ok.filter(c => !seenGet().includes(c.t)); fresh = false;
     if (pool.length < N) { BP.store.set('bp_badprint_seen', { day: today(), t: [] }); pool = ok; fresh = true; }
-    rounds = BP.shuffle(pool).slice(0, N).map(make); t = 0; score = 0; log = []; streak = 0; draw();
+    rounds = BP.shuffle(pool).slice(0, N).map(make); t = 0; score = 0; log = []; cb = ARCADE.combo(); draw();
   }
   function draw() {
     const r = rounds[t];
-    $('body').innerHTML = `<div class="bar"><span>Company ${t + 1} of ${N}</span><div class="dots">${BP.dots(N, t)}</div><span class="mono">Score ${score}${streak > 1 ? ` · <span class="streak">${streak} in a row</span>` : ''}</span></div>
+    $('body').innerHTML = `<div class="bar"><span>Company ${t + 1} of ${N}</span><div class="dots">${BP.dots(N, t)}</div><span class="mono">Score ${score}${cb.tag()}</span></div>
       ${fresh && !t ? `<p class="msg" style="font-size:14px;opacity:.9">You've met every company today. Shuffling a fresh deck.</p>` : ''}
       <p class="ctitle">${BP.esc(r.c.n)} <span style="opacity:.75;font-size:.6em">${BP.esc(r.c.t)}</span></p>
       <div class="panel"><p style="margin:0;font-weight:600">Tap the bad print.</p>
@@ -60,18 +60,18 @@ BP.G.badprint = function (app) {
   }
   function answer(k) {
     const r = rounds[t], ok = r.facts[k].fake, f = r.facts.find(x => x.fake);
-    streak = ok ? streak + 1 : 0;
-    const pts = ok ? 200 + 50 * (streak - 1) : 0; score += pts; seenAdd(r.c.t);
-    log.push([r.c.n, ok ? (streak > 1 ? `Caught it (${streak} in a row)` : 'Caught it') : 'Missed', String(pts)]);
+    const h = ok ? cb.hit(200) : (cb.miss(), null), pts = h ? h.pts : 0; score += pts; seenAdd(r.c.t);
+    log.push([r.c.n, ok ? (h.n > 1 ? `Caught it (${h.n} in a row)` : 'Caught it') : 'Missed', String(pts)]);
     app.querySelectorAll('[data-o]').forEach(b => { const x = r.facts[+b.dataset.o]; b.disabled = true; b.classList.add(x.fake ? 'no' : 'ok'); b.insertAdjacentHTML('beforeend', `<span class="stamp">${x.fake ? 'BAD PRINT' : 'TRUE'}</span>`); });
     const extra = r.c.known && r.c.known.length && !r.facts.some(x => x.k === 'known') ? `<p class="msg" style="font-size:15px">Also good to know: ${BP.esc(r.c.n)} is famous for ${BP.esc(list(r.c.known.slice(0, 3)))}.</p>` : '';
     $('body').querySelector('.panel').insertAdjacentHTML('beforeend', `<p class="cheer${ok ? ' yay' : ''}">${ok ? `${BP.shuffle(CHEERS)[0]} +${pts}` : BP.shuffle(SOFT)[0]}</p>
       <p class="msg">${ok ? 'You spotted the fake.' : 'The fake was the one in red.'} The real story: <b>${BP.esc(F[f.k].cat(r.c))}: ${BP.esc(f.truth)}</b>.</p>${extra}
       <p class="src">Source: ${F[f.k].src}.</p><button class="go" id="nx">${t + 1 < N ? 'Next company' : 'See final score'}</button>`);
+    const mine = app.querySelector(`[data-o="${k}"]`); if (h) ARCADE.fx.good(mine, '+' + pts, h); else ARCADE.fx.bad(mine);
     $('nx').onclick = () => { t++; t < N ? draw() : finish(); }; $('nx').focus();
   }
   function finish() {
-    const max = N * 200 + 50 * (N * (N - 1) / 2), caught = log.filter(l => l[2] !== '0').length;
+    const max = ARCADE.comboMax(200, N), caught = log.filter(l => l[2] !== '0').length;
     const rank = caught === N ? 'Forensic accountant' : caught >= 3 ? 'Sharp-eyed auditor' : caught >= 1 ? 'Reads the footnotes' : 'Fresh off the trading floor';
     BP.end($('body'), { id: 'badprint', total: score, max, rank, head: ['Company', 'Result', 'Points'], rows: log, share: log.map(l => l[2] !== '0' ? '🟩' : '🟥').join(''), again: start });
   }

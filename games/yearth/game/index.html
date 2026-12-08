@@ -133,6 +133,7 @@ input[type=range]{margin:0;display:block}
 <script src="data.js"></script>
 <script src="shared/ads.js"></script>
 <script src="shared/daily.js"></script>
+<script src="shared/rewards.js"></script>
 <script src="shared/endscreen.js"></script>
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
@@ -209,6 +210,7 @@ SC.bonus=(host,iso,done)=>{
   box.querySelector('.bo').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||box.dataset.done)return;box.dataset.done=1;
     const pick=opts[+b.dataset.o],ok=pick===ans;
     box.querySelectorAll('[data-o]').forEach(x=>{const o=opts[+x.dataset.o];if(o===ans)x.classList.add('ok');else if(x===b)x.classList.add('no');x.disabled=true});
+    if(window.ARCADE&&ARCADE.fx){if(ok)ARCADE.fx.good(b,'+100');else ARCADE.fx.bad(b)}
     box.querySelector('.src').textContent=(ok?'Correct, +100. ':'Not this time. ')+(t==='fg'&&!ok?`That was the flag of ${SC.SNAP.find(x=>x.i===pick).c}. `:'')+'Source: '+src;
     if(t==='fg')box.querySelectorAll('[data-o]').forEach(x=>x.insertAdjacentHTML('beforeend',`<span style="display:block;font-size:13px;margin-top:4px">${SC.esc(SC.SNAP.find(c=>c.i===opts[+x.dataset.o]).c)}</span>`));done(ok?100:0)};
 };
@@ -219,7 +221,7 @@ SC.end=(el,o)=>ARCADE.end(el,{brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Five quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges and catch fake facts.</p></section>
   <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}</div>
-  <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
+  <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Numbers come from the World Bank. Other facts come from published reference lists, and every answer names its source.</p></div><div><b>Learn as you play</b><p>Each answer shows the real figure and a link to the source.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
   ARCADE.dailyMount(app);
 }

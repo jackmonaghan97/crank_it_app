@@ -5,6 +5,7 @@
 //   dist/            <- games/site/ (site-wide pages such as /privacy/)
 //   dist/ads.js      <- games/shared/ads.js (the games carry their own copy in shared/)
 //   dist/daily.js    <- games/shared/daily.js (daily puzzles, streaks, countdown; for the home page)
+//   dist/rewards.js  <- games/shared/rewards.js (stars and badges; for the home page's trophy shelf)
 // The internal dashboard (games/dashboard), the data-tools folders and archive/ (shelved games) are not published.
 // Shelved games' old URLs are redirected to the home page by games/site/_redirects.
 // Ads: when site.config.json has an adsenseClient (ca-pub-...), every page gets the AdSense script and the slot IDs,
@@ -41,6 +42,7 @@ for (const [src, path] of Object.entries(GAMES)) cpSync(join('games', src, 'game
 cpSync('games/site', OUT, { recursive: true });
 cpSync('games/shared/ads.js', join(OUT, 'ads.js'));
 cpSync('games/shared/daily.js', join(OUT, 'daily.js')); // the home page's "Today's daily puzzles" cards
+cpSync('games/shared/rewards.js', join(OUT, 'rewards.js')); // the home page's trophy shelf (stars, streaks, badges)
 
 const CONFIG = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const CLIENT = (CONFIG.adsenseClient || '').trim();
