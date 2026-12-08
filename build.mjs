@@ -18,6 +18,10 @@
 // Home bar: every page except the home page gets /home.js, a "Back to Crank it!" bar that asks before quitting mid-game.
 // Daily puzzles: the build first runs tools/daily-check/check.mjs and stops if a daily puzzle would repeat too soon.
 // Icons: every page gets the Crank it! tab icon (the word Crank from the logo) from the files in games/site/.
+// Speed: every local script and stylesheet a page links gets ?v=<hash of the file>, and dist/_headers tells browsers to
+// keep scripts, styles and fonts for a year. A changed file gets a new ?v=, so players get it on their next page load;
+// pages themselves are always checked for a new version. Pages preload the Montserrat font so text shows sooner.
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -65,14 +69,17 @@ const PRIVACY = {
   '{{CONTACT}}': EMAIL ? `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : 'use the feedback form on our <a href="/#feedback">home page</a>',
 };
 // self-hosted fonts in games/site/fonts/: Google Fonts family name -> local stylesheet
-const FONTS = { Montserrat: '/fonts/montserrat.css', 'Noto Color Emoji': '/fonts/noto-color-emoji.css' };
+// (Yearth's flags use the flag part of Noto Color Emoji, loaded by the page itself only where the device has no flags.)
+const FONTS = { Montserrat: '/fonts/montserrat.css' };
+const PRELOAD = { Montserrat: '/fonts/montserrat-latin.woff2' }; // the file every page needs first, fetched with the CSS
 const localFonts = (html, f) => html
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '')
   .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?([^"]+)" rel="stylesheet">/g, (m, q) =>
     new URLSearchParams(q).getAll('family').map(fam => {
       const css = FONTS[fam.split(':')[0]];
       if (!css) throw new Error(`${f}: font "${fam}" has no self-hosted copy; add it to games/site/fonts and FONTS in build.mjs`);
-      return `<link href="${css}" rel="stylesheet">`;
+      const pre = PRELOAD[fam.split(':')[0]];
+      return (pre ? `<link rel="preload" href="${pre}" as="font" type="font/woff2" crossorigin>\n` : '') + `<link href="${css}" rel="stylesheet">`;
     }).join('\n'));
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
@@ -153,6 +160,41 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(`${f} still loads Google Fonts`);
   if (s !== before) writeFileSync(f, s);
 }
+
+// Cache: version every local script and stylesheet link with a hash of the file, so it can be cached for a year (see top).
+const hashes = {};
+const version = (f, url) => {
+  const target = url.startsWith('/') ? join(OUT, url) : join(f, '..', url);
+  if (!existsSync(target)) throw new Error(`${f}: links ${url}, which is not in the site`);
+  return hashes[target] ??= createHash('sha256').update(readFileSync(target)).digest('hex').slice(0, 10);
+};
+for (const f of files(OUT).filter(f => f.endsWith('.html'))) {
+  const s = readFileSync(f, 'utf8').replace(/(<(?:script|link)\b[^>]*\b(?:src|href)=")([^"?#:]+\.(?:js|css))"/g,
+    (m, pre, url) => `${pre}${url}?v=${version(f, url)}"`);
+  const bare = s.match(/<(?:script|link)\b[^>]*\b(?:src|href)="(?![a-z]+:|\/\/)[^"?]+\.(?:js|css)"/);
+  if (bare) throw new Error(`${f}: ${bare[0]} has no ?v= version, so it would be cached for a year unchanged`);
+  writeFileSync(f, s);
+}
+writeFileSync(join(OUT, '_headers'), `# Written by build.mjs. Cloudflare's default makes browsers re-check every file on every page load.
+# Scripts and styles are linked with ?v=<content hash> (a change means a new address) and fonts never change, so
+# browsers can keep them for a year. To change a font file, give it a new name.
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+`);
+
 if (left.size) console.warn('Warning: claude.ai links with no site path (add them to LINKS in build.mjs):', [...left].join(', '));
 for (const path of Object.values(GAMES)) if (!existsSync(join(OUT, path, 'index.html'))) throw new Error(`missing ${path}/index.html`);
 console.log(`Built ${OUT}/: home + ${Object.values(GAMES).map(p => '/' + p + '/').join(', ')} + /about/, /contact/, /privacy/, /terms/, /credits/, ads ${CLIENT ? 'on (' + CLIENT + ')' : 'off (no adsenseClient in site.config.json)'}`);

@@ -11,7 +11,27 @@
 <meta property="og:description" content="Five free geography games built on real World Bank data. Guess the year, sort history, battle country cards and spot the fake fact. Daily puzzle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Flags: phones, tablets, Macs and Firefox draw country flags themselves. Chrome and Edge on Windows don't, so only there
+   does the page load the flag part of Noto Color Emoji (self-hosted, about 690 KB) as 'Crank Flags', and it starts the
+   download once the page has loaded so the font is ready before the first flag question. */
+(function () {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = '24px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textBaseline = 'top';
+    x.fillText('\u{1F1EC}\u{1F1E7}', 0, 0);
+    const d = x.getImageData(0, 0, 32, 32).data; let colour = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128 && Math.max(Math.abs(d[i] - d[i + 1]), Math.abs(d[i + 1] - d[i + 2])) > 40) colour++;
+    if (colour > 20) return; // a coloured flag was drawn, so the device has its own
+  } catch (e) { /* no canvas: use the font */ }
+  const s = document.createElement('style');
+  s.textContent = "@font-face{font-family:'Crank Flags';font-display:swap;src:url(/fonts/noto-color-emoji-0.woff2) format('woff2');unicode-range:U+1F1E6-1F1FF}";
+  document.head.appendChild(s);
+  addEventListener('load', () => document.fonts && document.fonts.load("32px 'Crank Flags'", '\u{1F1EC}\u{1F1E7}').catch(() => {}));
+})();
+</script>
 <style>
 /* VOICE: quick, curious, a little cheeky; numbers treated with respect, every figure sourced
    IDEA: an arcade where every cabinet runs on official statistics
@@ -109,7 +129,7 @@ input[type=range]{margin:0;display:block}
 .bonus .bo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
 .bonus .bo button{min-height:48px;border-radius:12px;border:2px solid #dfe2f2;background:#f6f6f8;color:#14110f;padding:8px 12px;font-weight:600;text-align:center;overflow-wrap:anywhere}
 .bonus .bo button.ok{background:#dff5e8;border-color:#1f9d55}.bonus .bo button.no{background:#fde4df;border-color:#e8452c}
-.flag{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400}
+.flag{font-family:'Crank Flags','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400}
 .bonus .bo button .flag{font-size:44px}
 .emb{flex:none;display:grid;place-items:center;border-radius:14px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
@@ -125,7 +145,7 @@ input[type=range]{margin:0;display:block}
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
-    <footer>Statistics: The World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, used under <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Driving side: Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>. Languages: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a> (de facto languages are marked where none is official). Independence: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>. Country names and languages: <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Wikipedia lists are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; facts are restated in our own words. Flags: Unicode national flags, shown with Google's Noto Color Emoji font. Era Stack events: widely documented events, with years from the historical record. In Impostor, one fact per round is deliberately made up by the game and is always revealed. Extra stats (in Data Duel, and after each answer in Data Rewind and Era Stack): obesity, tobacco use and alcohol (WHO), military spending (SIPRI) and age at first marriage (UN), all via the World Bank, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>; hours worked from <a href="https://ilostat.ilo.org/">ILOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; coffee, cocoa and meat supply from <a href="https://www.fao.org/faostat/">FAOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; age leaving home from <a href="https://ec.europa.eu/eurostat/">Eurostat</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; prison rates (World Prison Brief), billionaires (Forbes), McDonald's restaurant counts, civilian guns (Small Arms Survey, 2017) and divorce rates, from Wikipedia lists (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Per-person figures use World Bank population. <a href="/credits/">All credits</a>.</footer>
+    <footer>Statistics: The World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, used under <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Driving side: Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>. Languages: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a> (de facto languages are marked where none is official). Independence: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>. Country names and languages: <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Wikipedia lists are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; facts are restated in our own words. Flags: Unicode national flags, shown with the device's own emoji or, where it has no flags, Google's Noto Color Emoji font. Era Stack events: widely documented events, with years from the historical record. In Impostor, one fact per round is deliberately made up by the game and is always revealed. Extra stats (in Data Duel, and after each answer in Data Rewind and Era Stack): obesity, tobacco use and alcohol (WHO), military spending (SIPRI) and age at first marriage (UN), all via the World Bank, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>; hours worked from <a href="https://ilostat.ilo.org/">ILOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; coffee, cocoa and meat supply from <a href="https://www.fao.org/faostat/">FAOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; age leaving home from <a href="https://ec.europa.eu/eurostat/">Eurostat</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; prison rates (World Prison Brief), billionaires (Forbes), McDonald's restaurant counts, civilian guns (Small Arms Survey, 2017) and divorce rates, from Wikipedia lists (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Per-person figures use World Bank population. <a href="/credits/">All credits</a>.</footer>
   </main>
   <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>

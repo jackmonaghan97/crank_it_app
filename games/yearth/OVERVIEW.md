@@ -22,7 +22,7 @@ Most games add a **bonus question** after a round (driving side, official langua
   - 195 countries (the 193 UN members plus Palestine and Kosovo) with a 2024 snapshot (population, life expectancy, fertility, infant mortality, GDP per capita, internet use, land area). The year is one setting (`SC.SNAP_YEAR`) that all question text and source lines now read from.
   - 188 Data Rewind rounds (country + year, 1962 to 2024; the guess slider runs 1960 to 2024), events for 107 countries (Era Stack: 11 hand-written, 96 generated from Wikidata), facts per country (driving side, language, independence), flags as Unicode emoji.
 - `games/*.js`: one file per game, each registers `SC.G.<id>`.
-- External dependency only: Google Fonts (Sora, Inter, Noto Color Emoji for consistent flags).
+- Fonts: Montserrat, and the flag part of Noto Color Emoji (self-hosted on the live site, loaded only on browsers that can't draw flag emoji themselves, mainly Chrome and Edge on Windows).
 - Persistence: best scores and the day's Daily Rewind result in the browser's localStorage. No accounts, no backend.
 
 ## How to run
