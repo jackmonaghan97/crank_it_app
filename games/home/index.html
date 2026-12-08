@@ -225,7 +225,7 @@ const GAMES=[
   facts:'Monthly search interest since 2004. Data source: Google Trends.',
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',daily:'yearth',daily2:'yearthmisprint',daily2hash:'#misprint-daily',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
+ {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   facts:'Countries, years and history from World Bank data',
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
@@ -287,7 +287,7 @@ document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.h
 
 /* Today's daily puzzles (shared/daily.js, copied to /daily.js by the build): one tap straight into each game's #daily */
 if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
-  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')+(g.daily2&&ARCADE.DAILY[g.daily2]?ARCADE.dailyCard(g.daily2,g.url+g.daily2hash):'')).join('');
+  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
   document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
 
 /* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.
