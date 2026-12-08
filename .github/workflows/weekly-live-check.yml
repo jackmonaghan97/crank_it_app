@@ -1,0 +1,76 @@
+# Weekly check of the live site, crankit-game.com: every page and mini-game in every browser and screen size, plus
+# the GDPR checks. Runs Monday 07:00 UTC (08:00 in Copenhagen in winter, 09:00 in summer), or by hand from the
+# Actions tab. If anything fails it opens an issue (or comments on the open one) with a link to the run.
+name: Weekly live site check
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Code quality and GDPR scan (main)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: node build.mjs
+      - run: node tools/quality/gdpr-scan.mjs
+      - run: node tools/quality/site-check.mjs
+
+  live:
+    name: Live ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: desktop-chrome, install: chromium }
+          - { project: desktop-edge, install: chromium }
+          - { project: desktop-firefox, install: firefox }
+          - { project: desktop-safari, install: webkit }
+          - { project: tablet-ipad, install: webkit }
+          - { project: phone-iphone, install: webkit }
+          - { project: phone-android, install: chromium }
+    env:
+      BASE: https://crankit-game.com
+      BRANDED_BROWSERS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.install }}
+      - run: npx playwright test --project ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: live-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 30
+
+  report:
+    name: Report problems
+    needs: [code, live]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the weekly check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Weekly live site check found problems"
+          BODY="The weekly check of crankit-game.com failed on $(date -u +%Y-%m-%d). See which browsers and pages failed, with screenshots in the reports: $RUN"
+          NUM=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number')
+          if [ -n "$NUM" ]; then gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "$BODY"
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"; fi

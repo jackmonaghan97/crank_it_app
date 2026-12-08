@@ -17,3 +17,6 @@ desktop.ini
 dist/
 .wrangler/
 mobile-check-out/
+# Playwright checks (npm test)
+test-results/
+playwright-report/

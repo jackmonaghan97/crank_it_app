@@ -1,0 +1,19 @@
+{
+  "name": "crank-it-games",
+  "private": true,
+  "description": "Quality checks for crankit-game.com. The site itself has no build dependencies (see build.mjs).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "eslint .",
+    "test": "playwright test",
+    "test:live": "BASE=https://crankit-game.com playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "^10.1.0",
+    "eslint-plugin-html": "^8.2.1",
+    "globals": "^17.0.0"
+  }
+}

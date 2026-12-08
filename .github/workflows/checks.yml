@@ -1,0 +1,76 @@
+# Quality checks on every pull request (and on main after a merge). The "All checks passed" job is the one to
+# require in GitHub branch protection: it fails if any check below fails.
+name: Quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Code quality and GDPR scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Lint (mistakes in scripts and pages)
+        run: npm run lint
+      - name: Build the site (includes the daily puzzle check)
+        run: node build.mjs
+      - name: GDPR scan (no trackers; every outside host allowed and in the privacy policy)
+        run: node tools/quality/gdpr-scan.mjs
+      - name: Whole-site check (every link and file, game names everywhere, shared files in sync)
+        run: node tools/quality/site-check.mjs
+
+  browsers:
+    name: Browser ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: desktop-chrome, install: chromium }   # real Google Chrome (BRANDED_BROWSERS)
+          - { project: desktop-edge, install: chromium }     # real Microsoft Edge (BRANDED_BROWSERS)
+          - { project: desktop-firefox, install: firefox }
+          - { project: desktop-safari, install: webkit }     # Safari's engine
+          - { project: tablet-ipad, install: webkit }
+          - { project: phone-iphone, install: webkit }
+          - { project: phone-android, install: chromium }
+    env:
+      BRANDED_BROWSERS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.install }}
+      - name: Pages, games and GDPR checks
+        run: npx playwright test --project ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 14
+
+  all:
+    name: All checks passed
+    if: always()
+    needs: [code, browsers]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any check failed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo "Code quality, GDPR and all browsers passed."

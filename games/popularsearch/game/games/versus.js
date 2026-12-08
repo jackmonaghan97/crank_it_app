@@ -32,7 +32,7 @@ PS.versusYesterday = () => {
   return { n: y.n, items, fact: facts.length ? facts[Math.floor(rand() * facts.length)] : '' };
 };
 PS.G.versus = function (app, opt) {
-  const D = PS.DATA, N = 8, $ = id => app.querySelector('#' + id);
+  const N = 8, $ = id => app.querySelector('#' + id);
   let daily = !!(opt && opt.daily);
   app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Two searches, one vote: which did the world search more, from ${PS.esc(PS.span())}? It starts easy and ends neck and neck. 100 points per right call, ${N} rounds. Right calls in a row multiply your points, up to ×2 at five.</p><section id="body" aria-live="polite"></section>`;
   let rounds, t, score, log, okd, cb;
