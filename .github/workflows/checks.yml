@@ -30,6 +30,8 @@ jobs:
         run: node build.mjs
       - name: GDPR scan (no trackers; every outside host allowed and in the privacy policy)
         run: node tools/quality/gdpr-scan.mjs
+      - name: Whole-site check (every link and file, game names everywhere, shared files in sync)
+        run: node tools/quality/site-check.mjs
 
   browsers:
     name: Browser ${{ matrix.project }}

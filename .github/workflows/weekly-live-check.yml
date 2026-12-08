@@ -23,6 +23,7 @@ jobs:
       - run: npm run lint
       - run: node build.mjs
       - run: node tools/quality/gdpr-scan.mjs
+      - run: node tools/quality/site-check.mjs
 
   live:
     name: Live ${{ matrix.project }}

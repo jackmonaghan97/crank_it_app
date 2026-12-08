@@ -1,0 +1,9 @@
+{
+  "_help": "The one list of game names for the whole site. tools/quality/site-check.mjs checks on every pull request that each name below is used everywhere it should be (page title, home page, About, Credits, guides, daily puzzles, end screens, feedback form, sitemap) and that no retired name is left anywhere. To rename a game, change its name here first, then fix every place the check lists. Put the old name in retired.",
+  "games": [
+    { "name": "Yearth", "path": "/yearth/", "source": "yearth", "daily": "yearth" },
+    { "name": "Stock Jock", "path": "/stock-jock/", "source": "bullpit", "daily": "stockjock" },
+    { "name": "Search Party", "path": "/search-party/", "source": "popularsearch", "daily": "searchparty" }
+  ],
+  "retired": ["Bullpit", "Popular Search", "Versed"]
+}
