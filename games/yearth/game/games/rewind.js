@@ -67,7 +67,7 @@ SC.G.rewind = function (app, opt) {
         <div style="position:absolute;top:0;left:${pos(g)};transform:translateX(${g < Y0 + 6 ? '0' : g > Y1 - 6 ? '-100%' : '-50%'});font-size:12px;font-weight:600;color:#5d6078;white-space:nowrap">You ${g}</div>
         <div style="position:absolute;top:36px;left:${pos(d.y)};transform:translateX(${d.y < Y0 + 6 ? '0' : d.y > Y1 - 6 ? '-100%' : '-50%'});font-size:12px;font-weight:700;color:#1d2bd8;white-space:nowrap">Real ${d.y}</div>
       </div>
-      <p class="src">Source: World Bank WDI, ${SC.esc(d.c)} ${d.y}. <a href="https://data.worldbank.org/country/${d.i}">See ${SC.esc(d.c)} today</a></p></div>`;
+      <p class="src">Source: World Bank WDI, ${SC.esc(d.c)} ${d.y}. <a href="https://data.worldbank.org/country/${d.i}">See ${SC.esc(d.c)} today</a></p>${SC.todayFacts(d.i)}</div>`;
     const host = $('pn').firstElementChild;
     if (c) ARCADE.fx.good($('pn'), '+' + pts.toLocaleString('en-US'), c); else if (near) ARCADE.fx.near($('pn')); else ARCADE.fx.bad($('pn'));
     SC.bonus(host, d.i, b => {
