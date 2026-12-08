@@ -15,13 +15,14 @@ SC.G.bullseye = function (app) {
   const SRC = k => k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR;
   app.innerHTML = SC.head('bullseye', 'Set a range you are sure the real number falls inside. If it does, a narrower range scores more points. If it doesn\'t, you score nothing.') + `
   <section class="stage dark" style="--c:#f2b100" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Be honest with yourself</b><p>The game rewards knowing how sure you really are, not just your best guess.</p></div><div><b>Big numbers, big scales</b><p>Area, population and income use a stretched scale, so each step multiplies the number rather than adding to it.</p></div><div><b>Score</b><p>Up to 1,000 points if the real value is inside your range. A range one-tenth of the scale earns about 730 points. A miss scores 0.</p></div></div>`;
-  let qs, r, res;
+  <div class="tips"><div><b>Be honest with yourself</b><p>The game rewards knowing how sure you really are, not just your best guess.</p></div><div><b>Big numbers, big scales</b><p>Area, population and income use a stretched scale, so each step multiplies the number rather than adding to it.</p></div><div><b>Score</b><p>Up to 1,000 points if the real value is inside your range. A range one-tenth of the scale earns about 730 points. A miss scores 0 and ends your combo. Hits in a row multiply your points, up to ×2 at five.</p></div></div>`;
+  let qs, r, res, cb;
+  const MAX = ARCADE.comboMax(1000, N);
   const score = frac => Math.round(1000 * Math.pow(1 - frac, 3));
   function start() {
     const ks = SC.shuffle(Object.keys(S)).slice(0, N), cs = SC.shuffle(SC.SNAP);
     /* one country per question, with a value inside the slider's range */
-    const seen = new Set(); qs = ks.map(k => { const d = cs.find(d => d[k] !== null && d[k] !== undefined && d[k] >= S[k].min && d[k] <= S[k].max && !seen.has(d)); seen.add(d); return {k, d}; }); r = 0; res = []; round();
+    const seen = new Set(); qs = ks.map(k => { const d = cs.find(d => d[k] !== null && d[k] !== undefined && d[k] >= S[k].min && d[k] <= S[k].max && !seen.has(d)); seen.add(d); return {k, d}; }); r = 0; res = []; cb = ARCADE.combo(); round();
   }
   function round() {
     const {k, d} = qs[r], s = S[k], tot = res.reduce((a, x) => a + x.pts, 0);
@@ -30,7 +31,7 @@ SC.G.bullseye = function (app) {
     const pos = v => ((s.log ? Math.log(v / s.min) / Math.log(s.max / s.min) : (v - s.min) / (s.max - s.min)) * 100).toFixed(2) + '%';
     const span = T.max - T.min, snap = t => Math.round(t / T.step) * T.step;
     let lo = snap(T.min + span * 0.3), hi = snap(T.min + span * 0.7);
-    $('body').innerHTML = `<div class="bar"><span>Question ${r + 1} of ${N}</span><span class="dots">${SC.dots(N, r)}</span><span>${tot.toLocaleString('en-US')} pts</span></div>
+    $('body').innerHTML = `<div class="bar"><span>Question ${r + 1} of ${N}</span><span class="dots">${SC.dots(N, r)}</span><span>${tot.toLocaleString('en-US')} pts${cb.tag()}</span></div>
       <h2 class="ctitle" style="font-size:clamp(22px,4vw,32px)">${SC.flag(d.i, 34)} ${SC.esc(s.q(d.c))}</h2>
       <div class="panel" id="pn">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap"><span style="font:800 clamp(22px,4.5vw,36px)/1.15 Montserrat,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere" id="rg"></span><span id="pp" style="font-weight:600;color:#8a6400"></span></div>
@@ -52,22 +53,26 @@ SC.G.bullseye = function (app) {
     };
     $('lo').oninput = () => upd('lo'); $('hi').oninput = () => upd('hi'); upd();
     $('go').onclick = () => {
-      const v = d[k], a = val(lo), b = val(hi), inside = v >= a * (1 - 1e-9) && v <= b * (1 + 1e-9), pts = inside ? score((hi - lo) / span) : 0;
-      res.push({c: d.c, k, v, a, b, pts, inside});
+      const v = d[k], a = val(lo), b = val(hi), inside = v >= a * (1 - 1e-9) && v <= b * (1 + 1e-9), base = inside ? score((hi - lo) / span) : 0;
+      const c = inside ? cb.hit(base) : (cb.miss(), null), pts = c ? c.pts : 0;
+      const tv = s.log ? Math.log(Math.max(v, 1e-9) / s.min) / Math.log(s.max / s.min) * 1000 : v, near = !inside && Math.max(lo - tv, tv - hi) <= span * 0.08;
+      res.push({c: d.c, k, v, a, b, pts, inside, base});
       ['lo', 'hi'].forEach(id => $(id).disabled = true);
       const pv = parseFloat(pos(Math.min(s.max, Math.max(s.min, v))));
       $('trk').insertAdjacentHTML('beforeend', `<div style="position:absolute;top:0;left:${pv}%;transform:translateX(${pv < 4 ? '0' : pv > 96 ? '-100%' : '-50%'});text-align:center;font-size:12px;font-weight:700;color:#e8452c">Real<div style="width:4px;height:30px;background:#e8452c;margin:2px auto 0;border-radius:2px"></div></div>`);
-      $('go').outerHTML = `<div class="pop" style="margin-top:12px"><div class="big" style="color:${inside ? '#1f9d55' : '#e8452c'}">${inside ? '+' + pts : 'Missed'}</div>
-        <p class="msg">The real figure: <b>${SC.esc(SC.IND[k].fmt(v))}${k === 'le' ? ' years' : k === 'im' ? ' per 1,000' : k === 'f' ? ' babies per woman' : ''}</b>. It was ${inside ? 'inside' : 'outside'} your range.</p>
+      $('go').outerHTML = `<div class="pop" style="margin-top:12px"><div class="big" style="color:${inside ? '#1f9d55' : '#e8452c'}">${inside ? '+' + pts.toLocaleString('en-US') : 'Missed'}</div>
+        <p class="msg">The real figure: <b>${SC.esc(SC.IND[k].fmt(v))}${k === 'le' ? ' years' : k === 'im' ? ' per 1,000' : k === 'f' ? ' babies per woman' : ''}</b>. It was ${inside ? 'inside' : 'outside'} your range.${c && c.bonus ? ` Combo bonus +${c.bonus}.` : ''}</p>
+        ${near ? ARCADE.nearHtml('Just outside your range.') : ''}
         <p class="src">Source: World Bank WDI, ${SRC(k)}. <a href="https://data.worldbank.org/indicator/${SC.IND[k].code}?locations=${d.i}">See the data</a></p>
         <button class="go" id="nx">${r === N - 1 ? 'See my score' : 'Next question'}</button></div>`;
+      if (c) ARCADE.fx.good($('pn'), '+' + pts.toLocaleString('en-US'), c); else if (near) ARCADE.fx.near($('pn')); else ARCADE.fx.bad($('pn'));
       $('nx').onclick = () => { r++; r >= N ? finish() : round(); }; $('nx').focus();
     };
   }
   function finish() {
-    const t = res.reduce((a, x) => a + x.pts, 0), hits = res.filter(x => x.inside).length;
-    SC.end($('body'), {id: 'bullseye', label: `${hits} of ${N} inside your range`, total: t, max: 5000,
-      rank: t >= 3500 ? 'Sharpshooter' : t >= 2200 ? 'Well calibrated' : hits === N ? 'Safe, but too cautious' : hits <= 2 ? 'Overconfident' : 'Getting there',
+    const t = res.reduce((a, x) => a + x.pts, 0), b = res.reduce((a, x) => a + x.base, 0), hits = res.filter(x => x.inside).length;
+    SC.end($('body'), {id: 'bullseye', label: `${hits} of ${N} inside your range`, total: t, max: MAX,
+      rank: b >= 3500 ? 'Sharpshooter' : b >= 2200 ? 'Well calibrated' : hits === N ? 'Safe, but too cautious' : hits <= 2 ? 'Overconfident' : 'Getting there',
       head: ['Question', 'Your range', 'Real', 'Points'], rows: res.map(x => [`${x.c}: ${SC.IND[x.k].k}`, `${S[x.k].unit(x.a)} – ${S[x.k].unit(x.b)}`, SC.IND[x.k].fmt(x.v), x.pts]),
       share: res.map(x => !x.inside ? '🟥' : x.pts >= 600 ? '🎯' : '🟨').join(''), again: start});
   }

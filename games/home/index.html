@@ -102,6 +102,22 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
 .pill{align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;border:2px dashed var(--line);color:var(--muted);border-radius:999px;padding:10px 18px}
+.trophies .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.tstat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.tstat b{font:800 20px/1.2 Montserrat,sans-serif}
+.tstat .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.tstat .bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.tstat .bar i{display:block;height:100%;background:#ffc629;border-radius:5px}
+.tstat small{font-size:14px;color:var(--muted)}
+.trophies .bh{font:800 22px/1.2 Montserrat,sans-serif;margin:26px 0 10px}.trophies .bh span{font-size:16px;color:var(--muted);font-weight:600}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.badges li.on{border-color:#ffc629;background:color-mix(in srgb,#ffc629 12%,transparent)}
+.badges li i{font-style:normal;font-size:30px;flex:none;width:40px;text-align:center;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.badges li:not(.on) i{filter:grayscale(1);opacity:.35}
+.badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+.list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
+@media(max-width:900px){.trophies .tgrid{grid-template-columns:1fr}}
 footer{background:var(--hall);color:var(--hallink);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer .brand{font-size:22px}
@@ -113,7 +129,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 <body>
 <header><div class="in">
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
-  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -137,6 +153,14 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <h2>Games</h2>
   <p class="lede" id="allnote">Every mini-game, one tap away.</p>
   <ol class="list" id="list"></ol>
+</div></section>
+
+<section class="band sec trophies" id="badges" hidden><div class="in">
+  <h2>Your trophy shelf</h2>
+  <p class="lede">Stars, streaks and badges you've earned. They're saved in this browser only, so nobody else sees them.</p>
+  <div class="tgrid" id="tstats"></div>
+  <h3 class="bh">Badges <span id="bcount"></span></h3>
+  <ul class="badges" id="blist"></ul>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
@@ -169,6 +193,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 </div></footer>
 
 <script src="daily.js"></script>
+<script src="rewards.js"></script>
 <script>
 {
 /* Studio name: change it here and every mention on the page follows.
@@ -271,6 +296,21 @@ document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.h
 if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
   dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
   document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
+
+/* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.
+   Only the live site shares one browser storage between the home page and the games, so only it fills this in. */
+if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
+  const sh=document.getElementById('badges'),A=ARCADE,got=A.badges.all();
+  document.getElementById('tstats').innerHTML=GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const s=A.stars.brand(g.name),k=A.daily.streak(g.daily);
+    return `<div class="tstat"><b>${esc(g.name)}</b><div class="row"><span>⭐ ${s.stars} of ${s.max} stars</span><span>${s.played} of ${A.GAME_COUNT[g.name]||0} played</span></div>
+    <div class="bar" role="img" aria-label="${s.stars} of ${s.max} stars"><i style="width:${s.max?Math.round(100*s.stars/s.max):0}%"></i></div>
+    <small>${k.count?`🔥 ${k.count}-day daily streak`:'No daily streak yet'}${k.best>k.count?` · best ${k.best}`:''}${k.frz?` · 🧊 ${k.frz} freeze${k.frz>1?'s':''}`:''}</small></div>`}).join('');
+  document.getElementById('bcount').textContent=`${A.BADGES.filter(b=>got[b.id]).length} of ${A.BADGES.length}`;
+  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}"><i aria-hidden="true">${b.i}</i><span><b>${esc(b.t)}${got[b.id]?'':' <span style="display:inline;font-weight:600">· locked</span>'}</b><span>${esc(b.d)}</span></span></li>`).join('');
+  sh.hidden=false;
+  /* mini stars on the All games list */
+  document.querySelectorAll('#list li').forEach((li,i)=>{const m=all[i],id=MODE_IDS[m.n],n=id?A.stars.get(m.g,id):null;if(n!==null)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
+}
 
 const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
 fbf.addEventListener('submit',ev=>{ev.preventDefault();

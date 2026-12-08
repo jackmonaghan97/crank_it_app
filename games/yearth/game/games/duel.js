@@ -4,10 +4,10 @@ SC.G.duel = function (app) {
   const DECK = SC.SNAP.filter(d => K.every(k => d[k] !== null));
   app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Every round you pick a statistic from your card, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
   <section class="stage" style="--c:#e8452c" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card is strongest compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Ties score nothing for either side.</p></div></div>`;
-  let you, cpu, t, won, lost, log;
+  <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card is strongest compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Rounds won in a row multiply your points, up to ×2 at five. Ties score nothing and keep your combo.</p></div></div>`;
+  let you, cpu, t, won, lost, log, cb, total;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
-  function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; won = 0; lost = 0; log = []; render(); }
+  function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; won = 0; lost = 0; log = []; cb = ARCADE.combo(); total = 0; render(); }
   function card(d, o) {
     if (o.hidden) return `<div style="background:#14110f;color:#fff;border-radius:18px;padding:16px;min-height:clamp(180px,32vh,420px);display:grid;place-items:center;text-align:center"><div><div style="font:800 64px/1 Montserrat,sans-serif;color:#ffc629">?</div><div style="margin-top:8px;opacity:.85">Computer's card</div>${o.from && SC.continent(o.from) ? `<div style="margin-top:10px;font:700 18px/1.2 Montserrat,sans-serif">A country in ${SC.continent(o.from)}</div>` : ''}${o.k ? `<div style="margin-top:12px;background:#ffc629;color:#14110f;border-radius:999px;padding:4px 14px;font-weight:700">Plays: ${SC.IND[o.k].k}</div>` : ''}</div></div>`;
     const bg = o.res === 'win' ? '#1f9d55' : o.res === 'lose' ? '#5d6078' : '#14110f';
@@ -21,7 +21,7 @@ SC.G.duel = function (app) {
       <div style="margin-top:8px;font-size:13px;color:#5d6078;line-height:1.4">Drives on the ${SC.FACT[d.i].d === 'L' ? 'left' : 'right'} · ${SC.esc(SC.FACT[d.i].l)}</div></div>`;
   }
   function frame(left, right, below, title) {
-    $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><span class="dots">${SC.dots(N, t)}</span><span>You ${won} · Computer ${lost}</span></div>
+    $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><span class="dots">${SC.dots(N, t)}</span><span>You ${won} · Computer ${lost}${cb.tag()}</span></div>
       <h2 class="ctitle" style="font-size:clamp(24px,4vw,34px)">${title || 'Pick a stat'}</h2>
       <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${left}${right}</div>${below || ''}`;
   }
@@ -32,18 +32,20 @@ SC.G.duel = function (app) {
   function play(k) {
     const a = you[t][k], b = cpu[t][k], w = a === b ? 'tie' : beats(k, a, b) ? 'win' : 'lose';
     if (w === 'win') won++; if (w === 'lose') lost++;
-    log.push({you: you[t].c, cpu: cpu[t].c, k, w});
+    const h = w === 'win' ? cb.hit(125) : w === 'lose' ? (cb.miss(), null) : null; if (h) total += h.pts;
+    const gap = Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9), near = w === 'lose' && gap < 0.1;
+    log.push({you: you[t].c, cpu: cpu[t].c, k, w, pts: h ? h.pts : 0});
     frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
-      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? 'You win!' : w === 'lose' ? 'Computer wins' : 'Tie'}</div>
+      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? 'Computer wins' : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
       <p class="src">Source: World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
+    const pn = $('body').querySelector('.panel'); if (h) ARCADE.fx.good(pn, '+' + h.pts, h); else if (near) ARCADE.fx.near(pn); else if (w === 'lose') ARCADE.fx.bad(pn);
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }
   function finish() {
-    const total = won * 125;
-    SC.end($('body'), {id: 'duel', mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `You ${won} · Computer ${lost}`, total, max: N * 125,
+    SC.end($('body'), {id: 'duel', mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
       rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
-      head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won' : x.w === 'lose' ? 'Lost' : 'Tie']),
+      head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost' : 'Tie']),
       share: log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join(''), again: start});
   }
   start();

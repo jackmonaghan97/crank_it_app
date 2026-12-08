@@ -147,6 +147,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 <script src="data.js"></script>
 <script src="shared/ads.js"></script>
 <script src="shared/daily.js"></script>
+<script src="shared/rewards.js"></script>
 <script src="shared/endscreen.js"></script>
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
@@ -227,7 +228,7 @@ BP.macroFor=dates=>{const out=[],gap=Math.max(3,Math.round(dates.length/30));BP.
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Six months of Nasdaq in four quick trades</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade, name the ghost chart and catch the bad print.</p></section>
   <div id="daily-card">${ARCADE.dailyCard('stockjock','#daily')}</div>
-  <div class="cabs">${BP.GAMES.map(g=>{const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}</span><span>Play</span></div></a>`}).join('')}</div>
+  <div class="cabs">${BP.GAMES.map(g=>{const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Stock Jock',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Stock Jock',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Every number comes from public SEC data. Window: ${BP.WIN}.</p></div><div><b>The Nasdaq-100</b><p>All 100 current members, including foreign names like ASML and Arm. Market caps are worked out from SEC data.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
   ARCADE.dailyMount(app);
 }

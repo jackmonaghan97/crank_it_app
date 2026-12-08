@@ -34,17 +34,18 @@ PS.versusYesterday = () => {
 PS.G.versus = function (app, opt) {
   const D = PS.DATA, N = 8, $ = id => app.querySelector('#' + id);
   let daily = !!(opt && opt.daily);
-  app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Two searches, one vote: which did the world search more, from ${PS.esc(PS.span())}? It starts easy and ends neck and neck. 100 points per right call, ${N} rounds.</p><section id="body" aria-live="polite"></section>`;
-  let rounds, t, score, log, okd;
+  app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Two searches, one vote: which did the world search more, from ${PS.esc(PS.span())}? It starts easy and ends neck and neck. 100 points per right call, ${N} rounds. Right calls in a row multiply your points, up to ×2 at five.</p><section id="body" aria-live="polite"></section>`;
+  let rounds, t, score, log, okd, cb;
   function start(isDaily) {
     daily = isDaily === true;
     const d = ARCADE.day();
     rounds = daily ? PS.versusRounds(ARCADE.rng('versus' + d.key), d.n) : PS.versusRounds(); t = 0; score = 0; log = []; okd = [];
     const saved = daily && ARCADE.daily.load('searchparty');
-    if (saved) { log = saved.res.log; okd = saved.res.okd; t = okd.length; score = 100 * okd.filter(Boolean).length; if (saved.done || t >= rounds.length) { finish(true); return; } }
+    if (saved) { log = saved.res.log; okd = saved.res.okd; t = okd.length; score = log.reduce((s, l) => s + (parseInt(l[2], 10) || 0), 0); if (saved.done || t >= rounds.length) { finish(true); return; } }
+    cb = ARCADE.combo(okd);
     ask();
   }
-  const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts</span></div>`;
+  const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts${cb.tag()}</span></div>`;
   function ask() {
     const { a, b } = rounds[t];
     $('body').innerHTML = head() + `<p class="q">Which was ${PS.VERB} more?</p>
@@ -55,23 +56,25 @@ PS.G.versus = function (app, opt) {
   function reveal(k) {
     const { a, b, g } = rounds[t], sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), win = sa >= sb ? 'a' : 'b', ok = k === win;
     const W = win === 'a' ? a : b, Lo = win === 'a' ? b : a, ratio = Math.max(sa, sb) / Math.min(sa, sb);
-    if (ok) score += 100; okd.push(ok);
-    log.push([`${a[0]} vs ${b[0]}`, W[0], ok ? '+100' : '0']);
+    const h = ok ? cb.hit(100) : (cb.miss(), null), pts = h ? h.pts : 0, near = !ok && ratio < 1.2;
+    score += pts; okd.push(ok);
+    log.push([`${a[0]} vs ${b[0]}`, W[0], ok ? '+' + pts : '0']);
     if (daily) ARCADE.daily.save('searchparty', { res: { log, okd } });
     const gap = ratio >= 2 ? `${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)} times the search interest of` : `${Math.round((ratio - 1) * 100)}% more search interest than`;
-    $('body').innerHTML = head() + `<div class="pop"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Right call!' : 'Not this time.'}</p>
+    $('body').innerHTML = head() + `<div class="pop"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? `Right call! +${pts}` : 'Not this time.'}</p>${near ? ARCADE.nearHtml(`Only ${Math.max(1, Math.round((ratio - 1) * 100))}% in it.`) : ''}
       <p style="margin:0 0 6px;font-size:17px"><b>${PS.esc(W[0])}</b> drew ${gap} ${PS.esc(Lo[0])} since ${PS.esc(PS.mlabel(0))}.</p>
       <div class="legend"><span><i style="background:var(--a)"></i>${PS.esc(a[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(a[1], g).indexOf(Math.max(...PS.ser(a[1], g)))))}</b></span><span><i style="background:var(--b)"></i>${PS.esc(b[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(b[1], g).indexOf(Math.max(...PS.ser(b[1], g)))))}</b></span></div>
       ${PS.chart([{ v: PS.ser(a[1], g), col: '#ff5a36' }, { v: PS.ser(b[1], g), col: '#2f49ff' }], { label: `Monthly search interest in ${a[0]} and ${b[0]}` })}
       <p class="src">Worldwide monthly search interest, 100 = the busiest month in this comparison. Data source: Google Trends. Hover or tap the chart for any month.</p>
       <button class="go" id="nx">${t + 1 < rounds.length ? 'Next round' : 'See my score'}</button></div>`;
     PS.mount($('body'));
+    const v = $('body').querySelector('.verdict'); if (h) ARCADE.fx.good(v, '+' + pts, h); else if (near) ARCADE.fx.near(v); else ARCADE.fx.bad(v);
     $('nx').onclick = () => { t++; t < rounds.length ? ask() : finish(); }; $('nx').focus({ preventScroll: true });
   }
   function finish(revisit) {
-    const r = score / (rounds.length * 100), grid = okd.map(o => o ? '🟩' : '🟥').join('');
+    const r = okd.filter(Boolean).length / rounds.length, grid = okd.map(o => o ? '🟩' : '🟥').join('');
     const rank = r === 1 ? 'Trend oracle' : r >= .75 ? 'Zeitgeist reader' : r >= .5 ? 'Casual browser' : 'Off the grid';
-    PS.end($('body'), { id: 'versus', total: score, max: rounds.length * 100, rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: grid, again: () => start(false), label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
+    PS.end($('body'), { id: 'versus', total: score, max: ARCADE.comboMax(100, rounds.length), rank, head: ['Matchup', 'Winner', 'Points'], rows: log, share: grid, again: () => start(false), label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
       daily: daily ? { id: 'searchparty', grid, revisit, yesterday: PS.versusYesterday() } : null });
   }
   start(daily);

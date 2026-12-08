@@ -32,6 +32,8 @@
    a lighter shower otherwise; skipped under prefers-reduced-motion), and offers the next mini-game
    in this game plus a different game on the site (ARCADE.SITE below: add new games there).
    On the live site an ad sits under "Keep playing" (shared/ads.js; load it before this file).
+   With shared/rewards.js loaded (before this file) the score counts up, the finish earns 1 to 3 stars (best kept per
+   mini-game), badges are checked and new ones listed, and a daily shows streak milestones and streak freezes.
    Returns {best, prevBest, newBest}. */
 (function () {
   const A = window.ARCADE = window.ARCADE || {};
@@ -198,8 +200,18 @@
     }
     if (dy && dy.revisit) { win = false; h = `Daily #${dy.n} done`; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
     const k = dy ? A.daily.streak(dy.id) : null;
+    /* stars (shared/rewards.js): 1 to 3 per mini-game, the best kept; then any badges this game unlocked */
+    const R = !!(A.stars && A.starsFor), nStars = R ? A.starsFor(o.total, o.max) : 0;
+    const st = R && !(dy && dy.revisit) ? A.stars.record(o.brand, o.id, nStars) : R ? {n: nStars, prev: A.stars.get(o.brand, o.id), up: false} : null;
+    if (R && !(dy && dy.revisit)) A.badges.onFinish({total: o.total, max: o.max, stars: nStars, mode: o.mode, result: o.result});
+    const fresh = R ? A.badges.drain() : [];
+    if (R) A.rewardsCss();
+    const starBox = st ? `${A.starsHtml(st.n, true)}<p class="ax-snote">${st.up ? `${st.n} star${st.n > 1 ? 's' : ''}<span class="ae-tag">NEW</span>` : st.prev !== null && st.prev > st.n ? `Your best: ${st.prev} star${st.prev > 1 ? 's' : ''}` : `${st.n} of 3 stars`}${A.starsNeed(st.n, o.max, f) ? ` · ${esc(A.starsNeed(st.n, o.max, f))}` : ''}</p>` : '';
+    const badgeBox = fresh.length ? `<div class="ax-new"><h3>${fresh.length > 1 ? `${fresh.length} badges unlocked` : 'Badge unlocked'}</h3><ul>${fresh.map(x => `<li><i aria-hidden="true">${x.i}</i><span><b>${esc(x.t)}</b>${esc(x.d)}</span></li>`).join('')}</ul><a href="${esc(A.HOME)}#badges" target="_blank" rel="noopener">See all your badges</a></div>` : '';
     const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily #${dy.n}</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
+      ${k.milestone ? `<span class="ax-ms">🏅 ${k.count}-day milestone!</span>` : ''}
       ${k.count ? `<span class="s">${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
+      ${k.saved ? '<span class="ax-frz">🧊 A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">🧊 7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
       <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
     const y = dy && dy.yesterday;
     const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers${y.n ? ` (#${y.n})` : ''}</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
@@ -207,11 +219,13 @@
     el.innerHTML = `<div class="ae pop">
       <div class="ae-hero ${win ? 'win' : 'lose'}" role="status">${win ? TROPHY : RETRY}<p class="ae-h">${esc(h)}</p><p class="ae-sub">${esc(sub)}</p></div>
       <div class="ae-game">${esc(o.title)}</div>
-      <div class="ae-score">${f(o.total)}</div>
+      <div class="ae-score" aria-label="${esc(f(o.total))}">${f(o.total)}</div>
       ${o.max !== undefined ? `<div class="ae-of">out of ${f(o.max)}</div>` : ''}
+      ${starBox}
       <div class="ae-best">Your best <b>${b.best === null ? '–' : f(b.best)}</b>${tag}</div>
       ${o.rank ? `<p class="ae-rank">${esc(o.rank)}</p>` : ''}
       ${dayBox}
+      ${badgeBox}
       ${dy ? `<div class="ae-row"><button class="btn t" data-a="share">Share my result</button><button class="btn" data-a="again">Play a practice round</button></div>`
         : `<div class="ae-row"><button class="btn t" data-a="again">${win ? 'Play again' : 'Try again'}</button><button class="btn" data-a="share">Share my result</button></div>`}<p class="ae-copied"></p>
       ${yBox}
@@ -232,7 +246,8 @@
     el.querySelectorAll('a[href="#daily"]').forEach(x => x.addEventListener('click', e => { /* already on #daily (after a practice round): reload the route */
       if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));
     if (A.ad) A.ad(el.querySelector('[data-a=ad]'), 'end'); /* shared/ads.js: an ad under "Keep playing", only on the live site */
-    if (!(dy && dy.revisit)) A.celebrate(win);
+    if (A.countUp && !(dy && dy.revisit)) A.countUp(el.querySelector('.ae-score'), o.total, f);
+    if (!(dy && dy.revisit)) A.celebrate(win || (st && st.up && st.n === 3) || (k && k.milestone));
     return b;
   };
 })();

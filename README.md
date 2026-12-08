@@ -30,6 +30,16 @@ Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yeart
 - The home page shows "Today's daily puzzles" with one-tap buttons; each game's landing page and nav have a Daily entry, and other end screens point to today's daily until it's done.
 - How to play shows on the first visit to each mini-game only (remembered in `arcade_rules_seen`); after that a "How to play" button at the top opens it any time.
 
+## Rewards: combos, near misses, stars and badges
+
+`games/shared/rewards.js` (synced into each game like the other shared files, and copied to `/rewards.js` for the home page) adds:
+
+- **Answer feedback**: a green glow and floating points on a right answer, a short shake on a wrong one, an amber glow and a "So close!" line on a near miss. No sound or vibration. Nothing moves under reduced motion.
+- **Combos** in every mini-game: each right answer in a row multiplies its points by ×1.25, ×1.5, ×1.75, up to ×2 at five. The score bar shows "🔥 3 in a row ×1.5". Each game's maximum (`ARCADE.comboMax`) includes a full combo, so scores are higher than before this change.
+- **End screen**: the score counts up, and the finish earns 1 to 3 stars (30%, 55% and 80% of the maximum). The best stars per mini-game show on each game's cards and the home page.
+- **Streaks**: milestones at 3, 7, 14, 30, 50, 100, 200 and 365 days. Every 7 days in a row earns a streak freeze (up to 2 banked) that covers one missed day.
+- **Badges** (`ARCADE.BADGES`): unlocked with a callout during play and listed on the end screen. The home page's "Your trophy shelf" (`#badges`) shows stars, streaks and every badge. It only fills in on the live site, where the home page and games share one browser storage.
+
 ## Run locally
 
 ```
