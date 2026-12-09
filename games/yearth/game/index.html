@@ -243,7 +243,7 @@ SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h
 SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges, catch fake facts and spot misprints.</p></section>
-  <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}${ARCADE.DAILY.yearthmisprint?ARCADE.dailyCard('yearthmisprint','#misprint-daily'):''}</div>
+  <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}</div>
   <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Numbers come from the World Bank. Other facts come from published reference lists, and every answer names its source.</p></div><div><b>Learn as you play</b><p>Each answer shows the real figure and a link to the source.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
   ARCADE.dailyMount(app);
@@ -251,7 +251,7 @@ function landing(app){
 function route(){
   const id=location.hash.slice(1),app=SC.$('app');
   if(id==='daily'){const m=SC.meta('rewind');SC.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Yearth';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:SC.RULES&&SC.RULES.rewind},()=>{SC.G.rewind(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
-  if(id==='misprint-daily'){const m=SC.meta('misprint');SC.$('nav').innerHTML='<a href="#daily">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id==='misprint'?'on':''}">${g.t}</a>`).join('');document.title='Daily Misprint · Yearth';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:SC.RULES&&SC.RULES.misprint},()=>{SC.G.misprint(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
+  if(id==='misprint-daily'){location.replace('#misprint');return} /* Misprint no longer has a daily puzzle; old links open the game */
   SC.$('nav').innerHTML='<a href="#daily">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth: geography quiz and country trivia games | Crank it!';landing(app)}
   window.scrollTo(0,0);
