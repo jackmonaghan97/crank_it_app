@@ -23,6 +23,7 @@
     "data": "Company financials come from the SEC's public EDGAR filings, closing share prices from the SEC's published fails-to-deliver data, and the list of companies from the current members of the Nasdaq-100 index. Details and licences are on our credits page.",
     "tips": [
       "In Ghost Chart, look at the market-wide lines first: most stocks fell through 2022, so the line that dropped harder is usually the riskier company.",
+      "In Ghost Chart free play, one chart is a famous collapse, like Lehman Brothers in 2008 or Blockbuster in 2010, set against a company that came through the same years. Know which one went bust and you know which line fell to almost nothing.",
       "In Pair Trade you can win even when both stocks fall. Only the gap between your long and your short matters.",
       "In Stock Duel, save your 3x bets for rounds where your card's stat is far ahead."
     ]
