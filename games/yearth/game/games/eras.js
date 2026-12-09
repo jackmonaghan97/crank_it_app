@@ -1,9 +1,9 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
 SC.G.eras = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id), ORD = ['1st', '2nd', '3rd'];
-  app.innerHTML = SC.head('eras', 'Five rounds of real moments from history, shuffled. Tap them from <b>oldest to newest</b>.') + `
+  app.innerHTML = SC.head('eras', 'Tap the events from <b>oldest to newest</b>.') + `
   <section class="stage" style="--c:#0f7f6f" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Anchor on what you know</b><p>Place the one event you're sure about first, then fit the others around it.</p></div><div><b>Five kinds of round</b><p>Three events from one country, then two from two countries, three from one, two from two, and finally three from three countries.</p></div><div><b>Score</b><p>1,000 points for a perfect order, 300 per card in place otherwise, plus a 100-point bonus question. Perfect orders in a row multiply the 1,000, up to ×2 at five.</p></div></div>`;
+  <div class="tips"><div><b>Anchor on what you know</b><p>Place the one you're sure of first.</p></div><div><b>Two or three events</b><p>Some rounds mix countries.</p></div><div><b>Score</b><p>1,000 for a perfect order, 300 per card in place.</p></div></div>`;
   /* the five rounds: how many events, and from how many countries */
   const PLAN = [{n: 3, k: 1}, {n: 2, k: 2}, {n: 3, k: 1}, {n: 2, k: 2}, {n: 3, k: 3}];
   let r, res, cards, pick, locked, cb, used;

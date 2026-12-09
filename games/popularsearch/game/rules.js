@@ -4,21 +4,15 @@ PS.RULES = {
  "versus": {
   "headline": "Which did the world search more?",
   "steps": [
-   "You see two search terms.",
-   "Tap the one people searched for more, worldwide, over the whole period.",
-   "The chart then shows both terms' search interest month by month.",
-   "8 rounds. It starts easy and ends neck and neck."
+   "Tap the term people searched for more."
   ],
-  "score": "100 points for every right call."
+  "score": "100 for each right call."
  },
  "curves": {
   "headline": "Match the curve",
   "steps": [
-   "You see four unlabelled search-interest charts and four search terms.",
-   "Tap a term, then tap the chart you think it drew.",
-   "Look for giveaways: a pandemic spike, a viral month, a holiday that comes back every year.",
-   "5 rounds."
+   "Tap a search term, then the chart it drew."
   ],
-  "score": "50 points for every correct match."
+  "score": "50 for each right match."
  }
 };

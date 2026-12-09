@@ -2,9 +2,9 @@ window.BP = window.BP || {}; BP.G = BP.G || {};
 BP.G.duel = function (app) {
   const N = 8, K = ['mv', 'mc', 'rev', 'mg', 'gr', 'dd'], $ = id => app.querySelector('#' + id);
   const DECK = BP.CO.filter(c => K.every(k => c[k] !== null && c[k] !== undefined));
-  app.innerHTML = BP.head('duel', `You and the computer each get ${N} company cards. Every round you pick a stat from your card and the better number wins. Before the reveal, size your bet: <b>1x, 2x or 3x</b>. Higher wins, except <b>worst drop</b>, where the smaller fall wins.`) + `
+  app.innerHTML = BP.head('duel', `Pick your best stat and bet <b>1x, 2x or 3x</b>. Higher wins, except <b>worst drop</b>.`) + `
   <section class="stage" style="--c:#d6283e" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Read your card</b><p>A mega-cap can lose on growth. A small, hot stock can lose on margin.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card beats most of the other 99 companies.</p></div><div><b>Score</b><p>Win: +100 × your bet, and wins in a row multiply that, up to ×2 at five. Lose: −50 × your bet. Ties pay nothing. Final score never goes below zero.</p></div></div>`;
+  <div class="tips"><div><b>Read your card</b><p>Giants can lose on growth, small stocks on margin.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>Win +100 × bet, lose −50 × bet. Streaks multiply wins.</p></div></div>`;
   let you, cpu, t, score, log, stat, size, cb;
   const beats = (k, a, b) => BP.ST[k].hi ? a > b : a < b;
   function start() { const s = BP.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; score = 0; log = []; cb = ARCADE.combo(); round(); }

@@ -64,9 +64,9 @@ BP.ghostYesterday = () => {
 BP.G.ghost = function (app, opt) {
   const N = 5, $ = id => app.querySelector('#' + id), K = BP.ghostKit(), CA = '#ffc629', CB = '#ff6fb1';
   let daily = !!(opt && opt.daily);
-  app.innerHTML = BP.head('ghost', `Two stocks, one chart. Line A and line B each show what $1,000 put into a company grew (or shrank) to over the same stretch of time. Here are the two companies: which one drew line A?`) + `
+  app.innerHTML = BP.head('ghost', `Two stocks, one chart. Which company drew line A?`) + `
   <section class="stage" style="--c:#3a4fd8" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Think about the story</b><p>Which company rode the AI boom? Which one is a steady drink or grocery business? The bumpier, steeper line is usually the riskier business.</p></div><div><b>Use the market lines</b><p>Numbered dashed lines mark market-wide events. A stock that crashed when a cheap Chinese AI model appeared is probably a chip company.</p></div><div><b>Score</b><p>100 for each right call, ${N} charts. Right calls in a row multiply your points, up to ×2 at five.</p></div></div>`;
+  <div class="tips"><div><b>Think about the story</b><p>AI boom or grocery chain? The bumpier line is usually the riskier business.</p></div><div><b>Use the market lines</b><p>Dashed lines mark market-wide events, like crashes.</p></div><div><b>Score</b><p>100 per right call. Streaks multiply it.</p></div></div>`;
   let rounds, t, score, log, cb;
   const MAX = ARCADE.comboMax(100, N);
   const fmt = m => '$' + Math.round(1000 * (1 + m / 100)).toLocaleString('en-US');
