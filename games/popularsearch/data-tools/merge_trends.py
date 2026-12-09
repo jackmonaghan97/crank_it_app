@@ -8,6 +8,9 @@ newer time_series_<Region>_<from>_<to>.csv ("Time" column, YYYY-MM-DD, bare term
 import csv, glob, json, os, sys, datetime, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('csv'); ap.add_argument('js'); ap.add_argument('--end')
 a = ap.parse_args()
+# term-edits.json (next to this script): display-name fixes, and near-flat terms to leave out
+EDITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'term-edits.json'), encoding='utf-8'))
+RENAME, DROP = EDITS['rename'], set(EDITS['drop'])
 groups, seen = [], set()
 for f in sorted(glob.glob(os.path.join(a.raw, '*.csv'))):
     rows = list(csv.reader(open(f, encoding='utf-8-sig')))
@@ -23,11 +26,15 @@ for f in sorted(glob.glob(os.path.join(a.raw, '*.csv'))):
     SMALL = {'of', 'the', 'and', 'a', 'in', 'vs'}
     terms = [' '.join(w[:1].upper() + w[1:] if w.islower() and (k == 0 or w not in SMALL) else w
                       for k, w in enumerate(t.split())) for t in terms]  # 'anthony bourdain' -> 'Anthony Bourdain'; iPhone kept
+    terms = [RENAME.get(t, t) for t in terms]
     base = os.path.basename(f)
     geo = ({base.split('_')[2]} if base.startswith('time_series_') else {'?'}) if rows[hi][0] == 'Time' \
         else {h.split('(')[-1].rstrip(')') for h in rows[hi][1:]}
     if geo != {'Worldwide'}:
         print('skip (not worldwide):', f, geo, file=sys.stderr); continue
+    keep = [i for i, t in enumerate(terms) if t not in DROP]
+    terms = [terms[i] for i in keep]
+    data = [[r[0]] + [r[i + 1] for i in keep] for r in data]
     key = tuple(terms)
     if key in seen:
         print('duplicate export, skipped:', os.path.basename(f), terms, file=sys.stderr); continue

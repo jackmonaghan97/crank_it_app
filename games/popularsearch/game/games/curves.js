@@ -4,19 +4,23 @@ PS.G.curves = function (app) {
   const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#ff5a36', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
   app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Four interest-over-time curves, ${PS.esc(PS.span())}, all on the same scale: 100 is the busiest month of any of the four. Tap a term, then tap the curve it drew. Look for the giveaways: a pandemic spike, a viral month, a holiday that comes back every year. ${PER} points per correct match, and perfect rounds in a row multiply them, up to ×2 at five.</p><section id="body" aria-live="polite"></section>`;
 
-  /* Every round is one four-term export, so all four curves share the export's 0-100 scale (100 = the busiest month
-     of any of the four). Exports with a flat, no-data term are skipped. */
-  const SETS = D.groups.map((g, gi) => ({ g: gi, terms: g.terms, mx: g.v.map(v => Math.max(...v)) }))
-    .filter(s => s.terms.length === 4 && s.mx.every(m => m > 1) && !s.terms.some(t => SKIP.has(t)));
+  /* Every round is four terms from one export, so all four curves share the export's scale. Exports have four or five
+     terms; from a five-term one, each round draws four. Flat, no-data terms (and SKIP) can't be picked. The four are
+     rescaled so 100 is the busiest month of any of them, as with a four-term export. */
+  const SETS = D.groups.map((g, gi) => ({ g: gi, terms: g.terms.filter((x, j) => Math.max(...g.v[j]) > 1 && !SKIP.has(x)) }))
+    .filter(s => s.terms.length >= 4);
   let rounds, t, score, log, okd, as, sel, cb, base, last;
   function pick() {
     const out = [];
     for (const st of PS.shuffle(SETS).slice(0, PLAN.length)) {
-      const terms = st.terms.map(x => [x, x]);
-      out.push({ g: st.g, curves: PS.shuffle(terms), terms: PS.shuffle(terms) });
+      const terms = PS.shuffle(st.terms).slice(0, 4).map(x => [x, x]);
+      const k = 100 / Math.max(...terms.map(x => Math.max(...PS.ser(x[1], st.g))));
+      out.push({ g: st.g, k, curves: PS.shuffle(terms), terms: PS.shuffle(terms) });
     }
     return out;
   }
+  /* a term's curve on the round's scale: whole numbers, with "<1" kept as 0.5 */
+  const curve = (x, R) => PS.ser(x, R.g).map(v => v && Math.max(.5, Math.round(v * R.k)));
   function start() { rounds = pick(); t = 0; score = 0; base = 0; log = []; okd = []; cb = ARCADE.combo(); ask(); }
   const head = () => `<div class="bar"><span>Round ${t + 1} of ${rounds.length}</span><div class="dots">${PS.dots(rounds.length, t, okd)}</div><span>${score} pts${cb.tag()}</span></div>`;
   function ask() { as = [null, null, null, null]; sel = null; render(false); }
@@ -26,7 +30,7 @@ PS.G.curves = function (app) {
       const got = as[i], right = done && got && got[1] === c[1];
       return `<button class="cv ${done ? (right ? 'ok' : 'no') : ''}" data-c="${i}" ${done ? 'disabled' : ''} aria-label="Curve ${KEYS[i]}${got ? ', matched to ' + PS.esc(got[0]) : ''}">
         <div class="lab"><span class="k">${KEYS[i]}</span><span class="t ${got ? 'f' : ''}">${got ? PS.term(got[0]) : 'Tap a term, then here'}</span>${done && !right ? `<span class="fix">${PS.esc(c[0])}</span>` : ''}</div>
-        ${PS.chart([{ v: PS.ser(c[1], R.g), col: COLS[i], w: 2.2 }], { max: 100, small: true, label: 'Curve ' + KEYS[i] })}</button>`;
+        ${PS.chart([{ v: curve(c[1], R), col: COLS[i], w: 2.2 }], { max: 100, small: true, label: 'Curve ' + KEYS[i] })}</button>`;
     };
     const placed = new Set(as.filter(Boolean).map(x => x[1]));
     $('body').innerHTML = head() + (done ? '' : `<p class="hint">${sel ? `Now tap the curve for <b>${PS.esc(sel[0])}</b>.` : 'Pick a term first.'}</p>
