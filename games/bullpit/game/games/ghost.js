@@ -22,11 +22,20 @@ BP.ghostKit = () => {
     w = w || best(a, b);
     return rand() < .5 ? { a, b, w } : { a: b, b: a, w: { ...w, A: w.B, B: w.A, mA: w.mB, mB: w.mA } };
   };
-  /* free play: random pairs over a random period, at least 25 points apart */
+  /* a famous collapse (fallen.js): a company that went bust since 2007 against one that came through the same years */
+  const FALLEN = BP.FALLEN || [];
+  const collapse = (f, rand) => {
+    const val = px => px.map(v => v ? 1000 * v / px[0] : null), end = v => v.filter(x => x !== null).pop();
+    const len = f.dates.length, A = val(f.A), B = val(f.B);
+    const yrs = len >= 150 ? 'three years' : len >= 100 ? 'two years' : Math.round(len * 7 / 30.44) + ' months';
+    const co = c => ({ n: c.n, t: c.t, sector: c.sector, known: c.known });
+    return { ...round(co(f), co(f.peer), rand, { s: 0, len, yrs, dates: f.dates, A, B, mA: end(A) / 10 - 100, mB: end(B) / 10 - 100 }), fall: f };
+  };
+  /* free play: random pairs over a random period, at least 25 points apart, plus one famous collapse at a random spot */
   const rounds = (N, rand = Math.random) => {
-    const out = [], used = new Set(), pool = BP.shuffle(POOL, rand);
+    const out = [], used = new Set(), pool = BP.shuffle(POOL, rand), M = FALLEN.length ? N - 1 : N;
     for (const a of pool) {
-      if (out.length >= N) break; if (used.has(a)) continue;
+      if (out.length >= M) break; if (used.has(a)) continue;
       for (const b of pool) {
         if (b === a || used.has(b)) continue;
         const ls = lens(a, b); if (!ls.length) continue;
@@ -35,6 +44,7 @@ BP.ghostKit = () => {
         used.add(a); used.add(b); out.push(round(a, b, rand, w)); break;
       }
     }
+    if (FALLEN.length) out.splice(Math.floor(rand() * (out.length + 1)), 0, collapse(FALLEN[Math.floor(rand() * FALLEN.length)], rand));
     return out;
   };
   /* puzzle #n's ten companies, dealt so none comes back until every company has been used, and never two days running */
@@ -72,10 +82,12 @@ BP.G.ghost = function (app, opt) {
     draw();
   }
   function draw() {
-    const { a, b, w } = rounds[t], rand = ARCADE.rng('opts' + a.t + b.t);
+    const { a, b, w, fall } = rounds[t], rand = ARCADE.rng('opts' + a.t + b.t);
     const opts = rand() < .5 ? [a, b] : [b, a];
-    const mac = BP.macroFor(w.dates).map((m, j) => ({ i: m.i, n: String(j + 1), t: m.t }));
+    /* no market lines on a collapse chart: one of them could name the company */
+    const mac = fall ? [] : BP.macroFor(w.dates).map((m, j) => ({ i: m.i, n: String(j + 1), t: m.t }));
     $('body').innerHTML = `<div class="bar"><span>Chart ${t + 1} of ${N}</span><div class="dots">${BP.dots(N, t)}</div><span class="mono">Score ${score}${cb.tag()}</span></div>
+      ${fall ? `<p class="gfall">Famous collapse: one of these two companies went bust.</p>` : ''}
       <p class="ctitle">Which company drew line <b style="color:${CA}">A</b>?</p>
       <div class="panel">${BP.chart([{ px: w.A, col: CA, w: 3.5, tag: 'A' }, { px: w.B, col: CB, w: 3.5, tag: 'B' }], { label: 'Two unlabelled lines, A and B: the value of $1,000 invested in each company', dates: w.dates, vlines: mac, price: true })}
       <div class="glegend"><span><i style="background:${CA}"></i>Line A ends at <b class="mono">${fmt(w.mA)}</b></span><span><i style="background:${CB}"></i>Line B ends at <b class="mono">${fmt(w.mB)}</b></span></div>
@@ -86,7 +98,7 @@ BP.G.ghost = function (app, opt) {
     app.querySelectorAll('[data-o]').forEach(btn => btn.onclick = () => answer(opts, opts[+btn.dataset.o]));
   }
   function answer(opts, p) {
-    const { a, b, w } = rounds[t], ok = p === a, h = ok ? cb.hit(100) : (cb.miss(), null), pts = h ? h.pts : 0; score += pts;
+    const { a, b, w, fall } = rounds[t], ok = p === a, h = ok ? cb.hit(100) : (cb.miss(), null), pts = h ? h.pts : 0; score += pts;
     log.push([`${a.t} vs ${b.t}`, ok ? 'Right' : 'Missed', String(pts)]);
     if (daily) ARCADE.daily.save('stockjock', { res: log });
     app.querySelectorAll('[data-o]').forEach(btn => {
@@ -96,6 +108,7 @@ BP.G.ghost = function (app, opt) {
       btn.querySelector('small').textContent = `${c.t} · $1,000 became ${fmt(isA ? w.mA : w.mB)} (${BP.pct(isA ? w.mA : w.mB, 1)})`;
     });
     $('body').querySelector('.panel').insertAdjacentHTML('beforeend', `<p class="msg"><b>${ok ? `Correct, +${pts}.` : 'Swapped.'}</b> Line A was ${BP.esc(a.n)} and line B was ${BP.esc(b.n)}.</p>
+      ${fall ? `<p class="msg">${BP.esc(fall.fact)}</p>` : ''}
       <p class="src">Weekly average closing prices, adjusted for stock splits. Source: SEC fails-to-deliver data.</p><button class="go" id="nx">${t + 1 < N ? 'Next chart' : 'See final score'}</button>`);
     const mine = [...app.querySelectorAll('[data-o]')].find(btn => opts[+btn.dataset.o] === p); if (h) ARCADE.fx.good(mine, '+' + pts, h); else ARCADE.fx.bad(mine);
     $('nx').onclick = () => { t++; t < N ? draw() : finish(); }; $('nx').focus();

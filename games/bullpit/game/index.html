@@ -71,6 +71,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* progress bar: one segment per round, filled as you go, the current one highlighted */
 .dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.3)}
 .dots span.d{background:#fff}.dots span.c{background:var(--gold)}
+.gfall{display:inline-block;margin:4px 0 0;padding:5px 12px;border-radius:999px;background:#ff5a5f;color:#0a0f1e;font:800 14px/1.3 Montserrat,sans-serif}
 .ctitle{font:800 clamp(24px,4.4vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -156,6 +157,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 <script src="rules.js"></script>
 <script src="games/duel.js"></script>
 <script src="games/pair.js"></script>
+<script src="fallen.js"></script>
 <script src="games/ghost.js"></script>
 <script>
 {
@@ -237,7 +239,7 @@ function tape(){
   const t=BP.CO.filter(c=>c.mv!==null).slice(0,40);
   BP.$('tape').innerHTML=`<div>${t.map(c=>`<span><b>${c.t}</b><span class="${BP.cls(c.mv)}">${BP.pct(c.mv,1)}</span></span>`).join('')}<span>6-month moves, ${BP.WIN}</span></div>`;
 }
-BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). No Nasdaq market data is used, and Stock Jock is not affiliated with Nasdaq, Inc. Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Market-event lines and the companies' best-known products are written by us from public knowledge. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
+BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public data. Company list: current Nasdaq-100 members (December 2026). No Nasdaq market data is used, and Stock Jock is not affiliated with Nasdaq, Inc. Company facts from <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR XBRL APIs</a> (revenue, net income, shares outstanding; foreign filers' euro and yuan figures converted at approximate 2025 average rates; sector by SIC code, incorporation, headquarters, former names). Prices are previous-day closing prices published in the SEC's <a href="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data">fails-to-deliver data</a>, averaged weekly over up to five years (to keep only the right company when a ticker was reused, prices are matched by CUSIP), adjusted for stock splits; stocks are missing on some days, so moves are close approximations. Window ${BP.WIN}, built ${BP.META.built}. Ghost Chart's famous-collapse charts use the same SEC prices for companies that went bust or were seized between 2008 and 2023, and the companies they're paired with; the stories are written by us from news reports. Market-event lines and the companies' best-known products are written by us from public knowledge. Company names and tickers are used only to identify the companies; Stock Jock is not affiliated with any of them or with Nasdaq. For fun, not investment advice.`;
 function route(){
   if(location.hash==='#badprint')history.replaceState(null,'',location.pathname+location.search);
   const id=location.hash.slice(1),app=BP.$('app');

@@ -27,6 +27,7 @@ BP.RULES = {
    "One chart, two lines: A and B. Each shows what $1,000 put into a stock became over the same stretch of time.",
    "You get the two companies' names. Tap the one that drew line A; the other drew line B.",
    "Numbered dashed lines mark market-wide events, like the AI boom and the 2025 tariff shock.",
+   "In free play, one chart is a famous collapse: a company that went bust since 2007 against one that came through the same years.",
    "5 charts."
   ],
   "score": "100 points for each right call. Right calls in a row multiply your points."
