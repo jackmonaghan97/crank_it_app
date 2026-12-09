@@ -13,9 +13,9 @@ SC.G.bullseye = function (app) {
     g:  {log: 1, min: 300, max: 150000, q: c => `What was the average income per person (GDP per capita) in ${c} in ${SC.SNAP_YEAR}, in US dollars?`, unit: v => SC.fmtUsd(nice(v))}
   };
   const SRC = k => k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR;
-  app.innerHTML = SC.head('bullseye', 'Set a range you are sure the real number falls inside. If it does, a narrower range scores more points. If it doesn\'t, you score nothing.') + `
+  app.innerHTML = SC.head('bullseye', 'Set a range the real number falls in. Narrower scores more. A miss scores 0.') + `
   <section class="stage dark" style="--c:#f2b100" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Be honest with yourself</b><p>The game rewards knowing how sure you really are, not just your best guess.</p></div><div><b>Big numbers, big scales</b><p>Area, population and income use a stretched scale, so each step multiplies the number rather than adding to it.</p></div><div><b>Score</b><p>Up to 1,000 points if the real value is inside your range. A range one-tenth of the scale earns about 730 points. A miss scores 0 and ends your combo. Hits in a row multiply your points, up to ×2 at five.</p></div></div>`;
+  <div class="tips"><div><b>Be honest with yourself</b><p>Only go as narrow as you're sure.</p></div><div><b>Big numbers, big scales</b><p>Area, population and income use a stretched scale.</p></div><div><b>Score</b><p>Up to 1,000 a round. Streaks multiply it.</p></div></div>`;
   let qs, r, res, cb;
   const MAX = ARCADE.comboMax(1000, N);
   const score = frac => Math.round(1000 * Math.pow(1 - frac, 3));
