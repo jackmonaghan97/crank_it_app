@@ -45,7 +45,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .hero h1 span{display:block}
 @media(max-width:600px){.hero h1{max-width:18ch}.hero h1 span{display:inline}}
 .hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
-.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:1080px;margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1180px;margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
 .board{flex:1;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14110f;position:relative;padding-bottom:12px}
 .board:focus{outline:none}
 .board .unit{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
@@ -63,6 +63,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .board::after{content:"";position:absolute;bottom:0;left:50%;width:min(256px,90%);height:22px;transform:translateX(-50%);border-radius:50%;background:#000;opacity:.18;z-index:-1}
 .boards li{display:flex;position:relative;z-index:0}
 .board.soon{cursor:default}.board.soon .panel{background:repeating-linear-gradient(135deg,#f4f4f8 0 14px,#fff 14px 28px);color:#5d6078}
+@media(max-width:1100px) and (min-width:761px){.boards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
 @media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}.panel .em{grid-row:span 2;font-size:36px}.panel h2{margin:0;font-size:21px}.panel p{margin:0;font-size:15px}.panel .go{grid-column:1/-1;margin-top:10px;justify-self:start}.board .post{height:16px}.sign{padding:10px}}
 @media(prefers-reduced-motion:reduce){.board .unit{transition:none}}
 .sec h2{font:800 clamp(28px,4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
@@ -87,7 +88,8 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .daily h2{font:800 clamp(24px,3.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-align:center}
 .daily>p{margin:6px auto 16px;text-align:center}
 .daily .tm{font-variant-numeric:tabular-nums}
-.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1180px) and (min-width:901px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dgrid .dy{margin:0;flex-direction:column;align-items:stretch}
 .dgrid .dy .dt{flex:1 1 auto}
 .dgrid .dy .dg{text-align:center}
@@ -112,7 +114,7 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
 .pill{align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;border:2px dashed var(--line);color:var(--muted);border-radius:999px;padding:10px 18px}
-.trophies .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.trophies .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
 .tstat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .tstat b{font:800 20px/1.2 Montserrat,sans-serif}
 .tstat .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
@@ -127,7 +129,8 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .badges li:not(.on) i{filter:grayscale(1);opacity:.35}
 .badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
 .list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
-@media(max-width:900px){.trophies .tgrid{grid-template-columns:1fr}}
+@media(max-width:1100px){.trophies .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.trophies .tgrid{grid-template-columns:1fr}}
 footer{background:var(--hall);color:var(--hallink);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer .brand{font-size:22px}
@@ -144,7 +147,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 
 <section class="band hero" id="top">
   <h1><span>Think you know stuff?</span> <span>Prove it.</span></h1>
-  <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
+  <p>Four quick games built on real facts. Three minutes a round, then flex your score.</p>
   <ul class="boards" id="hall" aria-label="Our games"></ul>
   <div class="daily" id="daily" hidden>
     <h2>Today's daily puzzles</h2>
@@ -187,7 +190,7 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <p class="lede">Tell us what's broken, what's wrong or what you'd add. We read everything and fix the games from it.</p>
   <form id="fbf" novalidate>
     <div class="row">
-      <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
+      <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>Haystack</option><option>The whole site</option></select></label>
       <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
     </div>
     <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
@@ -217,6 +220,7 @@ const K_GLYPH='<svg class="k" viewBox="0 0 24 30" aria-hidden="true"><rect x="1"
 
 const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
 const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+const HAY_MARK='<path d="M3 28C3 14 9 6 16 6s13 8 13 22Z" fill="#ffc629"/><path d="M8 27c1-7 3-12 6-16M13 28c0-7 1-12 3-17M19 28c0-6-1-11-2-16M24 27c-1-6-3-11-5-15" stroke="#d99a00" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M2 28h28" stroke="#a8590b" stroke-width="3" stroke-linecap="round"/><path d="M20.5 3 27 15" stroke="#5d6078" stroke-width="2.4" stroke-linecap="round"/><path d="M20.7 4c-3 1-4 4-1 5" stroke="#ff5a36" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
 const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
 
 const GAMES=[
@@ -239,7 +243,11 @@ const GAMES=[
   facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]}
+   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]},
+ {name:'Haystack',daily:'haystack',tagline:'One secret country, eight yes or no questions',url:'/haystack/',emoji:'🪡',blurb:'Find the secret country in 8 questions',
+  screen:'#ffffff',body:'#a8590b',btn:'#a8590b',tile:'#fff4dc',word:'#14110f',mark:HAY_MARK,
+  facts:'Population, area, income, continent and language for nearly 180 countries, from World Bank data',
+  modes:[['Find the Needle','#a8590b','<path d="M8 62C8 34 20 18 36 18s28 16 28 44Z" fill="#ffc629"/><path d="M6 62h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M44 6l15 28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,13 +280,13 @@ document.getElementById('cards').innerHTML=GAMES.map(g=>`
    <h3 class="tag">${esc(g.tagline)}</h3>
    ${g.modes.length?`<ul class="chips" aria-label="${g.modes.length} mini-games">${g.modes.map(m=>`<li><svg viewBox="0 0 72 72" style="background:${esc(m[1])}" aria-hidden="true">${m[2]}</svg>${esc(m[0])}</li>`).join('')}</ul>`:''}
    <p class="facts">${esc(g.facts)}</p>
-   ${g.soon?'<span class="pill">In the works</span>':`<span class="acts"><a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}${g.daily?'#daily':''}" target="_blank" rel="noopener" aria-label="Play today's ${esc(g.name)} puzzle">${g.daily?"Play today's puzzle":'Play'}</a><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">All ${g.modes.length} games</a></span>`}
+   ${g.soon?'<span class="pill">In the works</span>':`<span class="acts"><a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}${g.daily?'#daily':''}" target="_blank" rel="noopener" aria-label="Play today's ${esc(g.name)} puzzle">${g.daily?"Play today's puzzle":'Play'}</a><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">${g.modes.length>1?`All ${g.modes.length} games`:'Free play'}</a></span>`}
   </div>
  </article>`).join('');
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
-const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost','Find the Needle':'needle'};
 const PLAYS={};
 const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
 const ranked=Object.keys(PLAYS).length>0;

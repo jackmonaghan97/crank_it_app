@@ -40,5 +40,19 @@
       "In Curve Match, a spike that repeats every year is a holiday or a season; one huge spike that fades is usually news or a viral moment.",
       "Look at where a curve starts: a term that is flat until 2015 or 2020 is a newer app, product or event."
     ]
+  },
+  "haystack": {
+    "name": "Haystack",
+    "intro": [
+      "Haystack is a geography deduction game. The computer secretly picks one of nearly 180 countries, and you have eight turns to find it. Each turn, ask a yes or no question, like \"Fewer than 10 million people?\", \"Is it in Africa?\" or \"Do they drive on the left?\", or name the country outright. Every answer rules countries out, and you can see how many are still in the haystack.",
+      "Haystack uses the same real country data as Yearth: population, area, income, life expectancy, babies per woman, internet use and infant deaths from the World Bank, plus continents, official languages and driving sides. Play the daily puzzle, where everyone hunts the same country that day, or free play as often as you like."
+    ],
+    "data": "Figures are the World Bank's World Development Indicators for 2024 (CC BY 4.0). Official languages come from Wikipedia and the open mledoze/countries dataset (ODbL), driving sides from Wikidata, and continents follow the UN's regions. It is the same dataset Yearth uses.",
+    "tips": [
+      "Start broad. Continent and population questions often cut the field in half.",
+      "A question that rules out almost nothing wastes a turn: open the list of countries left to see how the field splits.",
+      "When two or three countries are left, guess. A wrong name still rules that country out, and every turn you save is worth 100 points.",
+      "Language and driving side are great tie-breakers between neighbours with similar numbers."
+    ]
   }
 }

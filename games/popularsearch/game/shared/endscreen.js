@@ -48,7 +48,8 @@
   A.SITE = [
     {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
     {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of the stock market in three quick games.'},
-    {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
+    {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'},
+    {brand: 'Haystack', path: '/haystack/', url: '/haystack/', c: '#a8590b', d: 'One secret country, eight yes or no questions. Name it.'}
   ];
 
   /* personal best; null means no score recorded yet */
@@ -119,6 +120,7 @@
   /* 2-second celebration over the whole page, themed per game: icon cannons from both bottom corners, a burst from
      the middle, a shower from the top, a flash and shockwave, and (big wins) sweeping light beams.
      Yearth: globes and clocks. Stock Jock: green up-arrows and gold coins. Popularity Contest: magnifiers and question marks.
+     Haystack: straw bales and needles.
      Each icon pops in, pulses and spins. Canvas, no library; removes itself. Skipped under prefers-reduced-motion. */
   const TAU = Math.PI * 2;
   const ICON = {
@@ -137,9 +139,15 @@
       x.beginPath(); x.arc(-r * .1, -r * .1, r * .7, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .2; x.strokeStyle = '#2f49ff'; x.stroke(); },
     query(x, r, p) { x.font = `800 ${r * 2}px Montserrat,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = r * .3; x.lineJoin = 'round'; x.strokeStyle = '#14110f';
       x.strokeText('?', 0, 0); x.fillStyle = p.k % 2 ? '#ff5a36' : '#ffc629'; x.fillText('?', 0, 0); },
+    hay(x, r) { x.beginPath(); x.moveTo(-r, r * .7); x.quadraticCurveTo(-r, -r, 0, -r); x.quadraticCurveTo(r, -r, r, r * .7); x.closePath(); x.fillStyle = '#ffc629'; x.fill();
+      x.strokeStyle = '#d99a00'; x.lineWidth = Math.max(1, r * .1); x.lineCap = 'round'; x.beginPath(); for (const k of [-.5, 0, .5]) { x.moveTo(k * r, r * .6); x.lineTo(k * r * .6, -r * .5); } x.stroke();
+      x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .12); x.beginPath(); x.moveTo(-r, r * .7); x.quadraticCurveTo(-r, -r, 0, -r); x.quadraticCurveTo(r, -r, r, r * .7); x.closePath(); x.stroke(); },
+    needle(x, r) { x.lineCap = 'round'; x.strokeStyle = '#14110f'; x.lineWidth = r * .32; x.beginPath(); x.moveTo(-r, r); x.lineTo(r, -r); x.stroke();
+      x.strokeStyle = '#d9dbe6'; x.lineWidth = r * .2; x.beginPath(); x.moveTo(-r, r); x.lineTo(r, -r); x.stroke();
+      x.strokeStyle = '#ff5a36'; x.lineWidth = r * .14; x.beginPath(); x.moveTo(r * .8, -r * .8); x.quadraticCurveTo(r * 1.2, r * .2, r * .2, r * .4); x.stroke(); },
     spark(x, r) { x.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * .3 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = '#ffc629'; x.fill(); }
   };
-  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Popularity Contest': ['lens', 'query']};
+  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Popularity Contest': ['lens', 'query'], 'Haystack': ['hay', 'needle']};
   A.celebrate = (big, brand, canvas) => {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cv = canvas;

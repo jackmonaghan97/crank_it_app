@@ -1,7 +1,8 @@
 // Checks that every game's daily puzzle really changes every day. Run: node tools/daily-check/check.mjs
 // (the build runs it too, so a deploy fails if a change breaks this).
 // For the next 3 years of daily puzzles it checks, per game:
-//   - no two puzzles are the same, and two days in a row never share a round
+//   - no two puzzles are the same, and two days in a row never share a round (a one-round puzzle, like Haystack's
+//     secret country, can only come back with its round, so for those the round-gap rule below is the check)
 //   - a round only comes back once its whole pool has been used (so repeats are as rare as the pool allows)
 //   - the puzzle number for a date is the same in every time zone (everyone gets the same puzzle on the same date)
 import { readFileSync } from 'node:fs';
@@ -42,6 +43,12 @@ const GAMES = {
     day: (c, n) => c.PS.versusDaily(n).map(p => p.a + ' v ' + p.b),
     group: (c, n) => c.PS.versusDaily(n).flatMap(p => [p.a, p.b]),    // no search term two days running
   },
+  'Haystack · Find the Needle': {
+    game: 'haystack', files: ['../../yearth/game/data.js', '../../yearth/game/continents.js', 'shared/daily.js', 'games/needle.js'], // Haystack reuses Yearth's data
+    pool: c => c.HS.POOL.length, perDay: 1,
+    day: (c, n) => [c.HS.needleDaily(n)],
+    oneRound: true,   // the puzzle is one secret country, so it repeats when the country does: at most once a full pass of the pool
+  },
 };
 
 for (const [name, g] of Object.entries(GAMES)) {
@@ -55,7 +62,7 @@ for (const [name, g] of Object.entries(GAMES)) {
     if (d.length !== g.perDay) fail(`puzzle #${i + 1} has ${d.length} rounds, not ${g.perDay}`);
     if (new Set(d).size !== d.length) fail(`puzzle #${i + 1} has the same round twice`);
     const sig = [...d].sort().join('|');
-    if (sigs.has(sig)) fail(`puzzle #${i + 1} is the same as #${sigs.get(sig)}`); else sigs.set(sig, i + 1);
+    if (sigs.has(sig) && !g.oneRound) fail(`puzzle #${i + 1} is the same as #${sigs.get(sig)}`); else sigs.set(sig, i + 1);
     if (i) {
       const same = d.filter(x => days[i - 1].includes(x));
       if (same.length) fail(`puzzles #${i} and #${i + 1} (two days in a row) share ${same.join(', ')}`);
@@ -68,7 +75,7 @@ for (const [name, g] of Object.entries(GAMES)) {
   const lanes = g.lanes ? g.lanes(c) : [{ size: P, count: g.perDay }];
   const want = Math.min(...lanes.map(l => Math.floor(l.size / l.count / 2)));
   if (minGap < Math.max(2, want)) fail(`a round came back after only ${minGap} days (expected at least ${Math.max(2, want)})`);
-  if (failed === before) console.log(`  ok: ${DAYS} puzzles, all different, no round on two days in a row, shortest gap before a round repeats ${minGap} days`);
+  if (failed === before) console.log(`  ok: ${DAYS} puzzles, ${g.oneRound ? "one round each" : "all different"}, no round on two days in a row, shortest gap before a round repeats ${minGap} days`);
 }
 
 // time zones: on a given calendar date every player gets the same puzzle number
