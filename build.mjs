@@ -31,7 +31,7 @@ import { runInNewContext } from 'node:vm';
 execFileSync(process.execPath, ['tools/daily-check/check.mjs'], { stdio: 'inherit' });
 
 const OUT = 'dist';
-const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'popularity-contest' }; // source folder -> URL path
+const GAMES = { yearth: 'yearth', bullpit: 'stock-jock', popularsearch: 'popularity-contest', haystack: 'haystack' }; // source folder -> URL path
 const LINKS = {                                    // claude.ai artifact id -> site path
   H4BnMfnfhPKo4oXBbiaBhY: '/',                     // home
   CmXVeMzk2CUzkGaAxMaAXS: '/yearth/',
@@ -84,7 +84,7 @@ const localFonts = (html, f) => html
 const SITE = (CONFIG.siteUrl || '').trim().replace(/\/+$/, '');
 if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config.json siteUrl should look like https://example.com, got "${SITE}"`);
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
-const PAGES = ['/', '/yearth/', '/stock-jock/', '/popularity-contest/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
+const PAGES = ['/', '/yearth/', '/stock-jock/', '/popularity-contest/', '/haystack/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
 // Visitors who type www.crankit-game.com get the same files (wrangler.jsonc routes); send them on to the main address,
 // keeping the page and #game, so saved scores and streaks (stored per address) stay in one place.

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haystack: guess the secret country in 8 questions | Crank it!</title>
+<meta name="description" content="A free geography deduction game. The computer picks a secret country; ask yes or no questions about population, area, continent and more, then name it in 8 turns. Daily puzzle.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crank it!">
+<meta property="og:title" content="Haystack: guess the secret country in 8 questions | Crank it!">
+<meta property="og:description" content="A free geography deduction game. The computer picks a secret country; ask yes or no questions about population, area, continent and more, then name it in 8 turns. Daily puzzle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Flags: phones, tablets, Macs and Firefox draw country flags themselves. Chrome and Edge on Windows don't, so only there
+   does the page load the flag part of Noto Color Emoji (self-hosted, about 690 KB) as 'Crank Flags', and it starts the
+   download once the page has loaded so the font is ready before the first flag question. */
+(function () {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = '24px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textBaseline = 'top';
+    x.fillText('\u{1F1EC}\u{1F1E7}', 0, 0);
+    const d = x.getImageData(0, 0, 32, 32).data; let colour = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128 && Math.max(Math.abs(d[i] - d[i + 1]), Math.abs(d[i + 1] - d[i + 2])) > 40) colour++;
+    if (colour > 20) return; // a coloured flag was drawn, so the device has its own
+  } catch (e) { /* no canvas: use the font */ }
+  const s = document.createElement('style');
+  s.textContent = "@font-face{font-family:'Crank Flags';font-display:swap;src:url(/fonts/noto-color-emoji-0.woff2) format('woff2');unicode-range:U+1F1E6-1F1FF}";
+  document.head.appendChild(s);
+  addEventListener('load', () => document.fonts && document.fonts.load("32px 'Crank Flags'", '\u{1F1EC}\u{1F1E7}').catch(() => {}));
+})();
+</script>
+<style>
+/* VOICE: a detective at a country fair: patient, sly, pleased when the field shrinks
+   IDEA: one country hidden in a haystack of nearly two hundred; every answer pulls out a handful of straw
+   PICTURE: a rust-brown stage with a white question panel; the count of countries left shrinking in the top bar
+   COLOUR and TYPE: white ground; rust #a8590b for the game, straw #ffc629 accents, tomato for actions; Montserrat throughout
+   LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px (as in Yearth) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110b);--ink:light-dark(#14110f,#f6f0e6);--soft:light-dark(#f8f3ea,#231b11);--line:light-dark(#eadfcd,#3a2d1c);--muted:light-dark(#685d4d,#b9ab95);--tom:#ff5a36;--straw:#ffc629;--rust:#a8590b;--link:light-dark(#8a4708,#ffc26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
+.logo{font:800 26px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;min-height:44px;gap:8px}
+.logo svg{width:32px;height:32px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+.top nav a.on{background:var(--soft);color:var(--ink)}
+@media(max-width:600px){.top nav{display:none}}
+.wrap{display:grid;grid-template-columns:160px minmax(0,800px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
+.rail{position:sticky;top:20px;align-self:start;height:600px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
+.rail b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
+@media(max-width:600px){.banner{height:60px;max-width:340px}}
+/* landing */
+.hero h1{font:800 clamp(32px,6vw,50px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:60ch}
+.cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;text-decoration:none;color:#fff;background:var(--rust);border-radius:22px;padding:20px 22px;box-shadow:0 8px 0 color-mix(in srgb,var(--rust) 55%,#000);transition:transform .15s}
+.cab:hover{transform:translateY(-3px)}
+.cab svg{width:96px;height:96px;grid-row:span 3}
+.cab h2{margin:0;font:800 clamp(24px,4vw,30px)/1.1 Montserrat,sans-serif}
+.cab p{margin:0;font-size:16px;opacity:.95}
+.cab .play{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;margin-top:6px}
+.cab .play span:last-child{background:#fff;color:var(--rust);border-radius:999px;padding:8px 18px;font-weight:800;font-size:16px}
+@media(max-width:560px){.cab{grid-template-columns:minmax(0,1fr)}.cab svg{width:64px;height:64px;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.cab{transition:none}}
+.how{margin-top:26px;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.how h2{font:800 20px/1.2 Montserrat,sans-serif;margin:0 0 10px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how li{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.how li b{display:block;font-family:Montserrat,sans-serif}
+.how .ex{display:inline-block;margin-top:6px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+@media(max-width:700px){.how ol{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}
+/* game */
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
+.stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;align-items:center}
+.bar b{font:800 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 28%,transparent)}
+.dots span.d{background:currentColor}.dots span.c{background:var(--straw)}
+.ctitle{font:800 clamp(26px,4.6vw,40px)/1.08 Montserrat,sans-serif;margin:8px 0 14px;text-wrap:balance}
+.panel{background:#fff;color:#14110f;border-radius:18px;padding:16px}
+.pk{display:block;margin:0 0 8px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#685d4d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:44px;border:2px solid #eadfcd;border-radius:999px;padding:8px 16px;font-weight:700;background:#f8f3ea;color:#14110f}
+.chip.on{background:var(--straw);border-color:#e0a800}
+.chip:disabled{opacity:.4;cursor:default}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-bottom:6px}
+.qb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;border:2px solid #a8590b;border-radius:14px;padding:10px 14px;background:#fff;color:#14110f;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.qb:hover:not(:disabled){background:#fff4dc}
+.qb small{font-weight:600;font-size:13px;color:#685d4d}
+.qb:disabled{opacity:.45;cursor:default;border-style:dashed}
+.hint{margin:0 0 6px;font-size:15px;color:#685d4d}
+.or{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:#685d4d;font-weight:600;font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#eadfcd}
+.go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--tom);color:#fff;font:700 18px Montserrat,sans-serif;padding:8px 14px}
+.go.alt{background:#14110f}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.btn{border:0;border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600;background:#fff;color:#14110f}
+.btn.t{background:var(--tom);color:#fff}
+.btn.back{display:block;width:100%;margin-top:8px;background:#f8f3ea}
+.ans{margin:12px 0 4px;background:#fff;color:#14110f;border-radius:14px;padding:10px 14px;font-size:16px;border-left:8px solid #1f9d55}
+.ans.n{border-left-color:#e0402a}
+.ans b{font:800 18px Montserrat,sans-serif}
+.clues{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;counter-reset:cl}
+.clues li{counter-increment:cl;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:12px;padding:8px 12px;font-size:15px}
+.clues li::before{content:counter(cl);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14110f;font:800 14px/1 Montserrat,sans-serif}
+.clues li span{flex:1}
+.clues b{flex:none;border-radius:999px;padding:2px 12px;font-size:14px}
+.clues b.y{background:#1f9d55}.clues b.n{background:#14110f}
+.shortlist{margin-top:12px;font-size:15px}
+.shortlist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.shortlist p{margin:4px 0 0;opacity:.95;line-height:1.7}
+#find{width:100%;min-height:50px;border:2px solid #eadfcd;border-radius:12px;padding:10px 14px;background:#fff;color:#14110f;font-size:17px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:6px;margin-top:10px;max-height:340px;overflow-y:auto;padding:2px}
+.ctry{display:flex;align-items:center;gap:8px;min-height:46px;border:2px solid #eadfcd;border-radius:12px;padding:6px 10px;background:#f8f3ea;color:#14110f;font-weight:600;font-size:15px;text-align:left;overflow-wrap:anywhere}
+.ctry.on{background:var(--straw);border-color:#e0a800}
+.ctry[hidden]{display:none}
+.flag{font-family:'Crank Flags','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400;flex:none}
+.reveal{background:#fff;color:#14110f;border-radius:18px;padding:16px;margin:0 0 14px;text-align:left}
+.reveal .who{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 clamp(24px,4.4vw,34px)/1.1 Montserrat,sans-serif;overflow-wrap:anywhere}
+.reveal dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px}
+.reveal dl div{background:#f8f3ea;border-radius:10px;padding:8px 10px}
+.reveal dt{font-size:13px;color:#685d4d}.reveal dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.src{font-size:13px;color:#685d4d;margin:10px 0 0}
+.src a{color:#8a4708}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:600px){.tips{grid-template-columns:1fr}}
+.tips div{background:var(--soft);border-radius:16px;padding:14px}
+.tips b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
+.tips p{margin:0;font-size:15px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28C3 14 9 6 16 6s13 8 13 22Z" fill="#ffc629"/><path d="M8 27c1-7 3-12 6-16M13 28c0-7 1-12 3-17M19 28c0-6-1-11-2-16M24 27c-1-6-3-11-5-15" stroke="#d99a00" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M2 28h28" stroke="#a8590b" stroke-width="3" stroke-linecap="round"/><path d="M20.5 3 27 15" stroke="#5d6078" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.9" cy="3.8" r="1.1" fill="#fff"/><path d="M20.7 4c-3 1-4 4-1 5" stroke="#ff5a36" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Haystack</a>
+  <nav id="nav"></nav>
+</header>
+<div class="wrap">
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <main>
+    <div id="app"></div>
+    <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
+    <footer>Haystack uses Yearth's country data. Statistics: The World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, used under <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Driving side: Wikidata and Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>. Languages: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a> (de facto languages count), and <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Continents follow the UN M49 regions, with the Americas split at Panama. Flags: Unicode national flags, shown with the device's own emoji or, where it has no flags, Google's Noto Color Emoji font. Your best score and today's puzzle are saved in this browser only. <a href="/credits/">All credits</a>.</footer>
+  </main>
+  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+</div>
+
+<script src="/yearth/data.js"></script>
+<script src="/yearth/continents.js"></script>
+<script src="shared/ads.js"></script>
+<script src="shared/daily.js"></script>
+<script src="shared/rewards.js"></script>
+<script src="shared/endscreen.js"></script>
+<script src="shared/rules.js"></script>
+<script src="rules.js"></script>
+<script>
+{
+const HS=window.HS=window.HS||{};HS.G=HS.G||{};
+const SC=window.SC;
+HS.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* lower case without accents, so "cote" finds Côte and "sao" finds São Tomé */
+HS.fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+HS.dots=(n,r)=>Array.from({length:n},(_,k)=>`<span class="${k<r?'d':k===r?'c':''}"></span>`).join('');
+HS.flag=(iso,size)=>{const d=SC.SNAP.find(x=>x.i===iso);return `<span class="flag" role="img" aria-label="Flag of ${HS.esc(d?d.c:iso)}" style="font-size:${size||32}px">${SC.flagChar(iso)}</span>`};
+HS.GAMES=[
+ {id:'needle',t:'Find the Needle',c:'#a8590b',d:'The computer hides one country. Ask 8 yes or no questions, then name it.'}
+];
+HS.meta=id=>HS.GAMES.find(g=>g.id===id);
+HS.ICON='<rect width="72" height="72" rx="16" fill="#ffffff" opacity=".14"/><path d="M8 62C8 34 20 18 36 18s28 16 28 44Z" fill="#ffc629"/><path d="M18 60c2-14 6-24 12-32M29 62c0-14 2-24 7-34M43 62c0-13-2-23-5-33M54 60c-2-12-6-22-11-30" stroke="#d99a00" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 62h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M44 6l15 28" stroke="#e7e9f3" stroke-width="5" stroke-linecap="round"/><path d="M45 9c-7 2-9 9-2 11" stroke="#ff5a36" stroke-width="3" fill="none" stroke-linecap="round"/>';
+/* end screen: shared ARCADE.end (shared/endscreen.js) */
+HS.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Haystack',key:'hs_best_'+o.id,title:HS.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:HS.GAMES,daily:o.daily});
+HS.head=id=>{const m=HS.meta(id);return `<div class="ghead"><h1>${m.t}</h1><a href="#">← Haystack</a></div>`};
+function landing(app){
+  const g=HS.GAMES[0];let b=null;try{const v=JSON.parse(localStorage.getItem('hs_best_'+g.id));if(typeof v==='number')b=v}catch(e){}
+  const st=ARCADE.stars?ARCADE.stars.get('Haystack',g.id):null;
+  app.innerHTML=`<section class="hero"><h1>One secret country. Eight questions.</h1><p>The computer hides a country somewhere in a haystack of ${HS.POOL.length}. Ask yes or no questions about its population, size, wealth, continent, language and more, and watch the field shrink. Then name it.</p></section>
+  <div id="daily-card">${ARCADE.dailyCard('haystack','#daily')}</div>
+  <a class="cab" href="#${g.id}" style="--rust:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${HS.ICON}</svg><h2>${g.t}: free play</h2><p>A new secret country every game, as often as you like.</p><span class="play"><span>${b!==null?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${st!==null?' '+ARCADE.starsHtml(st):''}</span><span>Play</span></span></a>
+  <section class="how" aria-labelledby="how-h"><h2 id="how-h">How it works</h2><ol>
+   <li><b>1. Ask</b>Pick a topic and a question. <span class="ex">Fewer than 1 million people?</span></li>
+   <li><b>2. Narrow it down</b>Each yes or no rules countries out. <span class="ex">${HS.POOL.length} → 12 countries left</span></li>
+   <li><b>3. Name it</b>Guess any time. Turns you don't use score 100 each. <span class="ex">Is it Malta?</span></li></ol></section>`;
+  ARCADE.dailyMount(app);
+}
+function route(){
+  const id=location.hash.slice(1),app=document.getElementById('app'),m=HS.meta('needle'),nav=document.getElementById('nav');
+  nav.innerHTML=`<a href="#daily" class="${id==='daily'?'on':''}">Daily</a>`+HS.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
+  if(id==='daily'){document.title='Daily puzzle · Haystack';ARCADE.rules(app,{title:m.t,c:m.c,rules:HS.RULES&&HS.RULES.needle},()=>{HS.G.needle(app,{daily:true});ARCADE.dailyTag(app)})}
+  else if(HS.G[id]){document.title=HS.meta(id).t+' · Haystack';ARCADE.rules(app,{title:HS.meta(id).t,c:HS.meta(id).c,rules:HS.RULES&&HS.RULES[id]},()=>HS.G[id](app))}
+  else{document.title='Haystack: guess the secret country in 8 questions | Crank it!';landing(app)}
+  window.scrollTo(0,0);
+}
+HS.route=route;
+window.addEventListener('hashchange',route);
+}
+</script>
+<script src="games/needle.js"></script>
+<script>HS.route()</script>
+</body>
+</html>

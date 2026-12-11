@@ -7,7 +7,8 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/home/` | The landing page |
 | `games/yearth/` | Yearth: five games built on World Bank statistics, flags and history |
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
-| `games/popularsearch/` | Popular Search: games built on Google Trends search interest |
+| `games/popularsearch/` | Popularity Contest: games built on Google Trends search interest |
+| `games/haystack/` | Haystack: find the secret country in 8 yes or no questions. Reuses Yearth's country data (`/yearth/data.js`), so it has no data of its own |
 | `games/dashboard/` | Dashboard page |
 | `games/site/` | Site-wide pages and scripts copied to the site root: `/privacy/`, `/terms/` (terms of use), `/credits/` (data sources and licences) and `home.js` (the "Back to Crank it!" bar on every page but the home page, which asks before quitting a game in progress) |
 | `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
@@ -17,10 +18,10 @@ Each game folder's `OVERVIEW.md` describes it in more detail.
 
 ## Daily puzzles, streaks and sharing
 
-Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Rewind, Stock Jock's Ghost Chart and Popularity Contest's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
+Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Rewind, Stock Jock's Ghost Chart, Popularity Contest's Search Off and Haystack's Find the Needle. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
 
 - The puzzle is picked from the date, so everyone gets the same one on the same calendar date. It resets at each player's own midnight, like Wordle. Puzzle #1 was 3 Dec 2026.
-- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Rewind has 31 rounds (about every 6 days), Ghost Chart 98 companies (about every 20 days), Search Off 125 matchups (about every 16 days).
+- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Rewind has 31 rounds (about every 6 days), Ghost Chart 98 companies (about every 20 days), Search Off 125 matchups (about every 16 days), Find the Needle one secret country a day from 177 (each comes back about every 6 months).
 - `node tools/daily-check/check.mjs` checks the next three years of puzzles for every game. The build runs it, so a deploy stops if a change breaks it.
 - Changing a game's data (adding rounds, a data refresh) re-deals the puzzles from that day on, including today's for anyone halfway through it. Deploy data changes overnight if you can.
 - If midnight passes while a daily is open, the next answer isn't saved; the page reloads with the new day's puzzle.
@@ -47,7 +48,7 @@ cd games/yearth/game
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. Haystack loads Yearth's data from `/yearth/data.js`, so run it from a build instead (see Deploy below).
 
 ## Quality checks (every pull request)
 
@@ -71,7 +72,7 @@ Every Monday at 07:00 UTC, `.github/workflows/weekly-live-check.yml` runs the sa
 
 Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
 
-- puts the home page at `/` and each game at `/yearth/`, `/stock-jock/` and `/popularity-contest/`
+- puts the home page at `/` and each game at `/yearth/`, `/stock-jock/`, `/popularity-contest/` and `/haystack/`
 - rewrites links to the games' claude.ai artifact versions to those paths. Add new games to `GAMES` and `LINKS` in `build.mjs`
 - leaves out the internal dashboard, the `data-tools` folders and `archive/`
 

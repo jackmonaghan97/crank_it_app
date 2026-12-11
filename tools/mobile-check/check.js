@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [
   ['home', '/'], ['privacy', '/privacy/'], ['terms', '/terms/'], ['credits', '/credits/'],
   ['yearth', '/yearth/', ['rewind', 'eras', 'duel', 'bullseye', 'impostor', 'misprint']],
-  ['bullpit', '/stock-jock/', null], ['search', '/popularity-contest/', null],
+  ['bullpit', '/stock-jock/', null], ['search', '/popularity-contest/', null], ['haystack', '/haystack/', null],
 ].filter(p => !ONLY || ONLY.includes(p[0]));
 const CHECK = () => {
   const vw = innerWidth, issues = [];
