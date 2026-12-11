@@ -86,7 +86,11 @@ if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error(`site.config
 if (!SITE) console.warn('Warning: site.config.json siteUrl is empty; pages have no canonical link or share image and there is no sitemap.xml');
 const PAGES = ['/', '/yearth/', '/stock-jock/', '/popularity-contest/', '/about/', '/contact/', '/privacy/', '/terms/', '/credits/']; // public pages listed in the sitemap (Versed is hidden for now)
 const pagePath = f => '/' + f.slice(OUT.length + 1).replace(/index\.html$/, '');      // dist/yearth/index.html -> /yearth/
-const SEO_HEAD = f => SITE ? `<link rel="canonical" href="${SITE}${pagePath(f)}">
+// Visitors who type www.crankit-game.com get the same files (wrangler.jsonc routes); send them on to the main address,
+// keeping the page and #game, so saved scores and streaks (stored per address) stay in one place.
+const WWW = SITE ? `www.${new URL(SITE).hostname}` : '';
+const SEO_HEAD = f => SITE ? `<script>if(location.hostname==='${WWW}')location.replace('${SITE}'+location.pathname+location.search+location.hash)</script>
+<link rel="canonical" href="${SITE}${pagePath(f)}">
 <meta property="og:url" content="${SITE}${pagePath(f)}">
 <meta property="og:image" content="${SITE}/share.png">
 <meta property="og:image:width" content="1200">
