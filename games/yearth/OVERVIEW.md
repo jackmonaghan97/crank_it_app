@@ -71,3 +71,6 @@ Pick a host and domain, add a README and git repo, expand countries/rounds (espe
 - Data Duel shows 5 stats a round: 3 of the original 7 and 2 of the new ones, shuffled, and only stats both cards have. A country missing from a list (e.g. no McDonald's entry) never gets that stat.
 - Sources: one line in the game footer and rows on /credits/.
 
+
+**11 Dec 2026, Data Duel cards**
+- Data Duel cards no longer show which side of the road the country drives on; the line under the stats now shows only the official language. Driving side stays in the data for Impostor and the bonus questions.
