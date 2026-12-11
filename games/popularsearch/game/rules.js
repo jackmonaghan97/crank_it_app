@@ -6,13 +6,14 @@ PS.RULES = {
   "steps": [
    "Tap the term people searched for more."
   ],
-  "score": "100 for each right call."
+  "score": "100 for each right call. Streaks multiply it."
  },
  "curves": {
   "headline": "Match the curve",
   "steps": [
-   "Tap a search term, then the chart it drew."
+   "Tap a search term, then the chart it drew.",
+   "All four share one scale: 100 is the busiest month."
   ],
-  "score": "50 for each right match."
+  "score": "50 for each right match. Perfect rounds in a row multiply it."
  }
 };
