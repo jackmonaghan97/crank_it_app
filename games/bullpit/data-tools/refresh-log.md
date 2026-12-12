@@ -6,3 +6,4 @@
 - 2026-12-09 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
 - 2026-12-10 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
 - 2026-12-11 06:09 CHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-12 06:09 CHANGED 100 companies, 95 with prices, window 20260515-20261113
