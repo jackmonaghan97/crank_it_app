@@ -48,8 +48,7 @@
   A.SITE = [
     {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
     {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of the stock market in three quick games.'},
-    {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'},
-    {brand: 'Haystack', path: '/haystack/', url: '/haystack/', c: '#a8590b', d: 'One secret country, eight yes or no questions. Name it.'}
+    {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
 
   /* personal best; null means no score recorded yet */
@@ -66,11 +65,11 @@
 .ae-hero.win{background:#fff;color:#14110f}
 .ae-hero.lose{background:color-mix(in srgb,currentColor 12%,transparent);border:2px solid color-mix(in srgb,currentColor 28%,transparent)}
 .ae-badge{width:64px;height:64px;margin:0 auto 6px;display:block}
-.ae-h{font:800 clamp(34px,7vw,56px)/1.02 Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.ae-h{font:800 clamp(34px,7vw,56px)/1.02 Unbounded,Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .ae-hero.win .ae-h{color:#e0402a}
 .ae-sub{margin:6px 0 0;font-weight:600;font-size:17px;opacity:.92}
 .ae-game{font-weight:600;opacity:.9;font-size:15px}
-.ae-score{font:800 clamp(52px,10vw,84px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.ae-score{font:800 clamp(52px,10vw,84px)/1 Unbounded,Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .ae-of{opacity:.9}
 .ae-best{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;background:#fff;color:#14110f;border-radius:999px;padding:8px 18px;font-weight:600}
 .ae-best b{font:800 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
@@ -87,7 +86,7 @@
 .ae-up{margin-bottom:12px}
 .ae-up .t,.ae-site .t{flex:1;min-width:0}
 .ae-up small,.ae-site small{display:block;font-size:13px;font-weight:600;opacity:.9}
-.ae-up b,.ae-site b{display:block;font:800 clamp(20px,3.6vw,26px)/1.15 Montserrat,Sora,sans-serif}
+.ae-up b,.ae-site b{display:block;font:800 clamp(20px,3.6vw,26px)/1.15 Unbounded,Montserrat,Sora,sans-serif}
 .ae-up span.d,.ae-site span.d{display:block;font-size:14px;opacity:.92;margin-top:2px}
 .ae-up .go2,.ae-site .go2{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:9px 18px;font-weight:700}
 .ae-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}

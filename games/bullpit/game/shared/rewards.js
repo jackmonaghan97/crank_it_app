@@ -25,7 +25,7 @@
   const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const CSS = `
-.ax-float{position:fixed;z-index:9998;pointer-events:none;font:800 clamp(30px,6vw,44px)/1 Montserrat,sans-serif;color:#19c37d;
+.ax-float{position:fixed;z-index:9998;pointer-events:none;font:800 clamp(30px,6vw,44px)/1 Unbounded,Montserrat,sans-serif;color:#19c37d;
  text-shadow:0 2px 0 #fff,0 0 0 #fff,0 4px 14px rgb(0 0 0/.25);-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;white-space:nowrap;transform:translate(-50%,-50%)}
 .ax-call{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:9998;pointer-events:none;transform:translateX(-50%);
  display:flex;align-items:center;gap:8px;background:#14110f;color:#fff;border:2px solid #ffc629;border-radius:999px;padding:9px 18px;
@@ -126,7 +126,7 @@
 
   /* ---------- stars: 1 to 3 per mini-game, by share of the best possible score ---------- */
   A.STAR_AT = [0.3, 0.55, 0.8];
-  A.GAME_COUNT = {'Yearth': 6, 'Stock Jock': 3, 'Popularity Contest': 2, 'Haystack': 1};
+  A.GAME_COUNT = {'Yearth': 6, 'Stock Jock': 3, 'Popularity Contest': 2};
   A.starsFor = (total, max) => !max || max <= 0 || total <= 0 ? 0 : A.STAR_AT.filter(x => total / max >= x - 1e-9).length;
   A.starsNeed = (n, max, fmt) => n >= 3 || !max ? '' : `${(fmt || (v => v.toLocaleString('en-US')))(Math.ceil(A.STAR_AT[n] * max))} for ${n + 1} star${n ? 's' : ''}`;
   A.stars = {
@@ -168,10 +168,10 @@
     {id: 'combo8', i: '🌋', t: 'Unstoppable', d: 'Get 8 right in a row, across any games.'},
     {id: 'stars3', i: '⭐', t: 'Three stars', d: 'Earn 3 stars in any game.'},
     {id: 'perfect', i: '💎', t: 'Flawless', d: 'Score the maximum in any game.'},
-    {id: 'victory', i: '🥊', t: 'Beat the machine', d: 'Win a card battle against the computer, or find its secret country in Haystack.'},
+    {id: 'victory', i: '🥊', t: 'Beat the machine', d: 'Win a card battle against the computer.'},
     {id: 'stars10', i: '🌟', t: 'Star collector', d: 'Collect 10 stars in total.'},
     {id: 'stars33', i: '🌌', t: 'Constellation', d: 'Earn all 3 stars in every game on the site.'},
-    {id: 'explorer', i: '🧭', t: 'Explorer', d: 'Play Yearth, Stock Jock, Popularity Contest and Haystack.'},
+    {id: 'explorer', i: '🧭', t: 'Explorer', d: 'Play Yearth, Stock Jock and Popularity Contest.'},
     {id: 'complete', i: '🗺️', t: 'Completionist', d: 'Finish every game on the site at least once.'},
     {id: 'hattrick', i: '🎩', t: 'Hat trick', d: 'Finish every daily puzzle on the same day.'},
     {id: 'streak3', i: '🔥', t: '3-day streak', d: 'Finish a daily puzzle 3 days in a row.'},
