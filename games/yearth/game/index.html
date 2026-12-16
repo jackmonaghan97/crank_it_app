@@ -11,7 +11,7 @@
 <meta property="og:description" content="Five free geography games built on real World Bank data. Guess the year, sort history, battle country cards and spot the fake fact. Daily puzzle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <script>
 /* Flags: phones, tablets, Macs and Firefox draw country flags themselves. Chrome and Edge on Windows don't, so only there
    does the page load the flag part of Noto Color Emoji (self-hosted, about 690 KB) as 'Crank Flags', and it starts the
@@ -59,13 +59,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
 /* landing */
-.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 .hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:60ch}
 .cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .cab{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:230px;position:relative;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .15s}
 .cab:hover{transform:translateY(-3px)}
 .cab svg{width:72px;height:72px}
-.cab h2{margin:4px 0 0;font:800 24px/1.1 Montserrat,sans-serif}
+.cab h2{margin:4px 0 0;font:800 24px/1.1 Unbounded,Montserrat,sans-serif}
 .cab p{margin:0;font-size:15px;opacity:.92;flex:1}
 .cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
 .cab .play span:last-child{background:#fff;color:var(--c);border-radius:999px;padding:6px 14px}
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* shared game parts */
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
 .back{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
@@ -91,7 +91,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* progress bar: one segment per round, filled as you go, the current one highlighted */
 .dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 28%,transparent)}
 .dots span.d{background:currentColor}.dots span.c{background:var(--tom)}
-.ctitle{font:800 clamp(28px,5vw,44px)/1.05 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
+.ctitle{font:800 clamp(28px,5vw,44px)/1.05 Unbounded,Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -104,12 +104,12 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--tom);color:#fff;font:700 18px Montserrat,sans-serif}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .msg{text-align:center;font-size:17px;margin:6px 0 0}
-.big{font:800 clamp(40px,8vw,64px)/1 Montserrat,sans-serif;color:var(--tom);text-align:center}
+.big{font:800 clamp(40px,8vw,64px)/1 Unbounded,Montserrat,sans-serif;color:var(--tom);text-align:center}
 .src{font-size:13px;color:#5d6078;margin:10px 0 0;text-align:center}
 .src a{color:#1d2bd8}
 .end{text-align:center}
-.end h2{font:800 clamp(26px,5vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0}
-.end .score{font:800 clamp(56px,10vw,88px)/1 Montserrat,sans-serif;color:#fff}
+.end h2{font:800 clamp(26px,5vw,38px)/1.1 Unbounded,Montserrat,sans-serif;margin:6px 0}
+.end .score{font:800 clamp(56px,10vw,88px)/1 Unbounded,Montserrat,sans-serif;color:#fff}
 .stage.dark .end .score{color:#14110f}
 .end table{width:100%;border-collapse:collapse;margin:14px 0;color:#14110f;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
 .end th,.end td{padding:9px 10px;border-bottom:1px solid #dfe2f2;text-align:left}

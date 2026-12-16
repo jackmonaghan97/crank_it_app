@@ -11,7 +11,7 @@
 <meta property="og:description" content="A free geography deduction game. The computer picks a secret country; ask yes or no questions about population, area, continent and more, then name it in 8 turns. Daily puzzle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <script>
 /* Flags: phones, tablets, Macs and Firefox draw country flags themselves. Chrome and Edge on Windows don't, so only there
    does the page load the flag part of Noto Color Emoji (self-hosted, about 690 KB) as 'Crank Flags', and it starts the
@@ -60,12 +60,12 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
 /* landing */
-.hero h1{font:800 clamp(32px,6vw,50px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1{font:800 clamp(32px,6vw,50px)/1.05 Unbounded,Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 .hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:60ch}
 .cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;text-decoration:none;color:#fff;background:var(--rust);border-radius:22px;padding:20px 22px;box-shadow:0 8px 0 color-mix(in srgb,var(--rust) 55%,#000);transition:transform .15s}
 .cab:hover{transform:translateY(-3px)}
 .cab svg{width:96px;height:96px;grid-row:span 3}
-.cab h2{margin:0;font:800 clamp(24px,4vw,30px)/1.1 Montserrat,sans-serif}
+.cab h2{margin:0;font:800 clamp(24px,4vw,30px)/1.1 Unbounded,Montserrat,sans-serif}
 .cab p{margin:0;font-size:16px;opacity:.95}
 .cab .play{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;margin-top:6px}
 .cab .play span:last-child{background:#fff;color:var(--rust);border-radius:999px;padding:8px 18px;font-weight:800;font-size:16px}
@@ -81,14 +81,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* game */
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
 .lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
 .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px;align-items:center}
 .bar b{font:800 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 28%,transparent)}
 .dots span.d{background:currentColor}.dots span.c{background:var(--straw)}
-.ctitle{font:800 clamp(26px,4.6vw,40px)/1.08 Montserrat,sans-serif;margin:8px 0 14px;text-wrap:balance}
+.ctitle{font:800 clamp(26px,4.6vw,40px)/1.08 Unbounded,Montserrat,sans-serif;margin:8px 0 14px;text-wrap:balance}
 .panel{background:#fff;color:#14110f;border-radius:18px;padding:16px}
 .pk{display:block;margin:0 0 8px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#685d4d}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -128,7 +128,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .ctry[hidden]{display:none}
 .flag{font-family:'Crank Flags','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400;flex:none}
 .reveal{background:#fff;color:#14110f;border-radius:18px;padding:16px;margin:0 0 14px;text-align:left}
-.reveal .who{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 clamp(24px,4.4vw,34px)/1.1 Montserrat,sans-serif;overflow-wrap:anywhere}
+.reveal .who{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 clamp(24px,4.4vw,34px)/1.1 Unbounded,Montserrat,sans-serif;overflow-wrap:anywhere}
 .reveal dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px}
 .reveal dl div{background:#f8f3ea;border-radius:10px;padding:8px 10px}
 .reveal dt{font-size:13px;color:#685d4d}.reveal dd{margin:0;font-weight:700;overflow-wrap:anywhere}
