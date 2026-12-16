@@ -43,12 +43,6 @@ const GAMES = {
     day: (c, n) => c.PS.versusDaily(n).map(p => p.a + ' v ' + p.b),
     group: (c, n) => c.PS.versusDaily(n).flatMap(p => [p.a, p.b]),    // no search term two days running
   },
-  'Haystack · Find the Needle': {
-    game: 'haystack', files: ['../../yearth/game/data.js', '../../yearth/game/continents.js', 'shared/daily.js', 'games/needle.js'], // Haystack reuses Yearth's data
-    pool: c => c.HS.POOL.length, perDay: 1,
-    day: (c, n) => [c.HS.needleDaily(n)],
-    oneRound: true,   // the puzzle is one secret country, so it repeats when the country does: at most once a full pass of the pool
-  },
 };
 
 for (const [name, g] of Object.entries(GAMES)) {
