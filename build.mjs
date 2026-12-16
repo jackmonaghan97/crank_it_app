@@ -70,7 +70,7 @@ const PRIVACY = {
 };
 // self-hosted fonts in games/site/fonts/: Google Fonts family name -> local stylesheet
 // (Yearth's flags use the flag part of Noto Color Emoji, loaded by the page itself only where the device has no flags.)
-const FONTS = { Montserrat: '/fonts/montserrat.css' };
+const FONTS = { Montserrat: '/fonts/montserrat.css', Unbounded: '/fonts/unbounded.css' }; // Unbounded: headlines and game titles
 const PRELOAD = { Montserrat: '/fonts/montserrat-latin.woff2' }; // the file every page needs first, fetched with the CSS
 const localFonts = (html, f) => html
   .replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '')

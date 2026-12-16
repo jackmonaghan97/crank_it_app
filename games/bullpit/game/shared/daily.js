@@ -159,7 +159,7 @@
  box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000);border:2px solid rgb(255 255 255/.85);font-family:Montserrat,system-ui,sans-serif}
 .dy .dt{flex:1 1 220px;min-width:0}
 .dy small{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.92}
-.dy b{display:block;font:800 clamp(21px,3.6vw,27px)/1.15 Montserrat,sans-serif}
+.dy b{display:block;font:800 clamp(21px,3.6vw,27px)/1.15 Unbounded,Montserrat,sans-serif}
 .dy .dd{display:block;font-size:15px;opacity:.95;margin-top:2px}
 .dy .ds{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:6px}
 .dy .dg{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:11px 20px;font-weight:800;font-size:16px}

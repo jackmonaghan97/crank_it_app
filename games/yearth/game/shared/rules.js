@@ -12,12 +12,12 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const CSS = `
 .ar-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ar-top h1{margin:0;flex:1;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,Sora,sans-serif;letter-spacing:-.02em}
+.ar-top h1{margin:0;flex:1;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,Sora,sans-serif;letter-spacing:-.02em}
 .ar-top a{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .ar{background:var(--c);color:#fff;border-radius:24px;padding:clamp(18px,3.4vw,30px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 45%,#000)}
 .ar.dark{color:#14110f}
 .ar-k{font-weight:700;font-size:14px;opacity:.9;margin:0}
-.ar h2{font:800 clamp(30px,5.4vw,46px)/1.05 Montserrat,Sora,sans-serif;margin:2px 0 16px;letter-spacing:-.02em;text-wrap:balance}
+.ar h2{font:800 clamp(30px,5.4vw,46px)/1.05 Unbounded,Montserrat,Sora,sans-serif;margin:2px 0 16px;letter-spacing:-.02em;text-wrap:balance}
 .ar ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ar}
 .ar li{counter-increment:ar;display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;background:color-mix(in srgb,currentColor 10%,transparent);border-radius:14px;padding:12px 14px}
 .ar li::before{content:counter(ar);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14110f;font:800 16px/1 Montserrat,Sora,sans-serif}
