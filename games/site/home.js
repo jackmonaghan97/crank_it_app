@@ -9,14 +9,14 @@
   if (location.pathname === '/' || location.pathname === '/index.html') return;
   const HOME = '/';
   const CSS = `
-.ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:#14110f;color:#fff;
+.ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:#ff5a36;color:#fff;
   padding-top:env(safe-area-inset-top);font-family:Montserrat,system-ui,sans-serif}
 .ck-home{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;color:#fff;text-decoration:none;
   font-weight:700;font-size:15px;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.ck-home:hover{background:rgb(255 255 255/.08)}
-.ck-home:focus-visible{outline:3px solid #ff5a36;outline-offset:-3px}
+.ck-home:hover{background:rgb(255 255 255/.16)}
+.ck-home:focus-visible{outline:3px solid #14110f;outline-offset:-3px}
 .ck-home svg{flex:none;width:26px;height:26px}
-.ck-home b{font-weight:800;color:#ff5a36}
+.ck-home b{font-weight:800}
 .ck-dim{position:fixed;inset:0;z-index:9500;background:rgb(10 8 6/.6);display:flex;align-items:center;justify-content:center;padding:16px;
   font-family:Montserrat,system-ui,sans-serif}
 .ck-dlg{background:#fff;color:#14110f;border-radius:22px;padding:24px 20px 20px;width:100%;max-width:400px;text-align:center;
@@ -30,7 +30,7 @@
 .ck-dlg button:focus-visible{outline:3px solid #14110f;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.ck-dlg{animation:ck-in .18s ease-out}@keyframes ck-in{from{opacity:0;transform:translateY(12px) scale(.97)}}}
 @media print{.ck-bar{display:none}}`;
-  const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#ff5a36"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* true while a round is being played: a game is open, past How to play and not finished */
   function midGame() {
