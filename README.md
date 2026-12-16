@@ -27,7 +27,7 @@ Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yeart
 - One attempt a day: progress is saved after every answer (localStorage), so reloading carries on instead of restarting.
 - Streaks ("🔥 5 days in a row"), today's result and the best streak are saved in the player's browser only.
 - The end screen shows the emoji grid, the streak, a live countdown to the next puzzle, yesterday's answers with a fun fact, and "Share my result" (the phone's share sheet, or copy on a computer). Share text has no answers in it.
-- The home page shows "Today's daily puzzles" with one-tap buttons; each game's landing page and nav have a Daily entry, and other end screens point to today's daily until it's done.
+- The home page's game boards each show today's puzzle with a one-tap button (and a link to all of that game's mini-games underneath). On each game's landing page the daily's own mini-game card carries a "Daily #N" tag and opens today's puzzle, with a "Free play" link for the ordinary game (`ARCADE.dailyCab` in `games/shared/daily.js`); Haystack, with one mini-game, keeps a separate daily card. The game nav has a Daily entry, and other end screens point to today's daily until it's done.
 - How to play shows on the first visit to each mini-game only (remembered in `arcade_rules_seen`); after that a "How to play" button at the top opens it any time.
 
 ## Rewards: combos, near misses, stars and badges
@@ -38,7 +38,7 @@ Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yeart
 - **Combos** in every mini-game: each right answer in a row multiplies its points by ×1.25, ×1.5, ×1.75, up to ×2 at five. The score bar shows "🔥 3 in a row ×1.5". Each game's maximum (`ARCADE.comboMax`) includes a full combo, so scores are higher than before this change.
 - **End screen**: the score counts up, and the finish earns 1 to 3 stars (30%, 55% and 80% of the maximum). The best stars per mini-game show on each game's cards and the home page.
 - **Streaks**: milestones at 3, 7, 14, 30, 50, 100, 200 and 365 days. Every 7 days in a row earns a streak freeze (up to 2 banked) that covers one missed day.
-- **Badges** (`ARCADE.BADGES`): unlocked with a callout during play and listed on the end screen. The home page's "Your trophy shelf" (`#badges`) shows stars, streaks and every badge. It only fills in on the live site, where the home page and games share one browser storage.
+- **Badges** (`ARCADE.BADGES`): unlocked with a callout during play and listed on the end screen. The home page's "Your trophy shelf" (`#badges`) shows the next three badges to earn, stars and streaks per game once something has been played, and every badge under "See all". It only fills in on the live site, where the home page and games share one browser storage.
 
 ## Run locally
 
