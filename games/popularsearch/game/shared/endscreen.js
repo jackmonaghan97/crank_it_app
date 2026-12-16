@@ -65,11 +65,11 @@
 .ae-hero.win{background:#fff;color:#14110f}
 .ae-hero.lose{background:color-mix(in srgb,currentColor 12%,transparent);border:2px solid color-mix(in srgb,currentColor 28%,transparent)}
 .ae-badge{width:64px;height:64px;margin:0 auto 6px;display:block}
-.ae-h{font:800 clamp(34px,7vw,56px)/1.02 Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.ae-h{font:800 clamp(34px,7vw,56px)/1.02 Unbounded,Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .ae-hero.win .ae-h{color:#e0402a}
 .ae-sub{margin:6px 0 0;font-weight:600;font-size:17px;opacity:.92}
 .ae-game{font-weight:600;opacity:.9;font-size:15px}
-.ae-score{font:800 clamp(52px,10vw,84px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.ae-score{font:800 clamp(52px,10vw,84px)/1 Unbounded,Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .ae-of{opacity:.9}
 .ae-best{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;background:#fff;color:#14110f;border-radius:999px;padding:8px 18px;font-weight:600}
 .ae-best b{font:800 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
@@ -86,7 +86,7 @@
 .ae-up{margin-bottom:12px}
 .ae-up .t,.ae-site .t{flex:1;min-width:0}
 .ae-up small,.ae-site small{display:block;font-size:13px;font-weight:600;opacity:.9}
-.ae-up b,.ae-site b{display:block;font:800 clamp(20px,3.6vw,26px)/1.15 Montserrat,Sora,sans-serif}
+.ae-up b,.ae-site b{display:block;font:800 clamp(20px,3.6vw,26px)/1.15 Unbounded,Montserrat,Sora,sans-serif}
 .ae-up span.d,.ae-site span.d{display:block;font-size:14px;opacity:.92;margin-top:2px}
 .ae-up .go2,.ae-site .go2{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:9px 18px;font-weight:700}
 .ae-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
@@ -119,6 +119,7 @@
   /* 2-second celebration over the whole page, themed per game: icon cannons from both bottom corners, a burst from
      the middle, a shower from the top, a flash and shockwave, and (big wins) sweeping light beams.
      Yearth: globes and clocks. Stock Jock: green up-arrows and gold coins. Popularity Contest: magnifiers and question marks.
+     Haystack: straw bales and needles.
      Each icon pops in, pulses and spins. Canvas, no library; removes itself. Skipped under prefers-reduced-motion. */
   const TAU = Math.PI * 2;
   const ICON = {
@@ -137,9 +138,15 @@
       x.beginPath(); x.arc(-r * .1, -r * .1, r * .7, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .2; x.strokeStyle = '#2f49ff'; x.stroke(); },
     query(x, r, p) { x.font = `800 ${r * 2}px Montserrat,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = r * .3; x.lineJoin = 'round'; x.strokeStyle = '#14110f';
       x.strokeText('?', 0, 0); x.fillStyle = p.k % 2 ? '#ff5a36' : '#ffc629'; x.fillText('?', 0, 0); },
+    hay(x, r) { x.beginPath(); x.moveTo(-r, r * .7); x.quadraticCurveTo(-r, -r, 0, -r); x.quadraticCurveTo(r, -r, r, r * .7); x.closePath(); x.fillStyle = '#ffc629'; x.fill();
+      x.strokeStyle = '#d99a00'; x.lineWidth = Math.max(1, r * .1); x.lineCap = 'round'; x.beginPath(); for (const k of [-.5, 0, .5]) { x.moveTo(k * r, r * .6); x.lineTo(k * r * .6, -r * .5); } x.stroke();
+      x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .12); x.beginPath(); x.moveTo(-r, r * .7); x.quadraticCurveTo(-r, -r, 0, -r); x.quadraticCurveTo(r, -r, r, r * .7); x.closePath(); x.stroke(); },
+    needle(x, r) { x.lineCap = 'round'; x.strokeStyle = '#14110f'; x.lineWidth = r * .32; x.beginPath(); x.moveTo(-r, r); x.lineTo(r, -r); x.stroke();
+      x.strokeStyle = '#d9dbe6'; x.lineWidth = r * .2; x.beginPath(); x.moveTo(-r, r); x.lineTo(r, -r); x.stroke();
+      x.strokeStyle = '#ff5a36'; x.lineWidth = r * .14; x.beginPath(); x.moveTo(r * .8, -r * .8); x.quadraticCurveTo(r * 1.2, r * .2, r * .2, r * .4); x.stroke(); },
     spark(x, r) { x.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * .3 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = '#ffc629'; x.fill(); }
   };
-  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Popularity Contest': ['lens', 'query']};
+  A.CELEBRATE = {'Yearth': ['globe', 'clock'], 'Stock Jock': ['arrow', 'coin'], 'Popularity Contest': ['lens', 'query'], 'Haystack': ['hay', 'needle']};
   A.celebrate = (big, brand, canvas) => {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cv = canvas;

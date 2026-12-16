@@ -8,6 +8,12 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash"
   },
+  // Both addresses are Custom Domains of this Worker; deploying creates their DNS records and certificates.
+  // www.crankit-game.com serves the same files, and every page sends visitors on to crankit-game.com (see SEO_HEAD in build.mjs).
+  "routes": [
+    { "pattern": "crankit-game.com", "custom_domain": true },
+    { "pattern": "www.crankit-game.com", "custom_domain": true }
+  ],
   // Needed by Workers Builds on PR branches, which run `wrangler preview`. Empty is fine:
   // assets and compatibility settings above apply to previews too.
   "previews": {}

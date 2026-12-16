@@ -3,3 +3,11 @@
 - 2026-12-02 21:07 CHANGED 100 companies, 95 with prices, window 20260515-20261113
 - 2026-12-02 21:15 CHANGED 100 companies, 95 with prices, window 20260515-20261113
 - 2026-12-08 17:44 CHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-09 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-10 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-11 06:09 CHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-12 06:09 CHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-13 06:08 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-14 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-15 06:09 UNCHANGED 100 companies, 95 with prices, window 20260515-20261113
+- 2026-12-16 06:09 CHANGED 100 companies, 97 with prices, window 20260601-20261130

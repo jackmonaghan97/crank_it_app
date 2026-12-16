@@ -35,9 +35,9 @@ SC.misprintRound = (idx, rand, prev = []) => {
 };
 SC.G.misprint = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id);
-  app.innerHTML = SC.head('misprint', 'A real country in a real year, and three facts about it. Two are true. <b>One is a misprint.</b> Tap it.') + `
+  app.innerHTML = SC.head('misprint', 'Three facts about a country. <b>One is a misprint.</b> Tap it.') + `
   <section class="stage" style="--c:#c2185b" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Use today as a yardstick</b><p>Each number shows today's figure too. Life expectancy, babies per woman and internet use moved a lot in fifty years, but not wildly.</p></div><div><b>Misprints are big</b><p>A misprinted number is way off: often a third or three times the real one.</p></div><div><b>Score</b><p>1,000 points for each misprint you catch. Catches in a row multiply it, up to ×2 at five.</p></div></div>`;
+  <div class="tips"><div><b>Use today as a yardstick</b><p>Each number shows today's figure to compare.</p></div><div><b>Misprints are big</b><p>Often three times or a third of the real number.</p></div><div><b>Score</b><p>1,000 per catch. Streaks multiply it.</p></div></div>`;
   let r, res, cb, rounds;
   const MAX = ARCADE.comboMax(1000, N), CHEERS = ['Sharp eye!', 'Caught it.', 'Nothing gets past you.', 'Proofreader instincts.'];
   const evText = e => `${e[1]}`;

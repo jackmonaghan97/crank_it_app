@@ -11,7 +11,7 @@
 <meta property="og:description" content="Five free geography games built on real World Bank data. Guess the year, sort history, battle country cards and spot the fake fact. Daily puzzle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <script>
 /* Flags: phones, tablets, Macs and Firefox draw country flags themselves. Chrome and Edge on Windows don't, so only there
    does the page load the flag part of Noto Color Emoji (self-hosted, about 690 KB) as 'Crank Flags', and it starts the
@@ -59,19 +59,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
 /* landing */
-.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 .hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:60ch}
-.cabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.cab{grid-column:span 2;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:230px;position:relative;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .15s}
-.cab:nth-child(1),.cab:nth-child(2){grid-column:span 3}
+.cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cab{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:230px;position:relative;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .15s}
 .cab:hover{transform:translateY(-3px)}
 .cab svg{width:72px;height:72px}
-.cab h2{margin:4px 0 0;font:800 24px/1.1 Montserrat,sans-serif}
+.cab h2{margin:4px 0 0;font:800 24px/1.1 Unbounded,Montserrat,sans-serif}
 .cab p{margin:0;font-size:15px;opacity:.92;flex:1}
 .cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
 .cab .play span:last-child{background:#fff;color:var(--c);border-radius:999px;padding:6px 14px}
 .cab.dark{color:#14110f}.cab.dark .play span:last-child{background:#14110f;color:#fff}
-@media(max-width:700px){.cabs{grid-template-columns:minmax(0,1fr)}.cab,.cab:nth-child(1),.cab:nth-child(2){grid-column:auto;min-height:0}}
+@media(max-width:700px){.cabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones: compact rows, icon on the left, so all six games fit on about one screen */
+@media(max-width:560px){.cabs{grid-template-columns:minmax(0,1fr);gap:12px}.cab{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:3px;min-height:0;padding:14px 16px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}.cab>*{grid-column:2}.cab>svg{grid-column:1;grid-row:1/span 3;width:48px;height:48px;align-self:start}.cab h2{margin:0;font-size:20px}.cab p{font-size:14px}.cab .play{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(max-width:700px){.about{grid-template-columns:1fr}}
@@ -81,7 +82,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* shared game parts */
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
 .back{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 30%,var(--bg))}
@@ -90,7 +91,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 /* progress bar: one segment per round, filled as you go, the current one highlighted */
 .dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 28%,transparent)}
 .dots span.d{background:currentColor}.dots span.c{background:var(--tom)}
-.ctitle{font:800 clamp(28px,5vw,44px)/1.05 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
+.ctitle{font:800 clamp(28px,5vw,44px)/1.05 Unbounded,Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -103,12 +104,12 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--tom);color:#fff;font:700 18px Montserrat,sans-serif}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .msg{text-align:center;font-size:17px;margin:6px 0 0}
-.big{font:800 clamp(40px,8vw,64px)/1 Montserrat,sans-serif;color:var(--tom);text-align:center}
+.big{font:800 clamp(40px,8vw,64px)/1 Unbounded,Montserrat,sans-serif;color:var(--tom);text-align:center}
 .src{font-size:13px;color:#5d6078;margin:10px 0 0;text-align:center}
 .src a{color:#1d2bd8}
 .end{text-align:center}
-.end h2{font:800 clamp(26px,5vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0}
-.end .score{font:800 clamp(56px,10vw,88px)/1 Montserrat,sans-serif;color:#fff}
+.end h2{font:800 clamp(26px,5vw,38px)/1.1 Unbounded,Montserrat,sans-serif;margin:6px 0}
+.end .score{font:800 clamp(56px,10vw,88px)/1 Unbounded,Montserrat,sans-serif;color:#fff}
 .stage.dark .end .score{color:#14110f}
 .end table{width:100%;border-collapse:collapse;margin:14px 0;color:#14110f;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
 .end th,.end td{padding:9px 10px;border-bottom:1px solid #dfe2f2;text-align:left}
@@ -243,8 +244,9 @@ SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h
 SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges, catch fake facts and spot misprints.</p></section>
-  <div id="daily-card">${ARCADE.dailyCard('yearth','#daily')}</div>
-  <div class="cabs">${SC.GAMES.map(g=>{const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
+  <div class="cabs">${SC.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
+    if(g.id===ARCADE.DAILY.yearth.game)return ARCADE.dailyCab('yearth',{cls:'cab'+(g.dark?' dark':''),style:'--c:'+g.c,icon,free:'#'+g.id});
+    const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Numbers come from the World Bank. Other facts come from published reference lists, and every answer names its source.</p></div><div><b>Learn as you play</b><p>Each answer shows the real figure and a link to the source.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
   ARCADE.dailyMount(app);
 }

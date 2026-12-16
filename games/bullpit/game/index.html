@@ -11,7 +11,7 @@
 <meta property="og:description" content="Free stock market game on the 100 companies in the Nasdaq-100 index. Guess the stock chart, trade pairs, duel with company cards and spot the fake fact. Real SEC data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: trading-floor banter, quick and confident; every number is real and sourced
    IDEA: four arcade "desks" about the last six months of the Nasdaq-100 companies
@@ -43,18 +43,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
-.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 .hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:62ch}
 .cabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cab{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:18px;min-height:220px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 50%,#000);transition:transform .15s}
 .cab:first-child{grid-column:span 2}
 .cab:hover{transform:translateY(-3px)}
 .cab svg{width:72px;height:72px}
-.cab h2{margin:4px 0 0;font:800 24px/1.1 Montserrat,sans-serif}
+.cab h2{margin:4px 0 0;font:800 24px/1.1 Unbounded,Montserrat,sans-serif}
 .cab p{margin:0;font-size:15px;opacity:.94;flex:1}
 .cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
 .cab .play span:last-child{background:#fff;color:#0a0f1e;border-radius:999px;padding:6px 14px}
 @media(max-width:700px){.cabs{grid-template-columns:minmax(0,1fr)}.cab:first-child{grid-column:auto}.cab{min-height:0}}
+/* phones: compact rows, icon on the left */
+@media(max-width:560px){.cabs{gap:12px}.cab{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:3px;padding:14px 16px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 50%,#000)}.cab>*{grid-column:2}.cab>svg{grid-column:1;grid-row:1/span 3;width:48px;height:48px;align-self:start}.cab h2{margin:0;font-size:20px}.cab p{font-size:14px}.cab .play{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(max-width:700px){.about{grid-template-columns:1fr}}
@@ -63,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .about p,.tips p{margin:0;font-size:15px;color:var(--muted)}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
+.ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
 .back{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .lead{margin:0 0 16px;color:var(--muted);max-width:64ch}
 .stage{background:var(--c);color:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 35%,var(--bg))}
@@ -72,7 +74,7 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .dots{display:flex;gap:4px;flex:1 1 160px;max-width:340px}.dots span{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.3)}
 .dots span.d{background:#fff}.dots span.c{background:var(--gold)}
 .gfall{display:inline-block;margin:4px 0 0;padding:5px 12px;border-radius:999px;background:#ff5a5f;color:#0a0f1e;font:800 14px/1.3 Montserrat,sans-serif}
-.ctitle{font:800 clamp(24px,4.4vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
+.ctitle{font:800 clamp(24px,4.4vw,38px)/1.1 Unbounded,Montserrat,sans-serif;margin:6px 0 14px;text-wrap:balance}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}.card.back{min-height:120px}}
@@ -89,7 +91,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 .size{display:flex;gap:8px;margin-top:10px}.size button{flex:1;min-height:50px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 17px Montserrat,sans-serif}
 .size button.on{background:#fff;color:#0a0f1e;border-color:#fff}
 .msg{text-align:center;font-size:17px;margin:8px 0 0}
-.big{font:800 clamp(36px,7vw,56px)/1 Montserrat,sans-serif;text-align:center}
+.big{font:800 clamp(36px,7vw,56px)/1 Unbounded,Montserrat,sans-serif;text-align:center}
 .src{font-size:13px;color:#5d6788;margin:10px 0 0;text-align:center}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
@@ -103,8 +105,8 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 .chart{width:100%;height:auto;display:block;background:#0a0f1e;border-radius:14px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .end{text-align:center}
-.end h2{font:800 clamp(26px,5vw,38px)/1.1 Montserrat,sans-serif;margin:6px 0}
-.end .score{font:800 clamp(52px,10vw,84px)/1 Montserrat,sans-serif}
+.end h2{font:800 clamp(26px,5vw,38px)/1.1 Unbounded,Montserrat,sans-serif;margin:6px 0}
+.end .score{font:800 clamp(52px,10vw,84px)/1 Unbounded,Montserrat,sans-serif}
 .end table{width:100%;border-collapse:collapse;margin:14px 0;color:#0a0f1e;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
 .end th,.end td{padding:9px 10px;border-bottom:1px solid #e4e8f4;text-align:left;overflow-wrap:anywhere}.end .n{text-align:right;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -128,7 +130,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 .stamp{position:absolute;right:10px;top:10px;font:800 13px Montserrat,sans-serif;padding:3px 8px;border:2px solid;border-radius:6px;transform:rotate(-8deg)}
 .fact.no .stamp{color:var(--dn)}.fact.ok .stamp{color:#0c8a5f}
 .streak{display:inline-block;background:#ffc629;color:#0a0f1e;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
-.cheer{font:800 clamp(22px,4vw,30px)/1.1 Montserrat,sans-serif;text-align:center;margin:12px 0 4px}
+.cheer{font:800 clamp(22px,4vw,30px)/1.1 Unbounded,Montserrat,sans-serif;text-align:center;margin:12px 0 4px}
 @media(prefers-reduced-motion:no-preference){.cheer.yay{animation:yay .5s ease-out}@keyframes yay{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}}
 </style>
 </head>
@@ -230,8 +232,9 @@ BP.MACRO=[['20220224','Russia invades Ukraine'],['20221130','ChatGPT launches, k
 BP.macroFor=dates=>{const out=[],gap=Math.max(3,Math.round(dates.length/30));BP.MACRO.forEach(([d,t])=>{const i=dates.findIndex(g=>g>=d);if(i>0&&d>=dates[0]&&(!out.length||i-out[out.length-1].i>=gap))out.push({i,t})});return out};
 function landing(app){
   app.innerHTML=`<section class="hero"><h1>Six months of the stock market in three quick games</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade and tell two stocks apart on the ghost chart.</p></section>
-  <div id="daily-card">${ARCADE.dailyCard('stockjock','#daily')}</div>
-  <div class="cabs">${BP.GAMES.map(g=>{const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}"><svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg><h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Stock Jock',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Stock Jock',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
+  <div class="cabs">${BP.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
+    if(g.id===ARCADE.DAILY.stockjock.game)return ARCADE.dailyCab('stockjock',{cls:'cab',style:'--c:'+g.c,icon,free:'#'+g.id});
+    const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Stock Jock',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Stock Jock',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
   <div class="about"><div><b>Real data only</b><p>Every number comes from public SEC data. Window: ${BP.WIN}.</p></div><div><b>The Nasdaq-100</b><p>All 100 current members, including foreign names like ASML and Arm. Market caps are worked out from SEC data.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
   ARCADE.dailyMount(app);
 }

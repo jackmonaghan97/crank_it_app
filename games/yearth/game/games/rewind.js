@@ -16,10 +16,10 @@ SC.rewindYesterday = () => {
 };
 SC.G.rewind = function (app, opt) {
   const N = 5, today = ARCADE.day().n, Y0 = SC.REWIND_MIN, Y1 = SC.REWIND_MAX, $ = id => app.querySelector('#' + id);
-  app.innerHTML = SC.head('rewind', 'One real country, one moment in time, six official statistics. Slide the dial to the year you think it is. Closer guesses earn more points.') + `
+  app.innerHTML = SC.head('rewind', 'Six real stats from one country. Slide to the year they are from.') + `
   <div class="row" style="justify-content:flex-start;margin:0 0 12px"><button class="btn" id="tD" style="background:var(--soft);color:var(--ink)">Daily puzzle</button><button class="btn" id="tP" style="background:var(--soft);color:var(--ink)">Practice</button></div>
   <section class="stage" style="--c:#1d2bd8" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Read the readouts</b><p>Babies per woman, infant deaths and internet use change fast over the decades. They're your best clues.</p></div><div><b>Mind the dollars</b><p>Income is in US dollars of that year, so inflation is a clue too.</p></div><div><b>Score</b><p>1,000 points for the exact year, 40 off for every year you're out, plus a 100-point bonus question about the country. Within 5 years keeps your combo going: up to ×2 points at five in a row.</p></div></div>`;
+  <div class="tips"><div><b>Read the readouts</b><p>Babies per woman, infant deaths and internet use are the best clues.</p></div><div><b>Mind the dollars</b><p>Income is in dollars of that year, so inflation helps.</p></div><div><b>Score</b><p>1,000 for the exact year, 40 less per year off. Streaks multiply it.</p></div></div>`;
   let mode, set, r, res, cb;
   const HIT = 5, MAX = ARCADE.comboMax(1000, N) + 100 * N;  /* within 5 years counts as a hit for the combo */
   const sq = x => x.diff <= 2 ? '🟩' : x.diff <= 7 ? '🟨' : x.diff <= 15 ? '🟧' : '🟥';

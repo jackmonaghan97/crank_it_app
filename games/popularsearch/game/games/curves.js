@@ -2,7 +2,7 @@
 window.PS = window.PS || {}; PS.G = PS.G || {};
 PS.G.curves = function (app) {
   const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#ff5a36', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
-  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Four interest-over-time curves, ${PS.esc(PS.span())}, all on the same scale: 100 is the busiest month of any of the four. Tap a term, then tap the curve it drew. Look for the giveaways: a pandemic spike, a viral month, a holiday that comes back every year. ${PER} points per correct match, and perfect rounds in a row multiply them, up to ×2 at five.</p><section id="body" aria-live="polite"></section>`;
+  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Match each term to its search-interest curve.</p><section id="body" aria-live="polite"></section>`;
 
   /* Every round is four terms from one export, so all four curves share the export's scale. Exports have four or five
      terms; from a five-term one, each round draws four. Flat, no-data terms (and SKIP) can't be picked. The four are

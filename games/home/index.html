@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Crank it!","alternateName":"Crank it games","url":"https://crankit-game.com/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quick, curious, a little cheeky; every game runs on real, sourced facts
    IDEA: a row of quiz-show boards, one per game, each waiting to be played
@@ -41,32 +41,42 @@ header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
 header nav a:hover{background:rgb(255 255 255/.16)}
+.dpill,.menu{display:none;align-items:center;gap:6px;min-height:40px;border-radius:999px;font:800 14px Montserrat,sans-serif;padding:0 14px;text-decoration:none;flex:none}
+.dpill{margin-left:auto;background:#fff;color:#c63a1c}
+.menu{border:0;cursor:pointer;background:rgb(0 0 0/.16);color:#fff}.menu svg{width:16px;height:16px}
 .hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(28px,4vw,56px);text-align:center}
-.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;text-wrap:balance}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;text-wrap:balance}
 .hero h1 span{display:block}
 @media(max-width:600px){.hero h1{max-width:18ch}.hero h1 span{display:inline}}
 .hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
-.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:1080px;margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
-.board{flex:1;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14110f;position:relative;padding-bottom:12px}
-.board:focus{outline:none}
+.boards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:calc(var(--n,4)*295px);margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
+.board{flex:1;display:flex;flex-direction:column;align-items:center;color:#14110f;position:relative;padding-bottom:12px}
 .board .unit{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.board:hover .unit,.board:focus-visible .unit{transform:translateY(-8px)}
-.board:focus-visible .sign{outline:3px solid #fff;outline-offset:4px}
+.board:hover .unit,.board:focus-within .unit{transform:translateY(-8px)}
+.panel .go:focus-visible{outline:3px solid #14110f;outline-offset:3px}
 .sign{width:100%;flex:1;display:flex;background:var(--body);border-radius:18px;padding:14px;box-shadow:inset 0 22px 0 rgb(255 255 255/.22),0 6px 0 rgb(0 0 0/.16)}
 .panel{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border-radius:12px;padding:20px 20px 18px;box-shadow:inset 0 0 0 3px #14110f}
 .panel .em{font-size:40px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
-.panel h2{font:800 23px/1.15 Montserrat,sans-serif;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
+.panel h2{font:800 23px/1.15 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
 .panel p{margin:0 0 14px;font-size:16px;line-height:1.4;color:#4a4d63}
-.panel .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:#fff;font:700 16px Montserrat,sans-serif;box-shadow:0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
-.board:hover .go{filter:brightness(1.08)}
+.panel .dtt{font:800 19px/1.15 Montserrat,sans-serif;margin-top:4px}
+.panel .dnote{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:600;margin:-8px 0 14px}.panel .dnote:empty{display:none}
+.panel .tm{font-variant-numeric:tabular-nums}
+.panel .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink,#fff);font:700 16px Montserrat,sans-serif;box-shadow:0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
+.panel .go{text-decoration:none}.panel .go:hover{filter:brightness(1.08)}
+.panel .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}.panel .btns .go{margin:0;flex:1 1 auto;justify-content:center}
+.panel .go.free{background:#fff;color:var(--accent,var(--btn));box-shadow:inset 0 0 0 2px var(--accent,var(--btn)),0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .board .post{width:10px;height:34px;background:#14110f;flex:none}
 .board .foot{width:88px;height:10px;border-radius:3px;background:#14110f;flex:none}
 .board::after{content:"";position:absolute;bottom:0;left:50%;width:min(256px,90%);height:22px;transform:translateX(-50%);border-radius:50%;background:#000;opacity:.18;z-index:-1}
-.boards li{display:flex;position:relative;z-index:0}
+.boards li{display:flex;flex-direction:column;align-items:center;position:relative;z-index:0}
+.boards .board{width:100%}
+.clock{margin:14px auto 0}.clock .tm{font-variant-numeric:tabular-nums}
 .board.soon{cursor:default}.board.soon .panel{background:repeating-linear-gradient(135deg,#f4f4f8 0 14px,#fff 14px 28px);color:#5d6078}
-@media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}.panel .em{grid-row:span 2;font-size:36px}.panel h2{margin:0;font-size:21px}.panel p{margin:0;font-size:15px}.panel .go{grid-column:1/-1;margin-top:10px;justify-self:start}.board .post{height:16px}.sign{padding:10px}}
+@media(max-width:1100px) and (min-width:761px){.boards{display:flex;flex-wrap:wrap;justify-content:center;max-width:820px}.boards>li{flex:0 1 calc(50% - 14px)}}
+@media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}.panel .em{grid-row:span 2;font-size:36px}.panel h2{margin:0;font-size:21px}.panel>:not(.em){grid-column:2}.panel p{margin:0;font-size:15px}.panel .dnote{margin:2px 0 0}.panel .go{grid-column:1/-1;margin-top:10px;justify-self:start}.board .post{height:16px}.sign{padding:10px}.boards .alt{margin-top:-4px}}
 @media(prefers-reduced-motion:reduce){.board .unit{transition:none}}
-.sec h2{font:800 clamp(28px,4vw,40px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sec h2{font:800 clamp(28px,4vw,40px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
 .about{background:var(--soft)}.about .in{max-width:720px}.about h2{margin-bottom:14px}.about p{margin:0 0 12px;font-size:17px}.about .more{font-weight:700;margin:18px 0 0}
 .fb .in{max-width:720px}
 .fb form{display:grid;gap:14px}.fb .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -84,81 +94,65 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
 .list .go{font-weight:700;font-size:15px;white-space:nowrap}
 @media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
-.daily{max-width:1180px;margin:clamp(22px,3vw,34px) auto 0;text-align:left}
-.daily h2{font:800 clamp(24px,3.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-align:center}
-.daily>p{margin:6px auto 16px;text-align:center}
-.daily .tm{font-variant-numeric:tabular-nums}
-.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.dgrid .dy{margin:0;flex-direction:column;align-items:stretch}
-.dgrid .dy .dt{flex:1 1 auto}
-.dgrid .dy .dg{text-align:center}
-.dgrid .dy.done{background:#fff;color:#14110f}
-@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid .dy{flex-direction:row;align-items:center}.dgrid .dy .dt{flex:1 1 220px}}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
+h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.src{margin:0 0 10px;padding-left:20px}ul.src li{margin:4px 0}
 .sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
-.tile{background:var(--tile);display:grid;place-items:center;min-height:170px;padding:26px}
-.tile svg{height:52px;width:auto;max-width:100%}.tile svg.two{height:96px}
-.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.body h3{font:800 22px/1.1 Montserrat,sans-serif;margin:0}
-.tag{margin:0;font:700 19px/1.3 Montserrat,sans-serif;color:var(--ink);text-wrap:balance}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.chips li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;background:var(--soft);border-radius:999px;padding:4px 10px 4px 4px}
-.chips svg{width:22px;height:22px;border-radius:6px;padding:3px;flex:none}
-.facts{font-size:14px;color:var(--muted);margin:0}
 .play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 16px Montserrat,sans-serif;text-decoration:none;align-self:flex-start;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
-.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.acts .play{margin-top:0}.acts .more{font-weight:600;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
 .play:hover{filter:brightness(1.08)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
-.soon .tile{background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--bg) 14px 28px)}
-.pill{align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;border:2px dashed var(--line);color:var(--muted);border-radius:999px;padding:10px 18px}
-.trophies .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.trophies .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.trophies .tgrid[hidden]{display:none}
 .tstat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .tstat b{font:800 20px/1.2 Montserrat,sans-serif}
 .tstat .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
 .tstat .bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
 .tstat .bar i{display:block;height:100%;background:#ffc629;border-radius:5px}
 .tstat small{font-size:14px;color:var(--muted)}
-.trophies .bh{font:800 22px/1.2 Montserrat,sans-serif;margin:26px 0 10px}.trophies .bh span{font-size:16px;color:var(--muted);font-weight:600}
+.trophies .bh{font:800 22px/1.2 Unbounded,Montserrat,sans-serif;margin:26px 0 10px}.trophies .bh span{font-size:16px;color:var(--muted);font-weight:600}
 .badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bnext{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bnext li{display:grid;gap:6px;align-content:start;background:var(--c);color:#fff;border-radius:18px;padding:16px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.bnext i{font-style:normal;font-size:34px;line-height:1;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.bnext b{font:800 19px/1.2 Montserrat,sans-serif}.bnext span{font-size:15px;line-height:1.4}
+@media(max-width:760px){.bnext{grid-template-columns:1fr}.bnext li{grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center}.bnext i{grid-row:span 2}}
+.ball{margin-top:18px}.ball summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;list-style:none}
+.ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.ball[open] summary{margin-bottom:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
 .badges li.on{border-color:#ffc629;background:color-mix(in srgb,#ffc629 12%,transparent)}
 .badges li i{font-style:normal;font-size:30px;flex:none;width:40px;text-align:center;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .badges li:not(.on) i{filter:grayscale(1);opacity:.35}
 .badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
 .list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
-@media(max-width:900px){.trophies .tgrid{grid-template-columns:1fr}}
+@media(max-width:1100px){.trophies .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.trophies .tgrid{grid-template-columns:1fr}}
 footer{background:var(--hall);color:var(--hallink);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer .brand{font-size:22px}
 footer p{margin:0;color:rgb(255 255 255/.9)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}header .in{flex-wrap:nowrap}header nav{flex-wrap:nowrap;overflow-x:auto;gap:0}header{padding:8px 12px}header nav a{padding:10px 7px;font-size:13.5px;flex:none}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}}
+/* phones: Daily stays as a button, the other links fold into the Menu drawer */
+@media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
+ .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
+ header.open nav{display:grid}header nav a[href="#daily"]{display:none}header nav a{padding:12px 10px;font-size:16px}}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){header.open nav{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
 <header><div class="in">
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
-  <nav aria-label="Sections"><a href="#daily">Daily</a><a href="#games">Play</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <a class="dpill" href="#daily">Daily</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="secnav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+  <nav aria-label="Sections" id="secnav"><a href="#daily">Daily</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
   <h1><span>Think you know stuff?</span> <span>Prove it.</span></h1>
-  <p>Three quick games built on real facts. Three minutes a round, then flex your score.</p>
-  <ul class="boards" id="hall" aria-label="Our games"></ul>
-  <div class="daily" id="daily" hidden>
-    <h2>Today's daily puzzles</h2>
-    <p>The same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
-    <div class="dgrid" id="dgrid"></div>
-  </div>
+  <p>Three quick games built on real facts, with a new puzzle in each one every day. About three minutes each.</p>
+  <ul class="boards" id="daily" aria-label="Today's puzzles in our games"></ul>
+  <p class="clock" id="clock" hidden>Same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
   <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
 </section>
-
-<section class="band sec" id="games"><div class="in">
-  <h2 style="margin-bottom:22px">Pick your game</h2>
-  <div class="grid" id="cards"></div>
-</div></section>
 
 <section class="band sec all" id="all"><div class="in">
   <h2>Games</h2>
@@ -168,10 +162,11 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 
 <section class="band sec trophies" id="badges" hidden><div class="in">
   <h2>Your trophy shelf</h2>
-  <p class="lede">Stars, streaks and badges you've earned. They're saved in this browser only, so nobody else sees them.</p>
+  <p class="lede" id="tsum">Stars, streaks and badges you've earned. They're saved in this browser only, so nobody else sees them.</p>
   <div class="tgrid" id="tstats"></div>
-  <h3 class="bh">Badges <span id="bcount"></span></h3>
-  <ul class="badges" id="blist"></ul>
+  <h3 class="bh" id="bnexth">Next to earn</h3>
+  <ul class="bnext" id="bnext" aria-labelledby="bnexth"></ul>
+  <details class="ball"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
@@ -180,6 +175,13 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
   <h2>About us</h2>
   <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
   <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
+  <h3 class="src">Where our data comes from</h3>
+  <ul class="src">
+   <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
+   <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
+   <li><b>Popularity Contest:</b> Data source: Google Trends.</li>
+  </ul>
+  <p>Every source and licence is listed on our <a href="/credits/">Credits</a> page.</p>
   <p class="more">More games are on the way. Keep an eye out. <a href="/about/">More about us</a>.</p>
 </div></section>
 
@@ -222,13 +224,11 @@ const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="n
 
 const GAMES=[
  {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',emoji:'🔎',blurb:'What did the world search the most?',
-  screen:'#14110f',body:'#ffc629',btn:'#2f49ff',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
-  facts:'Monthly search interest since 2004. Data source: Google Trends.',
+  screen:'#14110f',body:'#ffc629',btn:'#ffc629',btnInk:'#14110f',accent:'#8a6100',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
  {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
-  facts:'Countries, years and history from World Bank data',
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
    ['Era Stack','#0f7f6f','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
    ['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
@@ -237,10 +237,9 @@ const GAMES=[
    ['Misprint','#c2185b','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>']]},
  {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Prove you know the stock market',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
-  facts:'The 100 Nasdaq-100 companies, from free SEC filings, refreshed nightly',
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]}
+   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]},
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -252,30 +251,31 @@ const BANG='<svg class="bang" viewBox="0 0 10 30" aria-hidden="true"><path d="M1
 const wordmark=STUDIO.split(' ').map(w=>/k$/i.test(w)?esc(w.slice(0,-1))+K_GLYPH:esc(w)).join('<span class="sp"></span>');
 document.querySelectorAll('.word').forEach(e=>{e.innerHTML=wordmark+BANG;e.parentNode.setAttribute('aria-label',STUDIO+'!'+(e.closest('footer')?', back to top':', home'))});
 
-/* Two-word names stack on two lines so the logo stays big. */
-const lines=n=>n.includes(' ')?n.split(' '):[n];
-const logo=g=>{const L=lines(g.name);if(L.length<2)return `<svg viewBox="0 0 ${Math.max(150,Math.round(44+g.name.length*17.5))} 34" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,2)">${g.mark}</g><text x="38" y="28" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}">${esc(g.name)}</text></svg>`;
-  const w=Math.round(44+Math.max(...L.map(l=>l.length))*17.5);
-  return `<svg class="two" viewBox="0 0 ${w} 62" role="img" aria-label="${esc(g.name)} logo"><g transform="translate(0,16)">${g.mark}</g><text font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="${g.word}"><tspan x="38" y="26">${esc(L[0])}</tspan><tspan x="38" y="56">${esc(L.slice(1).join(' '))}</tspan></text></svg>`};
-
-/* Game boards: a sign on a post per game, in the game's colour, holding a white panel with its emoji, name, one line and Play now.
+/* Game boards: a sign on a post per game, in the game's colour, holding a white panel with the game's emoji and name,
+   today's daily puzzle (shared/daily.js) and two buttons: today's puzzle, and Free play (the game's page, every mini-game).
+   Without daily.js (e.g. an artifact copy) a board shows the game's one line and Play now.
    Every panel uses the same type sizes, so a long name wraps instead of shrinking. The sign lifts on hover or focus. */
+const DAILY=window.ARCADE&&ARCADE.dailyInfo?ARCADE:null;
 const board=g=>{
-  const panel=`<span class="unit"><span class="sign"><span class="panel"><span class="em" aria-hidden="true">${g.soon?'❔':g.emoji}</span><h2>${g.soon?'Coming soon':esc(g.name)}</h2><p>${g.soon?'A new game is in the works':esc(g.blurb)}</p>${g.soon?'':'<span class="go">Play now</span>'}</span></span><span class="post"></span><span class="foot"></span></span>`;
-  return `<li>${g.soon?`<div class="board soon" style="--body:#c9cbe0" aria-hidden="true">${panel}</div>`:`<a class="board" href="${esc(g.url)}" target="_blank" rel="noopener" style="--body:${esc(g.body)};--btn:${esc(g.btn)}">${panel}</a>`}</li>`;
+  if(g.soon)return `<li><div class="board soon" style="--body:#c9cbe0" aria-hidden="true"><span class="unit"><span class="sign"><span class="panel"><span class="em">❔</span><h2>Coming soon</h2><p>A new game is in the works</p></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
+  const t=DAILY&&g.daily?DAILY.dailyInfo(g.daily):null,d=t&&DAILY.DAILY[g.daily];
+  const go=(href,cls,txt,label)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${label?` aria-label="${esc(label)}"`:''}>${txt}</a>`;
+  const inner=t?`<span class="dtt">${esc(d.title)}${t.done&&t.grid?' '+esc(t.grid):''}</span><p>${esc(d.d)}</p><span class="dnote">${t.note}</span><span class="btns">${go(g.url+'#daily','go',t.cta,`${g.name}: ${t.cta}, ${d.title}`)}${go(g.url,'go free','Free play',`${g.name}: free play, any mini-game`)}</span>`
+    :`<p>${esc(g.blurb)}</p><span class="btns">${go(g.url,'go','Play now')}</span>`;
+  return `<li><div class="board" style="--body:${esc(g.body)};--btn:${esc(g.btn)}${g.btnInk?';--btn-ink:'+esc(g.btnInk):''}${g.accent?';--accent:'+esc(g.accent):''}"><span class="unit"><span class="sign"><span class="panel"><span class="em" aria-hidden="true">${g.emoji}</span><h2>${esc(g.name)}</h2>${inner}</span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
 };
-document.getElementById('hall').innerHTML=GAMES.map(board).join('');
+const hall=document.getElementById('daily');hall.innerHTML=GAMES.map(board).join('');
+/* one column per game on wide screens; tablets wrap two to a row, centring an odd one out */
+hall.style.setProperty('--n',GAMES.length);
+if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);DAILY.dailyMount(document.getElementById('daily'));}
 
-document.getElementById('cards').innerHTML=GAMES.map(g=>`
- <article class="card${g.soon?' soon':''}">
-  <div class="tile" style="--tile:${esc(g.tile||'')}">${g.soon?`<svg viewBox="0 0 170 34" role="img" aria-label="Logo still to come"><g transform="translate(0,2)">${g.mark}</g><text x="38" y="24" font-family="Montserrat,sans-serif" font-weight="800" font-size="17" fill="#8a8fb0">Coming soon</text></svg>`:logo(g)}</div>
-  <div class="body">
-   <h3 class="tag">${esc(g.tagline)}</h3>
-   ${g.modes.length?`<ul class="chips" aria-label="${g.modes.length} mini-games">${g.modes.map(m=>`<li><svg viewBox="0 0 72 72" style="background:${esc(m[1])}" aria-hidden="true">${m[2]}</svg>${esc(m[0])}</li>`).join('')}</ul>`:''}
-   <p class="facts">${esc(g.facts)}</p>
-   ${g.soon?'<span class="pill">In the works</span>':`<span class="acts"><a class="play" style="--btn:${esc(g.btn)}" href="${esc(g.url)}${g.daily?'#daily':''}" target="_blank" rel="noopener" aria-label="Play today's ${esc(g.name)} puzzle">${g.daily?"Play today's puzzle":'Play'}</a><a class="more" href="${esc(g.url)}" target="_blank" rel="noopener">All ${g.modes.length} games</a></span>`}
-  </div>
- </article>`).join('');
+/* Phones: Daily stays in the header as a button and the other links open from Menu */
+{const hd=document.querySelector('header'),mb=hd.querySelector('.menu');
+  const shut=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+  mb.addEventListener('click',()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))});
+  hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){shut();mb.focus()}});}
+
 /* All games list. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
@@ -286,11 +286,6 @@ const ranked=Object.keys(PLAYS).length>0;
 if(ranked){all.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0));document.getElementById('allnote').textContent='Most played first. The order updates every night at midnight.'}
 document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><span class="n">${ranked?i+1:""}</span><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span><b>${esc(m.n)}</b><small>${esc(m.g)}</small></span><span class="go">Play</span></a></li>`).join('');
 
-/* Today's daily puzzles (shared/daily.js, copied to /daily.js by the build): one tap straight into each game's #daily */
-if(window.ARCADE&&ARCADE.dailyCard){const dg=document.getElementById('dgrid');
-  dg.innerHTML=GAMES.filter(g=>g.daily).map(g=>ARCADE.dailyCard(g.daily,g.url+'#daily')).join('');
-  document.getElementById('daily').hidden=false;ARCADE.dailyMount(document.getElementById('daily'));}
-
 /* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.
    Only the live site shares one browser storage between the home page and the games, so only it fills this in. */
 if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
@@ -299,8 +294,17 @@ if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
     return `<div class="tstat"><b>${esc(g.name)}</b><div class="row"><span>⭐ ${s.stars} of ${s.max} stars</span><span>${s.played} of ${A.GAME_COUNT[g.name]||0} played</span></div>
     <div class="bar" role="img" aria-label="${s.stars} of ${s.max} stars"><i style="width:${s.max?Math.round(100*s.stars/s.max):0}%"></i></div>
     <small>${k.count?`🔥 ${k.count}-day daily streak`:'No daily streak yet'}${k.best>k.count?` · best ${k.best}`:''}${k.frz?` · 🧊 ${k.frz} freeze${k.frz>1?'s':''}`:''}</small></div>`}).join('');
-  document.getElementById('bcount').textContent=`${A.BADGES.filter(b=>got[b.id]).length} of ${A.BADGES.length}`;
-  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}"><i aria-hidden="true">${b.i}</i><span><b>${esc(b.t)}${got[b.id]?'':' <span style="display:inline;font-weight:600">· locked</span>'}</b><span>${esc(b.d)}</span></span></li>`).join('');
+  /* a summary line; the per-game panels only once something has been played; the next three badges to earn in colour;
+     every badge folded into "See all" */
+  const earned=A.BADGES.filter(b=>got[b.id]).length,stats=GAMES.filter(g=>!g.soon&&g.daily).map(g=>({s:A.stars.brand(g.name),k:A.daily.streak(g.daily)}));
+  const stars=stats.reduce((n,x)=>n+x.s.stars,0),played=stats.some(x=>x.s.played||x.k.count||x.k.best);
+  document.getElementById('tsum').textContent=`${earned} of ${A.BADGES.length} badges and ${stars} star${stars===1?'':'s'} so far. They're saved in this browser only, so nobody else sees them.`;
+  document.getElementById('tstats').hidden=!played;
+  const next=A.BADGES.filter(b=>!got[b.id]).slice(0,3),NC=['#1d2bd8','#e8452c','#0c8a5f'];
+  document.getElementById('bnext').innerHTML=next.map((b,i)=>`<li style="--c:${NC[i]}"><i aria-hidden="true">${b.i}</i><b>${esc(b.t)}</b><span>${esc(b.d)}</span></li>`).join('');
+  document.getElementById('bnexth').textContent=next.length?'Next to earn':'Every badge earned. Nice.';
+  document.getElementById('bsum').textContent=`See all ${A.BADGES.length} badges`;
+  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}"><i aria-hidden="true">${b.i}</i><span><b>${esc(b.t)}<span class="vh">${got[b.id]?', earned':', not earned yet'}</span></b><span>${esc(b.d)}</span></span></li>`).join('');
   sh.hidden=false;
   /* mini stars on the All games list */
   document.querySelectorAll('#list li').forEach((li,i)=>{const m=all[i],id=MODE_IDS[m.n],n=id?A.stars.get(m.g,id):null;if(n!==null)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});

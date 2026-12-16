@@ -11,9 +11,9 @@ BP.G.pair = function (app) {
     return a && b ? { px, mv: (b / a - 1) * 100, dates: LG.slice(LAST - PER[k].w) } : null;
   };
   const usd = v => (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
-  app.innerHTML = BP.head('pair', `Two Nasdaq-100 names and a holding period, from six months up to five years. Go <b>long</b> one and <b>short</b> the other, $${LEG.toLocaleString('en-US')} on each side. Your profit is the real gap between their moves over that period.`) + `
+  app.innerHTML = BP.head('pair', `Go <b>long</b> the stock you think did better. You win the gap between them.`) + `
   <section class="stage" style="--c:#0c8a5f" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Relative, not absolute</b><p>Both can fall. You only need your long to beat your short.</p></div><div><b>Clues on the card</b><p>Size, growth and margins hint at who the market loved. Over several years, big themes like the AI boom matter more than any one quarter.</p></div><div><b>Score</b><p>Your book is the total profit across ${N} trades. Winning trades in a row multiply your profit, up to ×2 at five. The best possible book is shown at the end.</p></div></div>`;
+  <div class="tips"><div><b>Relative, not absolute</b><p>Both can fall. Your long just has to beat your short.</p></div><div><b>Clues on the card</b><p>Over years, big themes like the AI boom matter most.</p></div><div><b>Score</b><p>Total profit over ${N} trades. Streaks multiply it.</p></div></div>`;
   let pairs, t, book, best, log, cb;
   function pick() {
     const kinds = BP.shuffle(['6m', '1y', '2y', BP.shuffle(['3y', '5y'])[0], BP.shuffle(['1y', '3y', '5y'])[0]]), out = [], used = new Set();

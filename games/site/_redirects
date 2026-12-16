@@ -1,6 +1,8 @@
 # Shelved games: send their old URLs to the home page (302, so we can bring them back later).
 /versed /  302
 /versed/* /  302
+/haystack /  302
+/haystack/* /  302
 # Popularity Contest (formerly Search Party) lives at /popularity-contest/. Its old URLs /search/ and /search-party/ redirect there permanently.
 /search /popularity-contest/ 301
 /search/* /popularity-contest/:splat 301

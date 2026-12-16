@@ -23,9 +23,9 @@ SC.G.impostor = function (app) {
   const unit = k => TXT.includes(k) ? '' : SC.IND[k].u;
   const real = (d, k) => TXT.includes(k) ? SC.factText(d.i, k) : SC.IND[k].fmt(d[k]);
   const source = k => TXT.includes(k) ? SC.FK[k].src : `World Bank WDI, ${SC.IND[k].code}, ${SC.SNAP_YEAR}`;
-  app.innerHTML = SC.head('impostor', 'Four facts about one country: numbers, flag, language, driving side, independence. Three are true. One was made up by the game. Tap the fake.') + `
+  app.innerHTML = SC.head('impostor', 'Four facts about a country. One is fake. Tap it.') + `
   <section class="stage" style="--c:#6b3fd6" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Look for the misfit</b><p>Rich countries usually have low infant deaths and high internet use. A fact that breaks the pattern is suspicious.</p></div><div><b>The fakes are honest fakes</b><p>The game makes each one up on the spot and always shows you the truth afterwards.</p></div><div><b>Score</b><p>1,000 points for catching the impostor. You get one tap. Catches in a row multiply your points, up to ×2 at five.</p></div></div>`;
+  <div class="tips"><div><b>Look for the misfit</b><p>Rich countries have low infant deaths and high internet use.</p></div><div><b>Honest fakes</b><p>You see the truth after every round.</p></div><div><b>Score</b><p>1,000 per catch. Streaks multiply it.</p></div></div>`;
   let set, r, res, cb;
   function start() { set = SC.shuffle(SC.SNAP).slice(0, N); r = 0; res = []; cb = ARCADE.combo(); round(); }
   function round() {

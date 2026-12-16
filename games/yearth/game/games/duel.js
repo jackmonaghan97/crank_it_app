@@ -20,9 +20,9 @@ SC.G.duel = function (app) {
   };
   const lowerWins = k => !SC.IND[k].hi;
   const srcOf = k => SC.IND[k].src ? `${SC.IND[k].src}, ${SC.IND[k].y}` : `World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2' : SC.IND[k].code}, ${SC.SNAP_YEAR}`;
-  app.innerHTML = SC.head('duel', `You and the computer each get ${N} country cards. Every round your card shows five statistics, a different mix each time. Pick one, and the better number wins the round. Higher wins, except <b>infant deaths</b>, where lower wins.`) + `
+  app.innerHTML = SC.head('duel', `Pick a stat from your card. Higher wins, except <b>infant deaths</b>.`) + `
   <section class="stage" style="--c:#e8452c" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Know your card</b><p>A small rich country beats giants on income, but loses on population and area.</p></div><div><b>You always pick</b><p>You choose the stat every round, so play the one where your card is strongest compared with the whole deck.</p></div><div><b>Score</b><p>125 points per round won, ${N} rounds. Rounds won in a row multiply your points, up to ×2 at five. Ties score nothing and keep your combo.</p></div></div>`;
+  <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>125 per round won. Streaks multiply it.</p></div></div>`;
   let you, cpu, t, won, lost, log, cb, total, keys;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
   function start() { const s = SC.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; won = 0; lost = 0; log = []; cb = ARCADE.combo(); total = 0;
@@ -40,7 +40,7 @@ SC.G.duel = function (app) {
         const st = `display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;min-height:44px;padding:6px 10px;margin-top:4px;border-radius:10px;text-align:left;border:0;background:${hl ? (o.res === 'win' ? '#dff5e8' : o.res === 'lose' ? '#eceef5' : '#fff1c2') : '#f6f6f8'}`;
         return o.click ? `<button data-k="${k}" style="${st};cursor:pointer;color:#14110f">${inner}</button>` : `<div style="${st}">${inner}</div>`;
       }).join('')}
-      <div style="margin-top:8px;font-size:13px;color:#5d6078;line-height:1.4">Drives on the ${SC.FACT[d.i].d === 'L' ? 'left' : 'right'} · ${SC.esc(SC.FACT[d.i].l)}</div></div>`;
+      <div style="margin-top:8px;font-size:13px;color:#5d6078;line-height:1.4">Official language: ${SC.esc(SC.FACT[d.i].l)}</div></div>`;
   }
   function frame(left, right, below, title) {
     $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><span class="dots">${SC.dots(N, t)}</span><span>You ${won} · Computer ${lost}${cb.tag()}</span></div>

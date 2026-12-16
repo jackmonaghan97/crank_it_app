@@ -13,7 +13,7 @@ export default [
   {
     files: ['games/**/*.js', 'games/**/*.html'],
     plugins: { html },
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: { ...globals.browser, ARCADE: 'writable', SC: 'writable', BP: 'writable', PS: 'writable' } },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: { ...globals.browser, ARCADE: 'writable', SC: 'writable', BP: 'writable', PS: 'writable', HS: 'writable' } },
   },
   {
     files: ['**/*.mjs'],
