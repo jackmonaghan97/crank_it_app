@@ -18,12 +18,6 @@
       "path": "/popularity-contest/",
       "source": "popularsearch",
       "daily": "searchparty"
-    },
-    {
-      "name": "Haystack",
-      "path": "/haystack/",
-      "source": "haystack",
-      "daily": "haystack"
     }
   ],
   "retired": [
