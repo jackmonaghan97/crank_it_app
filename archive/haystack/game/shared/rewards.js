@@ -5,7 +5,7 @@
 
    No sound and no vibration, on purpose. Everything moves only when the player hasn't asked for reduced motion;
    with reduced motion the same information is still on screen as text. Nothing is sent anywhere: stars and badges
-   live in this browser's localStorage (arcade_stars, arcade_badges).
+   live in this browser's localStorage (arcade_stars, arcade_badges, and arcade_run: right answers in a row across every game, for Unstoppable).
 
    In a game:
      const cb = ARCADE.combo();            // one per game; ARCADE.combo(hits) rebuilds it from saved answers
@@ -67,10 +67,11 @@
     c.hit = base => {
       c.n++; c.best = Math.max(c.best, c.n);
       const mult = A.comboMult(c.n), pts = Math.round((base || 0) * mult);
-      const n = c.n; setTimeout(() => { if (n >= 3) A.badges.award('combo3'); if (n >= 5) A.badges.award('combo5'); if (n >= 8) A.badges.award('combo8'); }); /* after the combo callout */
+      const n = c.n, run = (get('arcade_run') || 0) + 1; set('arcade_run', run);
+      setTimeout(() => { if (n >= 3) A.badges.award('combo3'); if (n >= 5) A.badges.award('combo5'); if (run >= 8) A.badges.award('combo8'); }); /* after the combo callout */
       return {n: c.n, mult, pts, bonus: pts - Math.round(base || 0)};
     };
-    c.miss = () => { c.n = 0; };
+    c.miss = () => { c.n = 0; set('arcade_run', 0); };
     c.tag = () => A.comboTag(c.n);
     return c;
   };
@@ -164,7 +165,7 @@
     {id: 'first', i: '🎮', t: 'First finish', d: 'Finish any game.'},
     {id: 'combo3', i: '🔥', t: 'Heating up', d: 'Get 3 right in a row.'},
     {id: 'combo5', i: '☄️', t: 'On fire', d: 'Get 5 right in a row for the full ×2 combo.'},
-    {id: 'combo8', i: '🌋', t: 'Unstoppable', d: 'Get 8 right in a row (Search Off and the card battles have 8 rounds).'},
+    {id: 'combo8', i: '🌋', t: 'Unstoppable', d: 'Get 8 right in a row, across any games.'},
     {id: 'stars3', i: '⭐', t: 'Three stars', d: 'Earn 3 stars in any game.'},
     {id: 'perfect', i: '💎', t: 'Flawless', d: 'Score the maximum in any game.'},
     {id: 'victory', i: '🥊', t: 'Beat the machine', d: 'Win a card battle against the computer, or find its secret country in Haystack.'},
