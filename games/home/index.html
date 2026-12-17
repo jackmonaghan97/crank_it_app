@@ -67,6 +67,9 @@ header nav .gmenu a:hover{background:var(--soft)}
 .hero h1{font:800 clamp(38px,7vw,88px)/.98 Unbounded,Montserrat,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .hero .lead p{margin:20px 0 0;max-width:46ch;font-size:18px;font-weight:500;color:var(--hallsub)}
 .crankbox{display:flex;align-items:center;gap:18px;background:color-mix(in srgb,var(--hall) 78%,#000);border-radius:24px;padding:18px 22px 18px 18px}
+/* Press to play: the pressed sign or row grows to fill the screen in the game's colour before the game opens (script below) */
+.xpand{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;font:800 clamp(28px,6vw,64px)/1.1 Montserrat,sans-serif;text-align:center;padding:24px}
+.xpand b{opacity:0;animation:xp-in .2s .12s ease-out forwards}@keyframes xp-in{to{opacity:1}}
 .crank{flex:none;width:104px;height:104px;border-radius:50%;border:0;background:#14110f;cursor:pointer;display:grid;place-items:center;padding:0}
 .crank svg{width:92px;height:92px;transition:transform 1.2s cubic-bezier(.3,1.2,.5,1)}
 .crank:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -305,7 +308,7 @@ document.querySelectorAll('.word').forEach(e=>{e.innerHTML=wordmark+BANG;e.paren
 const DAILY=window.ARCADE&&ARCADE.dailyInfo?ARCADE:null;
 const board=g=>{
   if(g.soon)return `<li><div class="board soon" style="--body:#c9cbe0" aria-hidden="true"><span class="unit"><span class="sign"><span class="panel"><h2>Coming soon</h2><p>A new game is in the works</p></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
-  const go=(href,cls,txt,label)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${label?` aria-label="${esc(label)}"`:''}>${txt}</a>`;
+  const go=(href,cls,txt,label)=>`<a class="${cls}" href="${esc(href)}"${label?` aria-label="${esc(label)}"`:''}>${txt}</a>`;
   const btns=DAILY&&g.daily?go(g.url+'#daily','go','Daily gameplay',`${g.name}: today's daily puzzle`)+go(g.url,'go free','Play standard games',`${g.name}: play any mini-game`)
     :go(g.url,'go','Play now');
   return `<li><div class="board" style="--body:${esc(g.body)};--btn:${esc(g.btn)}${g.btnInk?';--btn-ink:'+esc(g.btnInk):''}${g.accent?';--accent:'+esc(g.accent):''}"><span class="unit"><span class="sign"><span class="panel"><h2><svg viewBox="0 0 30 30" aria-hidden="true">${g.mark}</svg>${esc(g.name)}</h2><p>${esc(g.blurb)}</p><span class="btns">${btns}</span></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
@@ -314,6 +317,32 @@ const hall=document.getElementById('daily');hall.innerHTML=GAMES.map(board).join
 /* one column per game on wide screens; tablets wrap two to a row, centring an odd one out */
 hall.style.setProperty('--n',GAMES.length);
 if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);}
+
+/* Press to play: the pressed element grows from where it sits to fill the screen, like a card opening into its page,
+   then the game opens in this tab. The colour is the game's (a sign) or the mini-game's (a row or menu entry), and the
+   name fades in on it. About 300ms in all. Reduced motion opens the game at once; Back removes the cover. */
+const inkOn=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m)return '#fff';const [r,g,b]=m.map(Number);return r*.299+g*.587+b*.114>150?'#14110f':'#fff'};
+const expand=(from,href,bg,name)=>{
+  if(!from||matchMedia('(prefers-reduced-motion: reduce)').matches)return location.assign(href);
+  const r=from.getBoundingClientRect(),cs=getComputedStyle(from),w=innerWidth,h=innerHeight,rad=cs.borderTopLeftRadius;
+  const x=document.createElement('div');x.className='xpand';x.setAttribute('aria-hidden','true');
+  x.style.background=bg;x.innerHTML=`<b>${esc(name)}</b>`;document.body.append(x);
+  x.style.color=inkOn(getComputedStyle(x).backgroundColor);
+  let gone=false;const go=()=>{if(!gone){gone=true;location.assign(href)}};
+  x.animate([{clipPath:`inset(${r.top}px ${w-r.right}px ${h-r.bottom}px ${r.left}px round ${rad})`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],
+    {duration:300,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(go,go);
+  setTimeout(go,500);
+};
+addEventListener('pageshow',()=>document.querySelectorAll('.xpand').forEach(x=>x.remove()));
+/* Every play link on the page uses it. Ctrl, Cmd, Shift and middle clicks keep the browser's own new tab or window. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.panel .go,.list a,#dmenu a,#gmenu a');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const sign=a.closest('.sign'),tile=a.querySelector('svg');
+  if(sign)return expand(sign,a.href,getComputedStyle(sign).backgroundColor,a.closest('.panel').querySelector('h2').textContent);
+  expand(a,a.href,tile?tile.style.background:'#ff5a36',(a.querySelector('b')||a.querySelector('span')?.firstChild||{}).textContent||'');
+});
 
 /* Turn the crank: the handle spins, a light flips across the screens and stops on the game of a random mini-game,
    then that mini-game opens straight away. With reduced motion it opens at once. */
@@ -327,7 +356,7 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
     const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,m=all[Math.floor(Math.random()*all.length)],n=games.findIndex(g=>g.name===m.g);
     turns+=2;arm.style.transform=`rotate(${turns*360}deg)`;
     const steps=calm?0:boards.length*2+n;let i=0;
-    const land=()=>{light(n);pick.textContent=`Opening ${m.n} in ${m.g}…`;setTimeout(()=>location.assign(m.href),calm?0:450)};
+    const land=()=>{light(n);pick.textContent=`Opening ${m.n} in ${m.g}…`;setTimeout(()=>expand(boards[n].querySelector('.sign'),m.href,games[n].body,m.n),calm?0:350)};
     const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,70+i*12)};
     tick();
   });
@@ -366,9 +395,9 @@ const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'
 const word=n=>NUM[n]||String(n);
 document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
 document.getElementById('dmenu').insertAdjacentHTML('beforeend',GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const d=DAILY&&DAILY.DAILY[g.daily];
-  return `<li><a href="${esc(g.url)}#daily" target="_blank" rel="noopener"><svg viewBox="0 0 30 30" style="background:#fff" aria-hidden="true">${g.mark}</svg><span>${esc(d?d.title:g.name+' daily')}<small>${esc(g.name)}</small></span></a></li>`}).join(''));
-document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
-document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
+  return `<li><a href="${esc(g.url)}#daily"><svg viewBox="0 0 30 30" style="background:#fff" aria-hidden="true">${g.mark}</svg><span>${esc(d?d.title:g.name+' daily')}<small>${esc(g.name)}</small></span></a></li>`}).join(''));
+document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
+document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
 /* Badge medals: the drawings live in shared/rewards.js (ARCADE.BADGE_ART), so the games show the same art */
 const medal=b=>ARCADE.medal(b,'medal');
