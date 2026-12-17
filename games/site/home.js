@@ -44,6 +44,16 @@ html.ck-away body>:not(.ck-dim){transform:scale(.94);filter:blur(3px) brightness
 @media(prefers-reduced-motion:no-preference){.ck-dlg{animation:ck-in .2s ease-out}@keyframes ck-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
   .ck-dim{animation:ck-fade .2s ease-out}@keyframes ck-fade{from{opacity:0}}
   body>:not(.ck-dim){transition:transform .25s ease-out,filter .25s ease-out}}
+/* game pages: the game's own header (logo, name and mini-game links) joins the bar, on its right */
+.ck-bar .logo{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:48px;color:var(--ckt);text-decoration:none;
+  font:800 20px/1 Montserrat,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ck-bar .logo svg{flex:none;width:30px;height:30px;padding:4px;box-sizing:border-box;border-radius:50%;background:#fffaf2}
+.ck-bar .logo:focus-visible,.ck-bar nav a:focus-visible{outline:3px solid var(--ckt);outline-offset:-3px;border-radius:12px}
+.ck-bar nav{display:flex;gap:2px;margin-left:12px;overflow-x:auto}
+.ck-bar nav a{flex:none;color:var(--ckt);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:999px;opacity:.85}
+.ck-bar nav a:hover,.ck-bar nav a.on{opacity:1;background:color-mix(in srgb,var(--ckt) 16%,transparent)}
+@media(max-width:760px){.ck-bar nav{display:none}}
+@media(max-width:420px){.ck-home .ck-back{display:none}.ck-bar .logo{font-size:17px}}
 @media print{.ck-bar{display:none}}`;
   const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--ckt)"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="var(--ckb)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -91,13 +101,16 @@ html.ck-away body>:not(.ck-dim){transform:scale(.94);filter:blur(3px) brightness
     const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
     const bar = document.createElement('nav');
     bar.className = 'ck-bar'; bar.setAttribute('aria-label', 'Crank it!');
-    bar.innerHTML = `<a class="ck-home" href="${HOME}">${ICON}<span>Back to <b>Crank it!</b></span></a>`;
+    bar.innerHTML = `<a class="ck-home" href="${HOME}" aria-label="Back to Crank it!">${ICON}<span><span class="ck-back">Back to </span><b>Crank it!</b></span></a>`;
     const link = bar.firstChild;
     link.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; /* opening in a new tab doesn't leave the game */
       if (midGame()) { e.preventDefault(); ask(link); }
     });
     document.body.prepend(bar);
+    /* on a game page, move the game's header (logo, name, mini-game links) into the bar: one row, Crank it! on the left */
+    const top = gc && document.querySelector('header.top');
+    if (top) { bar.append(...top.children); top.remove(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
