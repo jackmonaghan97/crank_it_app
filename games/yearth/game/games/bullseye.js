@@ -14,7 +14,7 @@ SC.G.bullseye = function (app) {
   };
   const SRC = k => k === 'a' ? 'AG.SRF.TOTL.K2, ' + SC.SNAP_YEAR : SC.IND[k].code + ', ' + SC.SNAP_YEAR;
   app.innerHTML = SC.head('bullseye', 'Set a range the real number falls in. Narrower scores more. A miss scores 0.') + `
-  <section class="stage dark" style="--c:#9db7ff" aria-live="polite"><div id="body"></div></section>
+  <section class="stage dark" style="--c:#f2b100" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Be honest with yourself</b><p>Only go as narrow as you're sure.</p></div><div><b>Big numbers, big scales</b><p>Area, population and income use a stretched scale.</p></div><div><b>Score</b><p>Up to 1,000 a round. Streaks multiply it.</p></div></div>`;
   let qs, r, res, cb;
   const MAX = ARCADE.comboMax(1000, N);

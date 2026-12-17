@@ -24,7 +24,7 @@ SC.G.impostor = function (app) {
   const real = (d, k) => TXT.includes(k) ? SC.factText(d.i, k) : SC.IND[k].fmt(d[k]);
   const source = k => TXT.includes(k) ? SC.FK[k].src : `World Bank WDI, ${SC.IND[k].code}, ${SC.SNAP_YEAR}`;
   app.innerHTML = SC.head('impostor', 'Four facts about a country. One is fake. Tap it.') + `
-  <section class="stage" style="--c:#4636c9" aria-live="polite"><div id="body"></div></section>
+  <section class="stage" style="--c:#6b3fd6" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Look for the misfit</b><p>Rich countries have low infant deaths and high internet use.</p></div><div><b>Honest fakes</b><p>You see the truth after every round.</p></div><div><b>Score</b><p>1,000 per catch. Streaks multiply it.</p></div></div>`;
   let set, r, res, cb;
   function start() { set = SC.shuffle(SC.SNAP).slice(0, N); r = 0; res = []; cb = ARCADE.combo(); round(); }

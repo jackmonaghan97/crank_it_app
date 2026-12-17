@@ -31,7 +31,7 @@ PS.versusYesterday = () => {
 PS.G.versus = function (app, opt) {
   const $ = id => app.querySelector('#' + id);
   let daily = !!(opt && opt.daily);
-  app.innerHTML = `<h2 style="color:#9a6100">Search Off</h2><p class="lede">Tap the one the world searched more.</p><section id="body" aria-live="polite"></section>`;
+  app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Tap the one the world searched more.</p><section id="body" aria-live="polite"></section>`;
   let rounds, t, score, log, okd, cb;
   function start(isDaily) {
     daily = isDaily === true;
