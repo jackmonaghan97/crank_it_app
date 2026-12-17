@@ -3,7 +3,7 @@ BP.G.duel = function (app) {
   const N = 8, K = ['mv', 'mc', 'rev', 'mg', 'gr', 'dd'], $ = id => app.querySelector('#' + id);
   const DECK = BP.CO.filter(c => K.every(k => c[k] !== null && c[k] !== undefined));
   app.innerHTML = BP.head('duel', `Pick your best stat and bet <b>1x, 2x or 3x</b>. Higher wins, except <b>worst drop</b>.`) + `
-  <section class="stage" style="--c:#d6283e" aria-live="polite"><div id="body"></div></section>
+  <section class="stage" style="--c:#005e4a" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Read your card</b><p>Giants can lose on growth, small stocks on margin.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>Win +100 × bet, lose −50 × bet. Streaks multiply wins.</p></div></div>`;
   let you, cpu, t, score, log, stat, size, cb;
   const beats = (k, a, b) => BP.ST[k].hi ? a > b : a < b;

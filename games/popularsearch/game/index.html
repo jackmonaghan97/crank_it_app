@@ -157,8 +157,8 @@ PS.VERB='searched';
 PS.term=t=>`<span class="nm">${PS.esc(t)}${PS.def(t)?`<span class="dfn">${PS.esc(PS.def(t))}</span>`:''}</span>`; /* name + its one-line definition */
 PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 PS.GAMES=[
-  {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
-  {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
+  {id:'versus',t:'Search Off',c:'#c84f00',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
+  {id:'curves',t:'Curve Match',c:'#814d00',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
 PS.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Popularity Contest',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES,daily:o.daily});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.

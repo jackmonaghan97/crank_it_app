@@ -12,7 +12,7 @@ BP.G.pair = function (app) {
   };
   const usd = v => (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
   app.innerHTML = BP.head('pair', `Go <b>long</b> the stock you think did better. You win the gap between them.`) + `
-  <section class="stage" style="--c:#0c8a5f" aria-live="polite"><div id="body"></div></section>
+  <section class="stage" style="--c:#25873e" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Relative, not absolute</b><p>Both can fall. Your long just has to beat your short.</p></div><div><b>Clues on the card</b><p>Over years, big themes like the AI boom matter most.</p></div><div><b>Score</b><p>Total profit over ${N} trades. Streaks multiply it.</p></div></div>`;
   let pairs, t, book, best, log, cb;
   function pick() {
