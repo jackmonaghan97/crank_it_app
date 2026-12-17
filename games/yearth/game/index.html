@@ -38,7 +38,7 @@
    PICTURE: five game "cabinets", each with its own colour and drawn emblem, as the first screen
    COLOUR and TYPE: white ground; each game owns one strong colour; tomato for actions; Montserrat throughout
    LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f3f4fb,#181b38);--line:light-dark(#dfe2f2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--link:light-dark(#1d2bd8,#8d97ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#dfe2f2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--link:light-dark(#1d2bd8,#8d97ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -101,7 +101,7 @@ footer .srch{margin:0 0 4px;font-weight:700;color:var(--ink)}footer .srcs{margin
 .stat .v{font:700 clamp(18px,3vw,25px)/1.15 Montserrat,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stat .u{font-size:13px;opacity:.8}
 .stat.na .v{font-size:16px;white-space:normal}
-.panel{margin-top:16px;background:#fff;color:#14110f;border-radius:18px;padding:16px}
+.panel{margin-top:16px;background:#fffaf2;color:#14110f;border-radius:18px;padding:16px}
 .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;min-height:54px;background:var(--tom);color:#fff;font:700 18px Montserrat,sans-serif}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .msg{text-align:center;font-size:17px;margin:6px 0 0}
@@ -117,7 +117,7 @@ footer .srch{margin:0 0 4px;font-weight:700;color:var(--ink)}footer .srcs{margin
 .end td,.end th{overflow-wrap:anywhere}.end .n{text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]{margin:0;display:block}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.btn{border:0;border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600;background:#fff;color:#14110f}
+.btn{border:0;border-radius:14px;min-height:50px;padding:10px 20px;font-weight:600;background:#fffaf2;color:#14110f}
 .btn.t{background:var(--tom);color:#fff}
 .copied{min-height:1.5em;font-size:14px;margin:8px 0 0;white-space:pre-line}
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -194,15 +194,15 @@ SC.shuffle=(a,rand=Math.random)=>{a=a.slice();for(let k=a.length-1;k>0;k--){cons
 SC.stat=(key,val)=>{const m=SC.IND[key],v=val===null||val===undefined?null:m.fmt(val);return v===null?`<div class="stat na"><div class="k">${m.k}</div><div class="v">Not tracked yet</div><div class="u">no World Bank figure that year</div></div>`:`<div class="stat"><div class="k">${m.k}</div><div class="v">${SC.esc(v)}</div><div class="u">${m.u}</div></div>`};
 SC.dots=(n,r)=>Array.from({length:n},(_,k)=>`<span class="${k<r?'d':k===r?'c':''}"></span>`).join('');
 SC.GAMES=[
- {id:'duel',t:'Data Duel',c:'#e8452c',d:'A card battle with real country cards. Pick the stat that beats the computer.',
+ {id:'duel',t:'Data Duel',c:'#2f49ff',d:'A card battle with real country cards. Pick the stat that beats the computer.',
   ic:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/><circle cx="48" cy="32" r="7" fill="#ffc629"/>'},
- {id:'eras',t:'Era Stack',c:'#0f7f6f',d:"Real moments from history, from one country or several, shuffled. Put them back in order.",
+ {id:'eras',t:'Era Stack',c:'#12238a',d:"Real moments from history, from one country or several, shuffled. Put them back in order.",
   ic:'<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'},
- {id:'bullseye',t:'Bullseye',c:'#f2b100',dark:1,d:'Bet a range on a real number: lifespans, land area, population and more. A narrow range pays more, a miss pays nothing.',
+ {id:'bullseye',t:'Bullseye',c:'#9db7ff',dark:1,d:'Bet a range on a real number: lifespans, land area, population and more. A narrow range pays more, a miss pays nothing.',
   ic:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
- {id:'impostor',t:'Impostor',c:'#6b3fd6',d:'Four facts about a country: numbers, flag, language, driving side, independence. One is fake. Find it.',
+ {id:'impostor',t:'Impostor',c:'#4636c9',d:'Four facts about a country: numbers, flag, language, driving side, independence. One is fake. Find it.',
   ic:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/><text x="52.5" y="60" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">?</text>'},
- {id:'misprint',t:'Misprint',c:'#c2185b',d:'A real country in a real year, and three facts about it. One number is a misprint. Fix it.',
+ {id:'misprint',t:'Misprint',c:'#0b62b8',d:'A real country in a real year, and three facts about it. One number is a misprint. Fix it.',
   ic:'<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'},
  {id:'rewind',t:'Data Rewind',c:'#1d2bd8',d:"See a real country's statistics and guess what year it is.",
   ic:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 22l6 10 9-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}

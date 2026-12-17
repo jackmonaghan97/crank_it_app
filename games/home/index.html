@@ -20,7 +20,7 @@
    COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
    LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
    About us and Feedback side by side, black footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#e8e0d2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -275,21 +275,21 @@ const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="n
 const GAMES=[
  {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',src:'Monthly search interest since 2004, from Google Trends',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',emoji:'🔎',blurb:'What did the world search the most?',
   screen:'#14110f',body:'#ffc629',btn:'#ffc629',btnInk:'#14110f',accent:'#8a6100',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
-  modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
-   ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
+  modes:[['Search Off','#9a6100','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
+   ['Curve Match','#7a5400','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
  {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',src:'Countries, years and history from World Bank data',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
-  modes:[['Data Duel','#e8452c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
-   ['Era Stack','#0f7f6f','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
-   ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
-   ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
-   ['Misprint','#c2185b','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'],
+  modes:[['Data Duel','#2f49ff','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
+   ['Era Stack','#12238a','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
+   ['Bullseye','#9db7ff','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
+   ['Impostor','#4636c9','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
+   ['Misprint','#0b62b8','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'],
    ['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>']]},
  {name:'Stock Jock',daily:'stockjock',tagline:'Five years of stocks in three quick games',src:'The Nasdaq-100, from free SEC filings',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Prove you know the stock market',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
-  modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
+  modes:[['Stock Duel','#0a6e4c','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-   ['Ghost Chart','#3a4fd8','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]},
+   ['Ghost Chart','#127a74','<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']]},
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

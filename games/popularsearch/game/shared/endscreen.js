@@ -63,7 +63,7 @@
 .ae{text-align:center}
 .ae{scroll-margin-top:72px}
 .ae-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 14px 18px;margin-bottom:14px}
-.ae-hero.win{background:#fff;color:#14110f}
+.ae-hero.win{background:#fffaf2;color:#14110f}
 .ae-hero.lose{background:color-mix(in srgb,currentColor 12%,transparent);border:2px solid color-mix(in srgb,currentColor 28%,transparent)}
 .ae-badge{width:64px;height:64px;margin:0 auto 6px;display:block}
 .ae-h{font:800 clamp(34px,7vw,56px)/1.02 Unbounded,Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
@@ -72,7 +72,7 @@
 .ae-game{font-weight:600;opacity:.9;font-size:15px}
 .ae-score{font:800 clamp(52px,10vw,84px)/1 Unbounded,Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .ae-of{opacity:.9}
-.ae-best{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;background:#fff;color:#14110f;border-radius:999px;padding:8px 18px;font-weight:600}
+.ae-best{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;background:#fffaf2;color:#14110f;border-radius:999px;padding:8px 18px;font-weight:600}
 .ae-best b{font:800 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .ae-best .ae-tag{background:#ffc629;color:#14110f;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
 .ae-rank{font:700 clamp(20px,4vw,26px)/1.2 Montserrat,sans-serif;margin:10px 0 0}
@@ -89,18 +89,18 @@
 .ae-up small,.ae-site small{display:block;font-size:13px;font-weight:600;opacity:.9}
 .ae-up b,.ae-site b{display:block;font:800 clamp(20px,3.6vw,26px)/1.15 Unbounded,Montserrat,Sora,sans-serif}
 .ae-up span.d,.ae-site span.d{display:block;font-size:14px;opacity:.92;margin-top:2px}
-.ae-up .go2,.ae-site .go2{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:9px 18px;font-weight:700}
+.ae-up .go2,.ae-site .go2{flex:none;background:#fffaf2;color:#14110f;border-radius:999px;padding:9px 18px;font-weight:700}
 .ae-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
-.ae-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:#fff;color:#14110f;text-decoration:none;font-weight:600;font-size:15px}
+.ae-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:#fffaf2;color:#14110f;text-decoration:none;font-weight:600;font-size:15px}
 .ae-more a i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .ae-all{display:block;text-align:center;margin-top:4px;padding:12px 0;font-weight:600;color:inherit}
-.ae-day{margin:14px auto 0;max-width:460px;background:#fff;color:#14110f;border-radius:18px;padding:14px 16px;display:grid;gap:6px;justify-items:center}
+.ae-day{margin:14px auto 0;max-width:460px;background:#fffaf2;color:#14110f;border-radius:18px;padding:14px 16px;display:grid;gap:6px;justify-items:center}
 .ae-day .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d6078}
 .ae-day .g{font-size:28px;letter-spacing:2px;line-height:1.2;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .ae-day .s{font:800 20px/1.2 Montserrat,sans-serif}
 .ae-day .s.none{font:600 15px/1.3 Montserrat,sans-serif;color:#5d6078}
 .ae-day .cd{font-size:15px;font-weight:600}.ae-day .cd b{font:800 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
-.ae-yd{margin:16px 0 0;text-align:left;background:#fff;color:#14110f;border-radius:18px;padding:14px 16px}
+.ae-yd{margin:16px 0 0;text-align:left;background:#fffaf2;color:#14110f;border-radius:18px;padding:14px 16px}
 .ae-yd h3{margin:0 0 6px;font:800 18px/1.2 Montserrat,sans-serif}
 .ae-yd ol{margin:0 0 8px;padding-left:22px;font-size:15px}
 .ae-yd li{margin:2px 0}

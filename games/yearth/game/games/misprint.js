@@ -50,7 +50,7 @@ SC.misprintOptions = (k, v, shown, rand) => {
 SC.G.misprint = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id);
   app.innerHTML = SC.head('misprint', 'Three facts about a country. <b>One number is a misprint.</b> Fix it.') + `
-  <section class="stage" style="--c:#c2185b" aria-live="polite"><div id="body"></div></section>`;
+  <section class="stage" style="--c:#0b62b8" aria-live="polite"><div id="body"></div></section>`;
   let r, res, cb, rounds;
   const MAX = ARCADE.comboMax(1000, N), CHEERS = ['Fixed it!', 'Spot on.', 'Nothing gets past you.', 'Proofreader instincts.'];
   const muted = 'font-size:13px;color:#5d6078';
@@ -61,7 +61,7 @@ SC.G.misprint = function (app) {
     round();
   }
   function card(f) {
-    const base = `background:#fff;color:#14110f;border:4px solid ${f.bad ? '#e8452c' : '#fff'};border-radius:16px;padding:12px 14px`;
+    const base = `background:#fffaf2;color:#14110f;border:4px solid ${f.bad ? '#e8452c' : '#fff'};border-radius:16px;padding:12px 14px`;
     if (f.k === 'ev') return `<div style="${base}"><div style="font-size:14px;color:#5d6078">Had already happened</div>
       <div style="font:800 clamp(17px,2.6vw,21px)/1.25 Montserrat,sans-serif;margin:2px 0">${SC.esc(f.e[1])}</div>
       <div style="${muted}">${SC.esc(f.e[2])}</div></div>`;
@@ -77,7 +77,7 @@ SC.G.misprint = function (app) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px">${facts.map(card).join('')}</div>
       <p style="margin:16px 0 8px;font-weight:700">Fix the misprint: what was the real ${SC.esc(m.k.toLowerCase())}?</p>
       <div id="opts" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${bad.opts.map((v, o) =>
-        `<button data-o="${o}" style="background:#fff;color:#14110f;border:4px solid #fff;border-radius:14px;padding:12px 6px;min-height:56px;font:800 clamp(17px,3.6vw,22px)/1.2 Montserrat,sans-serif;font-variant-numeric:tabular-nums">${SC.esc(m.fmt(v))}</button>`).join('')}</div>
+        `<button data-o="${o}" style="background:#fffaf2;color:#14110f;border:4px solid #fff;border-radius:14px;padding:12px 6px;min-height:56px;font:800 clamp(17px,3.6vw,22px)/1.2 Montserrat,sans-serif;font-variant-numeric:tabular-nums">${SC.esc(m.fmt(v))}</button>`).join('')}</div>
       <div id="out"></div>`;
     $('opts').onclick = e => {
       const b = e.target.closest('[data-o]'); if (!b || $('opts').dataset.done) return;

@@ -20,11 +20,11 @@
 .ar h2{font:800 clamp(30px,5.4vw,46px)/1.05 Unbounded,Montserrat,Sora,sans-serif;margin:2px 0 16px;letter-spacing:-.02em;text-wrap:balance}
 .ar ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ar}
 .ar li{counter-increment:ar;display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;background:color-mix(in srgb,currentColor 10%,transparent);border-radius:14px;padding:12px 14px}
-.ar li::before{content:counter(ar);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14110f;font:800 16px/1 Montserrat,Sora,sans-serif}
+.ar li::before{content:counter(ar);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffaf2;color:#14110f;font:800 16px/1 Montserrat,Sora,sans-serif}
 .ar.dark li::before{background:#14110f;color:#fff}
-.ar-score{margin:12px 0 0;background:#fff;color:#14110f;border-radius:14px;padding:12px 14px;font-size:16px}
+.ar-score{margin:12px 0 0;background:#fffaf2;color:#14110f;border-radius:14px;padding:12px 14px;font-size:16px}
 .ar-score b{font-family:Montserrat,Sora,sans-serif}
-.ar-go{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;min-height:56px;background:#fff;color:#14110f;font:800 20px Montserrat,Sora,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.25)}
+.ar-go{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;min-height:56px;background:#fffaf2;color:#14110f;font:800 20px Montserrat,Sora,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.25)}
 .ar.dark .ar-go{background:#14110f;color:#fff}
 .ar-help{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--c);background:transparent;color:inherit;font:700 15px Montserrat,Sora,sans-serif;cursor:pointer}
 .ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}

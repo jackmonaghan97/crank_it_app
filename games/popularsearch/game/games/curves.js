@@ -2,7 +2,7 @@
 window.PS = window.PS || {}; PS.G = PS.G || {};
 PS.G.curves = function (app) {
   const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#ff5a36', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
-  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Match each term to its search-interest curve.</p><section id="body" aria-live="polite"></section>`;
+  app.innerHTML = `<h2 style="color:light-dark(#7a5400,#ffc629)">Curve Match</h2><p class="lede">Match each term to its search-interest curve.</p><section id="body" aria-live="polite"></section>`;
 
   /* Every round is four terms from one export, so all four curves share the export's scale. Exports have four or five
      terms; from a five-term one, each round draws four. Flat, no-data terms (and SKIP) can't be picked. The four are
