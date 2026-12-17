@@ -36,8 +36,7 @@ SC.misprintRound = (idx, rand, prev = []) => {
 SC.G.misprint = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id);
   app.innerHTML = SC.head('misprint', 'Three facts about a country. <b>One is a misprint.</b> Tap it.') + `
-  <section class="stage" style="--c:#c2185b" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Use today as a yardstick</b><p>Each number shows today's figure to compare.</p></div><div><b>Misprints are big</b><p>Often three times or a third of the real number.</p></div><div><b>Score</b><p>1,000 per catch. Streaks multiply it.</p></div></div>`;
+  <section class="stage" style="--c:#c2185b" aria-live="polite"><div id="body"></div></section>`;
   let r, res, cb, rounds;
   const MAX = ARCADE.comboMax(1000, N), CHEERS = ['Sharp eye!', 'Caught it.', 'Nothing gets past you.', 'Proofreader instincts.'];
   const evText = e => `${e[1]}`;
