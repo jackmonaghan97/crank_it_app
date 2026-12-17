@@ -125,7 +125,7 @@
     },
     status(id) { const s = A.daily.load(id); return {n: A.day().n, done: !!(s && s.done), started: !!s, total: s && s.total, max: s && s.max, grid: s && s.grid}; }
   };
-  A.streakText = c => c >= 2 ? `🔥 ${c} days in a row` : c === 1 ? '🔥 Day 1 of your streak' : '';
+  A.streakText = c => c >= 2 ? `${c} days in a row` : c === 1 ? 'Day 1 of your streak' : '';
 
   /* the share text: game, puzzle number, emoji grid, score, streak and the link. No answers. */
   A.dailyShare = (id, o) => {
@@ -181,9 +181,9 @@
   A.dailyInfo = id => {
     const st = A.daily.status(id), k = A.daily.streak(id), d = A.day();
     const bits = [];
-    if (k.count) bits.push(`<span>${esc(A.streakText(k.count))}</span>`);
-    if (k.count && k.atRisk && !st.done) bits.push('<span>🧊 You missed yesterday. Play today and a streak freeze saves your streak.</span>');
-    else if (k.count && k.frz) bits.push(`<span title="Each streak freeze covers one missed day">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''}</span>`);
+    if (k.count) bits.push(`<span>${(A.ico ? A.ico('flame') : '')}${esc(A.streakText(k.count))}</span>`);
+    if (k.count && k.atRisk && !st.done) bits.push('<span>' + (A.ico ? A.ico('ice') : '') + 'You missed yesterday. Play today and a streak freeze saves your streak.</span>');
+    else if (k.count && k.frz) bits.push(`<span title="Each streak freeze covers one missed day">${(A.ico ? A.ico('ice') : '')}${k.frz} streak freeze${k.frz > 1 ? 's' : ''}</span>`);
     if (st.done) bits.push('<span>Next puzzle in <span class="tm" data-cd></span></span>');
     else if (st.started) bits.push('<span>Half done. Pick up where you left off.</span>');
     return {n: d.n, done: st.done, started: st.started, grid: st.grid || '',

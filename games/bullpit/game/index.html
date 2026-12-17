@@ -60,9 +60,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(max-width:700px){.about{grid-template-columns:1fr}}
-.about div,.tips div{background:var(--soft);border-radius:16px;padding:14px}
+.tips div{background:var(--soft);border-radius:16px;padding:14px}
 .about b,.tips b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
 .about p,.tips p{margin:0;font-size:15px;color:var(--muted)}
+.about div{border-top:3px solid currentColor;padding-top:10px}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}

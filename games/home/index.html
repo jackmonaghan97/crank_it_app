@@ -134,6 +134,7 @@ h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.sr
 .tstat{background:var(--bg);border-radius:18px;padding:18px 20px}
 .tstat b{display:block;font:800 clamp(34px,4vw,44px)/1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
 .tstat span{display:block;margin-top:6px;font-weight:600}
+.tnew{grid-column:1/-1}.tnew span{margin:0;font-size:18px}.tnew a{color:inherit;font-weight:800}
 .shelf{list-style:none;margin:36px 0 0;padding:0 4px;display:flex;flex-wrap:wrap;gap:18px 14px;align-items:flex-start}
 .shelf li{width:112px;display:grid;justify-items:center;gap:4px;text-align:center}
 .shelf b{margin-top:6px;font:800 15px/1.2 Montserrat,sans-serif}.shelf small{font-size:13px;line-height:1.25;color:var(--muted)}
@@ -145,6 +146,7 @@ h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.sr
 .ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .ball[open] summary{margin-bottom:14px}
 .skip{position:absolute;left:12px;top:-60px;z-index:40;padding:10px 16px;border-radius:999px;background:#14110f;color:#fff;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+/* unslop-anything-ignore focus-removed */
 #main:focus{outline:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
@@ -344,7 +346,10 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
   groups.forEach(g=>{const b=g.querySelector('.gmb'),m=g.querySelector('.gmenu');
     b.addEventListener('click',()=>{const o=m.hidden;gshut(g);if(o)m.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--i',Math.min(i,10)));m.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
   document.addEventListener('click',e=>{if(!e.target.closest('.gm'))gshut()});
+  /* a link to #allbadges (from the menu, or shared from outside) opens the list it points at */
+  const openAll=()=>{if(location.hash==='#allbadges')document.getElementById('allbadges').open=true};
   hd.querySelector('a[href="#allbadges"]').addEventListener('click',()=>{document.getElementById('allbadges').open=true});
+  addEventListener('hashchange',openAll);openAll();
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>!x.querySelector('.gmenu').hidden);
     if(g){gshut();g.querySelector('.gmb').focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
 
@@ -365,32 +370,8 @@ document.getElementById('dmenu').insertAdjacentHTML('beforeend',GAMES.filter(g=>
 document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
 document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
-/* Badge art: one drawing per badge in shared/rewards.js, on a 48 by 48 grid. The medal behind it takes the colour c and ring r. */
-const K='#14110f',SW=`stroke="${K}" stroke-width="2.6" stroke-linejoin="round"`;
-const star=(x,y,r,f)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>`};
-const flame=(t,o,i)=>`<g transform="${t}"><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 4-10 6-12 0 4 2 6 4 6 0-8-2-12 2-18z" fill="${o}" ${SW}/><path d="M24 26c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z" fill="${i}"/></g>`;
-const big=(t,y,s)=>`<text x="24" y="${y}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="${s}" fill="${K}">${t}</text>`;
-let chk='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)if((r+c)%2===0)chk+=`<rect x="${16+c*5.5}" y="${9+r*5.5}" width="5.5" height="5.5" fill="${K}"/>`;
-const ART={
- first:['#ffc629','#fff3c4',`<path d="M13 7v35M8 42h12" stroke="${K}" stroke-width="3.4" stroke-linecap="round"/><rect x="16" y="9" width="22" height="16.5" fill="#fff" ${SW}/>${chk}`],
- combo3:['#ffd2bf','#fff1ea',`<rect x="19" y="5" width="10" height="28" rx="5" fill="#fff" ${SW}/><rect x="22" y="15" width="4" height="20" fill="#ff5a36"/><circle cx="24" cy="36" r="7.5" fill="#ff5a36" ${SW}/><path d="M34 10c3 2-1 5 2 7M38 20c3 2-1 5 2 7" fill="none" stroke="#ff5a36" stroke-width="2.6" stroke-linecap="round"/>`],
- combo5:['#ffc629','#fff3c4',flame('translate(0 2)','#ff5a36','#fff3c4')],
- combo8:['#1d2bd8','#b9c3ff',`<path d="M24 4c7 5 10 13 9 24H15C14 17 17 9 24 4z" fill="#fff" ${SW}/><circle cx="24" cy="18" r="4" fill="#2f49ff" ${SW}/><path d="M15 22l-6 8v6l7-4M33 22l6 8v6l-7-4" fill="#ff5a36" ${SW}/><path d="M18 32l2 10 4-5 4 5 2-10z" fill="#ffc629" ${SW}/>`],
- stars3:['#2f49ff','#b9c3ff',star(24,17,11,'#ffc629')+star(12,33,8,'#ffc629')+star(36,33,8,'#ffc629')],
- perfect:['#b9f0ff','#e6fbff',`<path d="M10 18l7-10h14l7 10-14 22z" fill="#fff" ${SW}/><path d="M10 18h28M17 8l3 10 4 22 4-22 3-10M20 18h8" fill="none" ${SW}/>`],
- victory:['#e8452c','#ffc3b3',`<path d="M24 4v5" stroke="${K}" stroke-width="2.6"/><circle cx="24" cy="4" r="2.5" fill="#ffc629" ${SW}/><rect x="9" y="10" width="30" height="26" rx="6" fill="#fff" ${SW}/><path d="M15 17l5 5m0-5l-5 5M28 17l5 5m0-5l-5 5" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/><rect x="16" y="27" width="16" height="4" rx="2" fill="${K}"/><path d="M14 36v6h20v-6" fill="#e8e2d3" ${SW}/>`],
- stars10:['#0f7f6f','#a9e3cd',`<path d="M14 12h20v4l3 4v20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V20l3-4z" fill="#fff" ${SW}/><rect x="13" y="7" width="22" height="6" rx="2" fill="#ffc629" ${SW}/>`+star(19,28,5,'#ffc629')+star(29,27,5,'#ffc629')+star(24,37,5,'#ffc629')],
- stars33:['#14110f','#4a4d63',`<path d="M8 34l10-12 9 6 13-16M27 28l5 12" stroke="#fff" stroke-width="2" stroke-dasharray="3 2" fill="none"/>`+star(8,34,4,'#ffc629')+star(18,22,4,'#ffc629')+star(27,28,4,'#ffc629')+star(40,12,5,'#ffc629')+star(32,40,4,'#ffc629')],
- explorer:['#0c8a5f','#a9e3cd',`<circle cx="24" cy="24" r="18" fill="#fff" ${SW}/><path d="M24 8v3M24 37v3M8 24h3M37 24h3" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/><path d="M24 12l5 12h-10z" fill="#ff5a36" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M24 36l5-12h-10z" fill="#e8e2d3" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.4" fill="${K}"/>`],
- complete:['#ffc629','#fff3c4',`<path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z" fill="#fff" ${SW}/><path d="M18 8v28M30 12v28" stroke="${K}" stroke-width="2"/><path d="M15 26l6 6 13-14" fill="none" stroke="#0c8a5f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`],
- hattrick:['#6b3fd6','#d6c7ff',`<circle cx="13" cy="9" r="4" fill="#ff5a36" stroke="${K}" stroke-width="2"/><circle cx="24" cy="6" r="4" fill="#ffc629" stroke="${K}" stroke-width="2"/><circle cx="35" cy="9" r="4" fill="#2f49ff" stroke="${K}" stroke-width="2"/><rect x="14" y="16" width="20" height="20" rx="2" fill="${K}"/><rect x="14" y="28" width="20" height="4" fill="#ff5a36"/><rect x="7" y="35" width="34" height="6" rx="3" fill="${K}"/>`],
- streak3:['#ff5a36','#ffc3b3',flame('translate(-11 6) scale(.62)','#ffc629','#fff')+flame('translate(13 6) scale(.62)','#ffc629','#fff')+flame('translate(3.5 -1) scale(.8)','#ffc629','#fff')],
- streak7:['#ffc629','#fff3c4',`<path d="M24 5l16 6v12c0 10-7 17-16 21-9-4-16-11-16-21V11z" fill="#2f49ff" ${SW}/>`+big('7',33,20).replace(`fill="${K}"`,'fill="#fff"')],
- streak30:['#2f49ff','#b9c3ff',`<rect x="7" y="10" width="34" height="32" rx="4" fill="#fff" ${SW}/><path d="M7 14a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v6H7z" fill="#ff5a36" ${SW}/><path d="M16 6v8M32 6v8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`+big('30',38,15)],
- streak100:['#ffc629','#fff3c4',`<path d="M7 34l-2-20 10 8 9-14 9 14 10-8-2 20z" fill="#ffc629" ${SW}/><rect x="7" y="34" width="34" height="7" rx="2" fill="#ff5a36" ${SW}/>`+big('100',30,11)],
- freeze:['#b9f0ff','#e6fbff',`<path d="M12 14l12-6 12 6v18l-12 8-12-8z" fill="#e6fbff" ${SW}/><path d="M12 14l12 6 12-6M24 20v20" fill="none" ${SW}/><path d="M16 18l3 1.5M17 24l2 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`],
-};
-const medal=b=>{const a=ART[b.id]||['#ffc629','#fff3c4',big('?',31,20)];return `<span class="medal" style="--c:${a[0]};--r:${a[1]}" aria-hidden="true"><svg viewBox="0 0 48 48">${a[2]}</svg></span>`};
+/* Badge medals: the drawings live in shared/rewards.js (ARCADE.BADGE_ART), so the games show the same art */
+const medal=b=>ARCADE.medal(b,'medal');
 
 /* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): streak, stars and badges, then a shelf with every badge
    earned so far and the next three to earn, each a drawn medal with its name below. "See all" lists every badge.
@@ -401,8 +382,10 @@ if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
   const st=live.map(g=>A.stars.brand(g.name)),stars=st.reduce((n,s)=>n+s.stars,0),played=st.reduce((n,s)=>n+s.played,0);
   const earned=A.BADGES.filter(b=>got[b.id]),next=A.BADGES.filter(b=>!got[b.id]).slice(0,3);
   const stat=(big,line)=>`<div class="tstat"><b>${big}</b><span>${line}</span></div>`;
-  document.getElementById('tstats').innerHTML=
-    stat(`${streak} day${streak===1?'':'s'}`,streak?'Current daily streak':'No daily streak yet. Finish a daily puzzle to start one.')+
+  /* a new player has nothing to count yet: one line that says how to start, instead of three zeros */
+  document.getElementById('tstats').innerHTML=!streak&&!stars&&!earned.length
+    ?'<div class="tstat tnew"><span>Nothing on the shelf yet. Finish <a href="#daily">today\'s puzzle</a> in any game to start a streak, earn stars and win your first badge.</span></div>'
+    :stat(`${streak} day${streak===1?'':'s'}`,streak?'Current daily streak':'No daily streak yet. Finish a daily puzzle to start one.')+
     stat(stars,`Star${stars===1?'':'s'} earned across ${played} game${played===1?'':'s'}`)+
     stat(`${earned.length} of ${A.BADGES.length}`,'Badges won');
   document.getElementById('shelf').innerHTML=earned.map(b=>`<li>${medal(b)}<b>${esc(b.t)}</b><small>Won</small></li>`).join('')
