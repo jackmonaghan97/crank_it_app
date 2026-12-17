@@ -197,7 +197,7 @@ function landing(app){
   const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
   const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
   app.innerHTML=`<section class="hero">
-    <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
+    <div><h1>What did the world search more?</h1><p class="lede">${PS.months.length/12>>0}+ years of real searches, monthly, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
     <div class="cards">${PS.GAMES.map((g,k)=>{const sp=`<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>`;
       if(g.id===ARCADE.DAILY.searchparty.game)return ARCADE.dailyCab('searchparty',{cls:'gc',style:'--c:'+g.c,h2:'tt',after:sp,btn:'pl',free:'#'+g.id});
       return `<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>${sp}<p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`}).join('')}</div>
