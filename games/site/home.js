@@ -9,13 +9,23 @@
 (function () {
   if (location.pathname === '/' || location.pathname === '/index.html') return;
   const HOME = '/';
+  /* The bar takes the colour of the game you are in (the same colour as its screen on the home page):
+     background, text and the darker shadow under the popup button. Other pages keep the Crank it! orange. */
+  const GAME_COLOURS = {
+    '/yearth/': ['#1d2bd8', '#fff', '#121c8f'],
+    '/stock-jock/': ['#0b7d56', '#fff', '#07563b'],
+    '/popularity-contest/': ['#ffc629', '#14110f', '#c99400']
+  };
+  const gc = Object.keys(GAME_COLOURS).find(p => location.pathname.startsWith(p));
+  if (gc) ['--ckb', '--ckt', '--cks'].forEach((v, i) => document.documentElement.style.setProperty(v, GAME_COLOURS[gc][i]));
   const CSS = `
-.ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:#ff5a36;color:#fff;
+:root{--ckb:#ff5a36;--ckt:#fff;--cks:#c8401f}
+.ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:var(--ckb);color:var(--ckt);
   padding-top:env(safe-area-inset-top);font-family:Montserrat,system-ui,sans-serif}
-.ck-home{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;color:#fff;text-decoration:none;
+.ck-home{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;color:var(--ckt);text-decoration:none;
   font-weight:700;font-size:15px;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .ck-home:hover{background:rgb(255 255 255/.16)}
-.ck-home:focus-visible{outline:3px solid #14110f;outline-offset:-3px}
+.ck-home:focus-visible{outline:3px solid var(--ckt);outline-offset:-3px}
 .ck-home svg{flex:none;width:26px;height:26px}
 .ck-home b{font-weight:800}
 .ck-dim{position:fixed;inset:0;z-index:9500;background:rgb(10 8 6/.78);display:flex;align-items:center;justify-content:center;padding:16px;
@@ -26,7 +36,7 @@
 .ck-dlg p{margin:0 0 18px;font-size:16px;line-height:1.45;color:#4a4440}
 .ck-dlg button{display:block;width:100%;min-height:54px;border:0;border-radius:14px;font:800 18px Montserrat,system-ui,sans-serif;cursor:pointer}
 .ck-dlg button+button{margin-top:10px}
-.ck-keep{background:#ff5a36;color:#fff;box-shadow:0 4px 0 #c8401f}
+.ck-keep{background:var(--ckb);color:var(--ckt);box-shadow:0 4px 0 var(--cks)}
 .ck-quit{background:#f1ece8;color:#14110f}
 .ck-dlg button:focus-visible{outline:3px solid #14110f;outline-offset:3px}
 html.ck-away{overflow:hidden}
@@ -35,7 +45,7 @@ html.ck-away body>:not(.ck-dim){transform:scale(.94);filter:blur(3px) brightness
   .ck-dim{animation:ck-fade .2s ease-out}@keyframes ck-fade{from{opacity:0}}
   body>:not(.ck-dim){transition:transform .25s ease-out,filter .25s ease-out}}
 @media print{.ck-bar{display:none}}`;
-  const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--ckt)"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="var(--ckb)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* true while a round is being played: a game is open, past How to play and not finished */
   function midGame() {
