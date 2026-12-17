@@ -34,6 +34,7 @@
 .ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
 .ar-dim .ar{width:100%;max-width:640px}
 .ar-go:focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
+#app [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){.ar li{animation:ar-in .35s ease-out backwards}.ar li:nth-child(2){animation-delay:.06s}.ar li:nth-child(3){animation-delay:.12s}.ar li:nth-child(4){animation-delay:.18s}@keyframes ar-in{from{opacity:0;transform:translateY(8px)}}}`;
   function css() {
     if (document.getElementById('ar-css')) return;
@@ -89,4 +90,24 @@
     go.onclick = () => { markSeen(o.title); A.rules(app, o, start); window.scrollTo(0, 0); };
     go.focus({preventScroll: true});
   };
+
+  /* Keyboard play: rounds redraw their buttons, which would drop focus back to the top of the page. After a press
+     (mouse, Enter or Space) on a game button that got redrawn, focus moves to the same button in the new markup
+     (matched by its data-* key), or, for a new round, to the round itself, so the next Tab lands on its first choice. */
+  const keyOf = el => [...el.attributes].filter(a => a.name.startsWith('data-'))
+    .map(a => `[${a.name}="${window.CSS.escape(a.value)}"]`).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#app button');
+    if (!b) return;
+    const app = b.closest('#app'), key = keyOf(b);
+    setTimeout(() => {
+      if (b.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
+      let t = key && app.querySelector(`button${key}:not([disabled])`);
+      if (!t) {
+        t = app.querySelector('[aria-live]') || app;
+        if (!t.hasAttribute('tabindex')) t.tabIndex = -1;
+      }
+      t.focus({preventScroll: true});
+    });
+  }, true); /* capture: read the button's place before the game's own handler redraws it */
 })();

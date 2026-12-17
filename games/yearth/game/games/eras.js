@@ -46,14 +46,14 @@ SC.G.eras = function (app) {
     $('cards').innerHTML = cards.map((e, k) => {
       const p = pick[k], ok = locked && p === e.rank;
       const badge = locked ? `<span style="flex:none;background:${ok ? '#1f9d55' : '#e8452c'};color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px">${ok ? '✓' : '✗'} ${e.y}</span>`
-        : p === null ? '' : `<span style="flex:none;background:#0f7f6f;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">${ORD[p]}</span>`;
+        : p === null ? '' : `<span style="flex:none;background:#12238a;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">${ORD[p]}</span>`;
       return `<button data-k="${k}" style="display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fffaf2;color:#14110f;border:3px solid ${p !== null && !locked ? '#ffc629' : locked ? (ok ? '#1f9d55' : '#e8452c') : 'transparent'};border-radius:16px;padding:12px;min-height:96px;width:100%">
-        ${SC.emb(e.ic, '#0f7f6f', 64)}
+        ${SC.emb(e.ic, '#12238a', 64)}
         <span style="flex:1;min-width:0;display:block">
           <span style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between"><b style="font:700 17px/1.25 Montserrat,sans-serif;overflow-wrap:anywhere">${SC.esc(e.t)}</b>${badge}</span>
-          ${PLAN[r].k > 1 ? `<span style="display:block;font-size:13px;font-weight:700;color:#0f7f6f;margin-top:3px">${SC.esc(e.c)}</span>` : ''}
+          ${PLAN[r].k > 1 ? `<span style="display:block;font-size:13px;font-weight:700;color:#12238a;margin-top:3px">${SC.esc(e.c)}</span>` : ''}
           <span style="display:block;font-size:14px;color:#55605c;margin-top:3px;line-height:1.4">${SC.esc(e.d)}</span>
-          ${locked && !ok ? `<span style="display:block;font-size:13px;color:#55605c;margin-top:4px">You placed it ${ORD[p]}; it belongs ${ORD[e.rank]}</span>` : !locked && p === null ? `<span style="display:block;font-size:13px;color:#0f7f6f;margin-top:4px;font-weight:600">Tap to place</span>` : ''}
+          ${locked && !ok ? `<span style="display:block;font-size:13px;color:#55605c;margin-top:4px">You placed it ${ORD[p]}; it belongs ${ORD[e.rank]}</span>` : !locked && p === null ? `<span style="display:block;font-size:13px;color:#12238a;margin-top:4px;font-weight:600">Tap to place</span>` : ''}
         </span></button>`;
     }).join('');
   }
