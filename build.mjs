@@ -58,7 +58,7 @@ const ADS_HEAD = CLIENT ? `<meta name="google-adsense-account" content="${CLIENT
 const ICON_HEAD = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ff5a36">
+<meta name="theme-color" content="#ca4407">
 `;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OWNER = (CONFIG.owner || '').trim(), EMAIL = (CONFIG.contactEmail || '').trim();

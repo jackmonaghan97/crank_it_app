@@ -61,7 +61,7 @@ PS.G.versus = function (app, opt) {
     $('body').innerHTML = head() + `<div class="pop"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? `Right call! +${pts}` : 'Not this time.'}</p>${near ? ARCADE.nearHtml(`Only ${Math.max(1, Math.round((ratio - 1) * 100))}% in it.`) : ''}
       <p style="margin:0 0 6px;font-size:17px"><b>${PS.esc(W[0])}</b> drew ${gap} ${PS.esc(Lo[0])} since ${PS.esc(PS.mlabel(0))}.</p>
       <div class="legend"><span><i style="background:var(--a)"></i>${PS.esc(a[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(a[1], g).indexOf(Math.max(...PS.ser(a[1], g)))))}</b></span><span><i style="background:var(--b)"></i>${PS.esc(b[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(b[1], g).indexOf(Math.max(...PS.ser(b[1], g)))))}</b></span></div>
-      ${PS.chart([{ v: PS.ser(a[1], g), col: '#ff5a36' }, { v: PS.ser(b[1], g), col: '#2f49ff' }], { label: `Monthly search interest in ${a[0]} and ${b[0]}` })}
+      ${PS.chart([{ v: PS.ser(a[1], g), col: '#ca4407' }, { v: PS.ser(b[1], g), col: '#2f49ff' }], { label: `Monthly search interest in ${a[0]} and ${b[0]}` })}
       <p class="src">Worldwide monthly search interest, 100 = the busiest month in this comparison. Data source: Google Trends. Hover or tap the chart for any month.</p>
       <button class="go" id="nx">${t + 1 < rounds.length ? 'Next round' : 'See my score'}</button></div>`;
     PS.mount($('body'));

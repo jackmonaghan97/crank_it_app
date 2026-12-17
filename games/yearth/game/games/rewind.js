@@ -23,7 +23,7 @@ SC.G.rewind = function (app) {
         <output id="yv" style="font:800 clamp(52px,10vw,84px)/1 Montserrat,sans-serif;color:#1d2bd8;min-width:4.2ch;text-align:center;font-variant-numeric:tabular-nums">1990</output>
         <button class="btn" id="pl" aria-label="One year later" style="width:50px;padding:0;background:#f3f4fb;font-size:22px">+</button>
       </div>
-      <input type="range" id="yr" min="${Y0}" max="${Y1}" value="1990" aria-label="Your year guess" style="width:100%;height:44px;accent-color:#ff5a36">
+      <input type="range" id="yr" min="${Y0}" max="${Y1}" value="1990" aria-label="Your year guess" style="width:100%;height:44px;accent-color:#ca4407">
       <div style="display:flex;justify-content:space-between;font-size:13px;color:#5d6078"><span>${Y0}</span><span>${Y1}</span></div>
       <button class="go" id="lock">Lock in my year</button>
     </div>`;
@@ -42,7 +42,7 @@ SC.G.rewind = function (app) {
       ${near ? ARCADE.nearHtml(`Within ${HIT} years would have kept your combo.`) : ''}
       <div style="position:relative;height:54px;margin:14px 8px 0">
         <div style="position:absolute;left:0;right:0;top:22px;height:6px;border-radius:3px;background:#dfe2f2"></div>
-        <div style="position:absolute;top:22px;height:6px;background:#ff5a36;left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
+        <div style="position:absolute;top:22px;height:6px;background:#ca4407;left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
         <div style="position:absolute;top:0;left:${pos(g)};transform:translateX(${g < Y0 + 6 ? '0' : g > Y1 - 6 ? '-100%' : '-50%'});font-size:12px;font-weight:600;color:#5d6078;white-space:nowrap">You ${g}</div>
         <div style="position:absolute;top:36px;left:${pos(d.y)};transform:translateX(${d.y < Y0 + 6 ? '0' : d.y > Y1 - 6 ? '-100%' : '-50%'});font-size:12px;font-weight:700;color:#1d2bd8;white-space:nowrap">Real ${d.y}</div>
       </div>

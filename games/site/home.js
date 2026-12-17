@@ -19,7 +19,7 @@
   const gc = Object.keys(GAME_COLOURS).find(p => location.pathname.startsWith(p));
   if (gc) ['--ckb', '--ckt', '--cks'].forEach((v, i) => document.documentElement.style.setProperty(v, GAME_COLOURS[gc][i]));
   const CSS = `
-:root{--ckb:#ff5a36;--ckt:#fff;--cks:#c8401f}
+:root{--ckb:#ca4407;--ckt:#fff;--cks:#952c00}
 .ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:var(--ckb);color:var(--ckt);
   padding-top:env(safe-area-inset-top);font-family:Montserrat,system-ui,sans-serif}
 .ck-home{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;color:var(--ckt);text-decoration:none;

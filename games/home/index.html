@@ -20,7 +20,7 @@
    COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
    LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
    About us and Feedback side by side, black footer */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#e8e0d2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#e8e0d2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ca4407;--hall:light-dark(#ca4407,#ae3a06);--hallink:#fff;--hallsub:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -60,7 +60,7 @@ header nav .gmenu a:hover{background:var(--soft)}
 .gmenu .dg{font-weight:800;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:6px}
 .gmenu .dg span{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--tom);color:#fff}
 .dpill,.menu{display:none;align-items:center;gap:6px;min-height:40px;border-radius:999px;font:800 14px Montserrat,sans-serif;padding:0 14px;text-decoration:none;flex:none}
-.dpill{margin-left:auto;background:#fff;color:#c63a1c}
+.dpill{margin-left:auto;background:#fff;color:#ca4407}
 .menu{border:0;cursor:pointer;background:rgb(0 0 0/.16);color:#fff}.menu svg{width:16px;height:16px}
 .hero{background:var(--hall);color:var(--hallink);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)}
 .hero .lead{max-width:1180px;margin:0 auto}
@@ -341,7 +341,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();
   const sign=a.closest('.sign'),tile=a.querySelector('svg');
   if(sign)return expand(sign,a.href,getComputedStyle(sign).backgroundColor,a.closest('.panel').querySelector('h2').textContent);
-  expand(a,a.href,tile?tile.style.background:'#ff5a36',(a.querySelector('b')||a.querySelector('span')?.firstChild||{}).textContent||'');
+  expand(a,a.href,tile?tile.style.background:'#ca4407',(a.querySelector('b')||a.querySelector('span')?.firstChild||{}).textContent||'');
 });
 
 /* Turn the crank: the handle spins, a light flips across the screens and stops on the game of a random mini-game,
