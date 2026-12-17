@@ -20,11 +20,11 @@
 .ar h2{font:800 clamp(30px,5.4vw,46px)/1.05 Unbounded,Montserrat,Sora,sans-serif;margin:2px 0 16px;letter-spacing:-.02em;text-wrap:balance}
 .ar ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ar}
 .ar li{counter-increment:ar;display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;background:color-mix(in srgb,currentColor 10%,transparent);border-radius:14px;padding:12px 14px}
-.ar li::before{content:counter(ar);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14110f;font:800 16px/1 Montserrat,Sora,sans-serif}
+.ar li::before{content:counter(ar);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffaf2;color:#14110f;font:800 16px/1 Montserrat,Sora,sans-serif}
 .ar.dark li::before{background:#14110f;color:#fff}
-.ar-score{margin:12px 0 0;background:#fff;color:#14110f;border-radius:14px;padding:12px 14px;font-size:16px}
+.ar-score{margin:12px 0 0;background:#fffaf2;color:#14110f;border-radius:14px;padding:12px 14px;font-size:16px}
 .ar-score b{font-family:Montserrat,Sora,sans-serif}
-.ar-go{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;min-height:56px;background:#fff;color:#14110f;font:800 20px Montserrat,Sora,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.25)}
+.ar-go{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;min-height:56px;background:#fffaf2;color:#14110f;font:800 20px Montserrat,Sora,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.25)}
 .ar.dark .ar-go{background:#14110f;color:#fff}
 .ar-help{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--c);background:transparent;color:inherit;font:700 15px Montserrat,Sora,sans-serif;cursor:pointer}
 .ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}
@@ -34,6 +34,7 @@
 .ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
 .ar-dim .ar{width:100%;max-width:640px}
 .ar-go:focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
+#app [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){.ar li{animation:ar-in .35s ease-out backwards}.ar li:nth-child(2){animation-delay:.06s}.ar li:nth-child(3){animation-delay:.12s}.ar li:nth-child(4){animation-delay:.18s}@keyframes ar-in{from{opacity:0;transform:translateY(8px)}}}`;
   function css() {
     if (document.getElementById('ar-css')) return;
@@ -89,4 +90,24 @@
     go.onclick = () => { markSeen(o.title); A.rules(app, o, start); window.scrollTo(0, 0); };
     go.focus({preventScroll: true});
   };
+
+  /* Keyboard play: rounds redraw their buttons, which would drop focus back to the top of the page. After a press
+     (mouse, Enter or Space) on a game button that got redrawn, focus moves to the same button in the new markup
+     (matched by its data-* key), or, for a new round, to the round itself, so the next Tab lands on its first choice. */
+  const keyOf = el => [...el.attributes].filter(a => a.name.startsWith('data-'))
+    .map(a => `[${a.name}="${window.CSS.escape(a.value)}"]`).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#app button');
+    if (!b) return;
+    const app = b.closest('#app'), key = keyOf(b);
+    setTimeout(() => {
+      if (b.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
+      let t = key && app.querySelector(`button${key}:not([disabled])`);
+      if (!t) {
+        t = app.querySelector('[aria-live]') || app;
+        if (!t.hasAttribute('tabindex')) t.tabIndex = -1;
+      }
+      t.focus({preventScroll: true});
+    });
+  }, true); /* capture: read the button's place before the game's own handler redraws it */
 })();

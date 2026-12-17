@@ -40,7 +40,7 @@ SC.G.impostor = function (app) {
       <h2 class="ctitle">${SC.esc(d.c)}</h2>
       <div id="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px">${ks.map(k => {
         const long = k !== 'fl' && shown(k).length > 18;
-        return `<button data-k="${k}" style="text-align:left;background:#fff;color:#14110f;border:4px solid #fff;border-radius:16px;padding:14px;min-height:112px;width:100%">
+        return `<button data-k="${k}" style="text-align:left;background:#fffaf2;color:#14110f;border:4px solid #fff;border-radius:16px;padding:14px;min-height:112px;width:100%">
         <div style="font-size:14px;color:#5d6078">${label(k)}</div>
         <div style="font:800 ${long ? 'clamp(17px,2.6vw,21px)' : 'clamp(22px,4vw,28px)'}/1.2 Montserrat,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:2px 0">${disp(k, shown(k), 60)}</div>
         <div style="font-size:13px;color:#5d6078">${unit(k)}</div><div class="tag"></div></button>`;

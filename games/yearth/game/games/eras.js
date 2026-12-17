@@ -47,7 +47,7 @@ SC.G.eras = function (app) {
       const p = pick[k], ok = locked && p === e.rank;
       const badge = locked ? `<span style="flex:none;background:${ok ? '#1f9d55' : '#e8452c'};color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px">${ok ? '✓' : '✗'} ${e.y}</span>`
         : p === null ? '' : `<span style="flex:none;background:#0f7f6f;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">${ORD[p]}</span>`;
-      return `<button data-k="${k}" style="display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:#14110f;border:3px solid ${p !== null && !locked ? '#ffc629' : locked ? (ok ? '#1f9d55' : '#e8452c') : 'transparent'};border-radius:16px;padding:12px;min-height:96px;width:100%">
+      return `<button data-k="${k}" style="display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fffaf2;color:#14110f;border:3px solid ${p !== null && !locked ? '#ffc629' : locked ? (ok ? '#1f9d55' : '#e8452c') : 'transparent'};border-radius:16px;padding:12px;min-height:96px;width:100%">
         ${SC.emb(e.ic, '#0f7f6f', 64)}
         <span style="flex:1;min-width:0;display:block">
           <span style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between"><b style="font:700 17px/1.25 Montserrat,sans-serif;overflow-wrap:anywhere">${SC.esc(e.t)}</b>${badge}</span>

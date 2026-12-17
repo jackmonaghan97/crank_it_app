@@ -161,7 +161,7 @@
 .dy b{display:block;font:800 clamp(21px,3.6vw,27px)/1.15 Unbounded,Montserrat,sans-serif}
 .dy .dd{display:block;font-size:15px;opacity:.95;margin-top:2px}
 .dy .ds{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:6px}
-.dy .dg{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:11px 20px;font-weight:800;font-size:16px}
+.dy .dg{flex:none;background:#fffaf2;color:#14110f;border-radius:999px;padding:11px 20px;font-weight:800;font-size:16px}
 .dy.done{background:color-mix(in srgb,var(--c) 14%,transparent);color:inherit;box-shadow:none;border:2px solid var(--c)}
 .dy.done .dg{background:var(--c);color:#fff}
 .dy .tm{font-variant-numeric:tabular-nums}
@@ -170,7 +170,7 @@
 .today-go::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
 .today-go{color:inherit;text-decoration:none}
 .today-go:focus-visible{outline:none}.today:has(.today-go:focus-visible){outline:3px solid #14110f;outline-offset:3px}
-.today-tag{align-self:flex-start;justify-self:start;margin-top:4px;background:#fff;color:#14110f;font:800 13px/1.2 Montserrat,sans-serif;padding:5px 10px;border-radius:999px}
+.today-tag{align-self:flex-start;justify-self:start;margin-top:4px;background:#fffaf2;color:#14110f;font:800 13px/1.2 Montserrat,sans-serif;padding:5px 10px;border-radius:999px}
 .today .today-note{flex:0 0 auto;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:600}.today .today-note:empty{display:none}
 .today .free{position:relative;z-index:2;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 .today .tm{font-variant-numeric:tabular-nums}

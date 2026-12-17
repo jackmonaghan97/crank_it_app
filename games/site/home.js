@@ -20,7 +20,7 @@
 .ck-home b{font-weight:800}
 .ck-dim{position:fixed;inset:0;z-index:9500;background:rgb(10 8 6/.78);display:flex;align-items:center;justify-content:center;padding:16px;
   font-family:Montserrat,system-ui,sans-serif}
-.ck-dlg{background:#fff;color:#14110f;border-radius:22px;padding:24px 20px 20px;width:100%;max-width:400px;text-align:center;
+.ck-dlg{background:#fffaf2;color:#14110f;border-radius:22px;padding:24px 20px 20px;width:100%;max-width:400px;text-align:center;
   box-shadow:0 18px 50px rgb(0 0 0/.35)}
 .ck-dlg h2{margin:0 0 8px;font:800 24px/1.15 Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
 .ck-dlg p{margin:0 0 18px;font-size:16px;line-height:1.45;color:#4a4440}
