@@ -209,7 +209,7 @@
     const did = !o.daily && A.dailyFor ? A.dailyFor(o.brand) : null, dg = did && !A.daily.status(did).done ? A.DAILY[did] : null;
     if (!up && !site && !dg) return '';
     return `<div class="ae-next"><h3>Keep playing</h3>
-      ${dg ? `<a class="ae-up" href="#daily" style="--c:${esc(dg.c)}"><span class="t"><small>Today's daily puzzle · #${A.day().n}</small><b>${esc(dg.title)}</b><span class="d">Same puzzle for everyone today. Keep your streak going.</span></span><span class="go2">Play daily</span></a>` : ''}
+      ${dg ? `<a class="ae-up" href="#daily" style="--c:${esc(dg.c)}"><span class="t"><small>Today's daily puzzle</small><b>${esc(dg.title)}</b><span class="d">Same puzzle for everyone today. Keep your streak going.</span></span><span class="go2">Play daily</span></a>` : ''}
       ${up ? `<a class="ae-up" href="#${esc(up.id)}" style="--c:${esc(up.c || '#14110f')}"><span class="t"><small>Up next in ${esc(o.brand)}</small><b>${esc(up.t)}</b>${up.d ? `<span class="d">${esc(up.d)}</span>` : ''}</span><span class="go2">Play now</span></a>` : ''}
       ${rest.length ? `<div class="ae-more">${rest.map(x => `<a href="#${esc(x.id)}" style="--c:${esc(x.c || '#14110f')}"><i></i>${esc(x.t)}</a>`).join('')}</div>` : ''}
       ${site ? `<a class="ae-site" href="${esc(site.url)}" target="_blank" rel="noopener" style="--c:${esc(site.c)}"><span class="t"><small>Try another game</small><b>${esc(site.brand)}</b><span class="d">${esc(site.d)}</span></span><span class="go2">Play</span></a>` : ''}
@@ -242,7 +242,7 @@
       if (!good && o.mode !== 'match') sub = (o.detail ? o.detail + ' · ' : '') + `${o.right} of ${o.of} right. ` + (o.right > 0 ? 'Half right earns the celebration.' : 'Every round is a fresh chance.');
     }
     const big = win; win = good;
-    if (dy && dy.revisit) { win = false; h = `Daily #${dy.n} done`; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
+    if (dy && dy.revisit) { win = false; h = 'Daily done'; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
     const k = dy ? A.daily.streak(dy.id) : null;
     /* stars (shared/rewards.js): 1 to 3 per mini-game, the best kept; then any badges this game unlocked */
     const R = !!(A.stars && A.starsFor), nStars = R ? A.starsFor(o.total, o.max) : 0;
@@ -252,13 +252,13 @@
     if (R) A.rewardsCss();
     const starBox = st ? `${A.starsHtml(st.n, true)}<p class="ax-snote">${st.up ? `${st.n} star${st.n > 1 ? 's' : ''}<span class="ae-tag">NEW</span>` : st.prev !== null && st.prev > st.n ? `Your best: ${st.prev} star${st.prev > 1 ? 's' : ''}` : `${st.n} of 3 stars`}${A.starsNeed(st.n, o.max, f) ? ` · ${esc(A.starsNeed(st.n, o.max, f))}` : ''}</p>` : '';
     const badgeBox = fresh.length ? `<div class="ax-new"><h3>${fresh.length > 1 ? `${fresh.length} badges unlocked` : 'Badge unlocked'}</h3><ul>${fresh.map(x => `<li>${A.medal(x)}<span><b>${esc(x.t)}</b>${esc(x.d)}</span></li>`).join('')}</ul><a href="${esc(A.HOME)}#badges" target="_blank" rel="noopener">See all your badges</a></div>` : '';
-    const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily #${dy.n}</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
+    const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
       ${k.milestone ? `<span class="ax-ms">${A.ico('medal')}${k.count}-day milestone!</span>` : ''}
       ${k.count ? `<span class="s">${A.ico('flame')}${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
       ${k.saved ? '<span class="ax-frz">' + A.ico('ice') + 'A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">${A.ico('ice')}7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">${A.ico('ice')}${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
       <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
     const y = dy && dy.yesterday;
-    const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers${y.n ? ` (#${y.n})` : ''}</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
+    const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
     const tag = (b.newBest || b.first) && (win || o.mode !== 'match') ? '<span class="ae-tag">NEW</span>' : '';
     el.innerHTML = `<div class="ae pop">
       <div class="ae-hero ${win ? 'win' : 'lose'}" role="status">${win ? TROPHY : RETRY}<p class="ae-h">${esc(h)}</p><p class="ae-sub">${esc(sub)}</p></div>

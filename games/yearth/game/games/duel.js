@@ -112,7 +112,7 @@ SC.G.duel = function (app, opt) {
   }
   function finish(revisit) {
     const grid = log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join('');
-    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle #${ARCADE.day().n} · ` : '') + `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
+    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
       rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
       head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost' : 'Tie']),
       share: grid, again: () => start(false),

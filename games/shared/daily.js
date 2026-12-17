@@ -130,7 +130,7 @@
   /* the share text: game, puzzle number, emoji grid, score, streak and the link. No answers. */
   A.dailyShare = (id, o) => {
     const g = A.DAILY[id], k = A.daily.streak(id), f = o.fmt || (v => v.toLocaleString('en-US'));
-    return [`${g.brand} Daily #${o.n || A.day().n} · ${g.title}`, `${o.grid} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}`,
+    return [`${g.brand} Daily · ${g.title}`, `${o.grid} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}`,
       k.count >= 2 ? `🔥 ${k.count} days in a row` : '', `${A.SITE_HOST}${g.path}`].filter(Boolean).join('\n');
   };
   /* phones: the system share sheet; elsewhere (or if it fails): copy to the clipboard */
@@ -187,7 +187,7 @@
     if (st.done) bits.push('<span>Next puzzle in <span class="tm" data-cd></span></span>');
     else if (st.started) bits.push('<span>Half done. Pick up where you left off.</span>');
     return {n: d.n, done: st.done, started: st.started, grid: st.grid || '',
-      tag: st.done ? `Daily #${d.n} done ✓` : `Daily #${d.n}, ${d.label}`,
+      tag: st.done ? `Daily done ✓` : `Daily · ${d.label}`,
       cta: st.done ? 'See result' : st.started ? 'Keep going' : "Play today's puzzle", note: bits.join('')};
   };
   /* the "Today's daily puzzle" card. href: where to play it. */
@@ -204,8 +204,8 @@
     const g = A.DAILY[id], t = A.dailyInfo(id);
     return `<div class="${o.cls} today" style="${esc(o.style || '')}">${o.icon || ''}<span class="today-tag">${esc(t.tag)}</span><h2${o.h2 ? ` class="${o.h2}"` : ''}><a class="today-go" href="#daily" aria-label="${esc(t.cta + ': ' + g.title)}">${esc(g.title)}</a></h2>${o.after || ''}<p>${t.done && t.grid ? esc(t.grid) : esc(g.d)}</p><p class="today-note">${t.note}</p><div class="play"><a class="free" href="${esc(o.free)}">Free play</a><span${o.btn ? ` class="${o.btn}"` : ''}>${t.cta}</span></div></div>`;
   };
-  /* a small "Daily puzzle #N" label above the game while the daily is being played */
-  A.dailyTag = (el) => { const d = A.day(); el.insertAdjacentHTML('afterbegin', `<p class="dy-tag" style="margin:0 0 4px;font:700 14px Montserrat,sans-serif;opacity:.85">Daily puzzle #${d.n}, ${esc(d.label)}</p>`); };
+  /* a small "Daily puzzle · Thu 3 Dec" label above the game while the daily is being played */
+  A.dailyTag = (el) => { const d = A.day(); el.insertAdjacentHTML('afterbegin', `<p class="dy-tag" style="margin:0 0 4px;font:700 14px Montserrat,sans-serif;opacity:.85">Daily puzzle · ${esc(d.label)}</p>`); };
   /* start the countdowns inside a freshly rendered card */
   A.dailyMount = root => root.querySelectorAll('[data-cd]').forEach(el => A.countdown(el, () => location.reload()));
 })();
