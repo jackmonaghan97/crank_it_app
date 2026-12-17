@@ -15,10 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quick, curious, a little cheeky; every game runs on real, sourced facts
-   IDEA: a row of quiz-show boards, one per game, each waiting to be played
-   PICTURE: signs on posts in each game's colour, each holding a white panel with the game's emoji, name, one line and Play now
-   COLOUR and TYPE: tomato hall, white floor of cards, each game keeps its own colour; Montserrat + Montserrat, as in the games
-   LAYOUT: header, tomato hero with the board row, game cards in a grid, how we make games, footer */
+   IDEA: a row of quiz-show screens, one per game, and a crank that picks one for you
+   PICTURE: signs on posts in each game's colour, each holding a white panel with the game's mark, name, one line and two buttons
+   COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
+   LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
+   About us and Feedback side by side, black footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,27 +45,36 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .dpill,.menu{display:none;align-items:center;gap:6px;min-height:40px;border-radius:999px;font:800 14px Montserrat,sans-serif;padding:0 14px;text-decoration:none;flex:none}
 .dpill{margin-left:auto;background:#fff;color:#c63a1c}
 .menu{border:0;cursor:pointer;background:rgb(0 0 0/.16);color:#fff}.menu svg{width:16px;height:16px}
-.hero{background:var(--hall);color:var(--hallink);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(28px,4vw,56px);text-align:center}
-.hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.03em;margin:0 auto;text-wrap:balance}
-.hero h1 span{display:block}
-@media(max-width:600px){.hero h1{max-width:18ch}.hero h1 span{display:inline}}
-.hero p{margin:14px auto 0;max-width:52ch;font-size:17px;color:rgb(255 255 255/.92)}
-.boards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:calc(var(--n,4)*295px);margin:clamp(18px,3vw,34px) auto 0;padding:0;list-style:none;text-align:left}
+.hero{background:var(--hall);color:var(--hallink);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)}
+.hero .lead{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font:800 clamp(38px,7vw,88px)/.98 Unbounded,Montserrat,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hero .lead p{margin:20px 0 0;max-width:46ch;font-size:18px;font-weight:500;color:#14110f}
+.crankbox{display:flex;align-items:center;gap:18px;background:color-mix(in srgb,var(--hall) 78%,#000);border-radius:24px;padding:18px 22px 18px 18px}
+.crank{flex:none;width:104px;height:104px;border-radius:50%;border:0;background:#14110f;cursor:pointer;display:grid;place-items:center;padding:0}
+.crank svg{width:92px;height:92px;transition:transform 1.2s cubic-bezier(.3,1.2,.5,1)}
+.crank:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.crankbox b{display:block;font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
+.crankbox p{margin:6px 0 0;font-size:15px;color:rgb(255 255 255/.9)}
+.ttl{max-width:1180px;margin:clamp(40px,5vw,64px) auto 18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ttl h2{font:800 28px/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
+.ttl .clock{margin:0;font-weight:600;color:#14110f}
+@media(max-width:820px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .lead p{font-size:16px}.crank{width:84px;height:84px}.crank svg{width:74px;height:74px}.crankbox b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.crank svg{transition:none}}
+.boards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1180px;margin:0 auto;padding:0;list-style:none;text-align:left}
 .board{flex:1;display:flex;flex-direction:column;align-items:center;color:#14110f;position:relative;padding-bottom:12px}
 .board .unit{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.board:hover .unit,.board:focus-within .unit{transform:translateY(-8px)}
+.board:hover .unit,.board:focus-within .unit,.board.lit .unit{transform:translateY(-8px)}
+.board.lit .sign{box-shadow:inset 0 22px 0 rgb(255 255 255/.22),0 0 0 4px #fff,0 10px 0 rgb(0 0 0/.2)}
 .panel .go:focus-visible{outline:3px solid #14110f;outline-offset:3px}
 .sign{width:100%;flex:1;display:flex;background:var(--body);border-radius:18px;padding:14px;box-shadow:inset 0 22px 0 rgb(255 255 255/.22),0 6px 0 rgb(0 0 0/.16)}
 .panel{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border-radius:12px;padding:20px 20px 18px;box-shadow:inset 0 0 0 3px #14110f}
-.panel .em{font-size:40px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
-.panel h2{font:800 23px/1.15 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
-.panel p{margin:0 0 14px;font-size:16px;line-height:1.4;color:#4a4d63}
-.panel .dtt{font:800 19px/1.15 Montserrat,sans-serif;margin-top:4px}
-.panel .dnote{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:600;margin:-8px 0 14px}.panel .dnote:empty{display:none}
-.panel .tm{font-variant-numeric:tabular-nums}
+.panel h2{display:flex;align-items:center;gap:10px;font:800 23px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.panel h2 svg{flex:none;width:34px;height:34px}
+.panel p{margin:10px 0 18px;font-size:20px;line-height:1.3;font-weight:600;color:#2b2d3c;text-wrap:pretty}
 .panel .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink,#fff);font:700 16px Montserrat,sans-serif;box-shadow:0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .panel .go{text-decoration:none}.panel .go:hover{filter:brightness(1.08)}
-.panel .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}.panel .btns .go{margin:0;flex:1 1 auto;justify-content:center}
+.panel .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}.panel .btns .go{margin:0;flex:0 1 auto;justify-content:center}
 .panel .go.free{background:#fff;color:var(--accent,var(--btn));box-shadow:inset 0 0 0 2px var(--accent,var(--btn)),0 4px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .board .post{width:10px;height:34px;background:#14110f;flex:none}
 .board .foot{width:88px;height:10px;border-radius:3px;background:#14110f;flex:none}
@@ -74,63 +84,61 @@ header nav a:hover{background:rgb(255 255 255/.16)}
 .clock{margin:14px auto 0}.clock .tm{font-variant-numeric:tabular-nums}
 .board.soon{cursor:default}.board.soon .panel{background:repeating-linear-gradient(135deg,#f4f4f8 0 14px,#fff 14px 28px);color:#5d6078}
 @media(max-width:1100px) and (min-width:761px){.boards{display:flex;flex-wrap:wrap;justify-content:center;max-width:820px}.boards>li{flex:0 1 calc(50% - 14px)}}
-@media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}.panel .em{grid-row:span 2;font-size:36px}.panel h2{margin:0;font-size:21px}.panel>:not(.em){grid-column:2}.panel p{margin:0;font-size:15px}.panel .dnote{margin:2px 0 0}.panel .go{grid-column:1/-1;margin-top:10px;justify-self:start}.board .post{height:16px}.sign{padding:10px}.boards .alt{margin-top:-4px}}
+@media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{padding:16px 18px}.panel h2{font-size:21px}.panel p{margin:8px 0 14px;font-size:18px}.board .post{height:16px}.sign{padding:10px}}
 @media(prefers-reduced-motion:reduce){.board .unit{transition:none}}
-.sec h2{font:800 clamp(28px,4vw,40px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.about{background:var(--soft)}.about .in{max-width:720px}.about h2{margin-bottom:14px}.about p{margin:0 0 12px;font-size:17px}.about .more{font-weight:700;margin:18px 0 0}
-.fb .in{max-width:720px}
+.sec h2{font:800 clamp(30px,4.4vw,52px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.pair .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,5vw,72px);align-items:start}
+.about h2{margin-bottom:14px;font-size:clamp(28px,3.4vw,40px)}.about p{margin:0 0 12px;font-size:17px;max-width:58ch}.about .more{font-weight:700;margin:18px 0 0}
+.fb{background:var(--soft);border-radius:24px;padding:clamp(20px,3vw,32px)}.fb h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
 .fb form{display:grid;gap:14px}.fb .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .fb label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .fb select,.fb textarea{font:16px/1.4 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
 .fb select:focus-visible,.fb textarea:focus-visible{outline:3px solid var(--tom);outline-offset:1px}
-.fb .play{margin-top:4px;justify-self:start;border:0;cursor:pointer}.fbo{margin:0;font-weight:600}.fbo:empty{display:none}.fbo code{font:inherit;background:var(--soft);padding:2px 6px;border-radius:6px}
+.fb .play{margin-top:4px;justify-self:start;border:0;cursor:pointer}.fbo{margin:0;font-weight:600}.fbo:empty{display:none}.fbo code{font:inherit;background:var(--bg);padding:2px 6px;border-radius:6px}
 @media(max-width:600px){.fb .row{grid-template-columns:1fr}}
-.all .in{max-width:900px}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
-.list a{display:grid;grid-template-columns:2.2em 44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bg)}
-.list a:hover{border-color:var(--ink)}
-.list .n{font:800 20px Montserrat,sans-serif;color:var(--muted);text-align:center}
-.list svg{width:44px;height:44px;border-radius:10px;padding:6px}
-.list b{display:block;font:700 17px/1.2 Montserrat,sans-serif}.list small{color:var(--muted);font-size:14px}
-.list .go{font-weight:700;font-size:15px;white-space:nowrap}
-@media(max-width:600px){.list a{grid-template-columns:1.6em 40px minmax(0,1fr)}.list .go{display:none}}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}.pills li{font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.18)}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.fam{border-top:6px solid var(--c);padding-top:16px}
+.fam h3{font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
+.fam>p{margin:6px 0 14px;font-size:14px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list a{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px 6px 6px;border-radius:14px;background:var(--soft);text-decoration:none}
+.list a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.list svg{flex:none;width:40px;height:40px;border-radius:10px;padding:5px}
+.list b{flex:1;font:700 16px/1.2 Montserrat,sans-serif}
+.list .go{font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
 h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.src{margin:0 0 10px;padding-left:20px}ul.src li{margin:4px 0}
 .sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
 .play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 16px Montserrat,sans-serif;text-decoration:none;align-self:flex-start;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .play:hover{filter:brightness(1.08)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 55%,#000)}
-.trophies .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
-.trophies .tgrid[hidden]{display:none}
-.tstat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;align-content:start}
-.tstat b{font:800 20px/1.2 Montserrat,sans-serif}
-.tstat .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
-.tstat .bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
-.tstat .bar i{display:block;height:100%;background:#ffc629;border-radius:5px}
-.tstat small{font-size:14px;color:var(--muted)}
-.trophies .bh{font:800 22px/1.2 Unbounded,Montserrat,sans-serif;margin:26px 0 10px}.trophies .bh span{font-size:16px;color:var(--muted);font-weight:600}
-.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.bnext{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bnext li{display:grid;gap:6px;align-content:start;background:var(--c);color:#fff;border-radius:18px;padding:16px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}
-.bnext i{font-style:normal;font-size:34px;line-height:1;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
-.bnext b{font:800 19px/1.2 Montserrat,sans-serif}.bnext span{font-size:15px;line-height:1.4}
-@media(max-width:760px){.bnext{grid-template-columns:1fr}.bnext li{grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center}.bnext i{grid-row:span 2}}
+.trophies{background:light-dark(#fff3c4,#2a2410)}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:24px}.thead .lede{margin:6px 0 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.tstat{background:var(--bg);border-radius:18px;padding:18px 20px}
+.tstat b{display:block;font:800 clamp(34px,4vw,44px)/1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
+.tstat span{display:block;margin-top:6px;font-weight:600}
+.shelf{list-style:none;margin:36px 0 0;padding:0 4px;display:flex;flex-wrap:wrap;gap:18px 14px;align-items:flex-start}
+.shelf li{width:112px;display:grid;justify-items:center;gap:4px;text-align:center}
+.shelf b{margin-top:6px;font:800 15px/1.2 Montserrat,sans-serif}.shelf small{font-size:13px;line-height:1.25;color:var(--muted)}
+.medal{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--c);border:4px solid #14110f;box-shadow:inset 0 0 0 5px var(--r),0 5px 0 rgb(0 0 0/.18)}
+.medal svg{width:50px;height:50px}
+.off .medal{--c:#fff;--r:#e8e2d3;filter:grayscale(1);opacity:.75}
+.plank{height:16px;background:#a8590b;border-radius:4px;box-shadow:0 8px 0 #6a3806;margin-top:6px}
 .ball{margin-top:18px}.ball summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;list-style:none}
 .ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .ball[open] summary{margin-bottom:14px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
 .badges li.on{border-color:#ffc629;background:color-mix(in srgb,#ffc629 12%,transparent)}
-.badges li i{font-style:normal;font-size:30px;flex:none;width:40px;text-align:center;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
-.badges li:not(.on) i{filter:grayscale(1);opacity:.35}
-.badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+.badges li .medal{flex:none;width:48px;height:48px;border-width:3px;box-shadow:inset 0 0 0 3px var(--r)}.badges li .medal svg{width:28px;height:28px}
+.badges li:not(.on) .medal{--c:#fff;--r:#e8e2d3;filter:grayscale(1);opacity:.45}
+.badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li>span>span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
 .list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
-@media(max-width:1100px){.trophies .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.trophies .tgrid{grid-template-columns:1fr}}
-footer{background:var(--hall);color:var(--hallink);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
-footer .brand{font-size:22px}
-footer p{margin:0;color:rgb(255 255 255/.9)}
+footer{background:#14110f;color:#fff;font-size:14px}
+footer .in{display:grid;gap:14px}
+footer .tag{font:800 clamp(24px,3vw,34px)/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;color:#ffc629}
+footer p{margin:0;max-width:80ch;color:rgb(255 255 255/.88)}
+footer [data-legal]{font-weight:600}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
@@ -147,61 +155,73 @@ footer p{margin:0;color:rgb(255 255 255/.9)}
 </div></header>
 
 <section class="band hero" id="top">
-  <h1><span>Think you know stuff?</span> <span>Prove it.</span></h1>
-  <p>Three quick games built on real facts, with a new puzzle in each one every day. About three minutes each.</p>
+  <div class="lead">
+    <div>
+      <h1>Think you know stuff? Prove it.</h1>
+      <p>Three quick games built on real facts, with a new puzzle in each one every day. About three minutes each, free, no sign-up.</p>
+    </div>
+    <div class="crankbox">
+      <button class="crank" id="crank" type="button" aria-label="Turn the crank to pick a game for me" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
+      <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">It flips through the screens and tunes in one of today's games.</p></div>
+    </div>
+  </div>
+  <div class="ttl">
+    <h2>Today's puzzles</h2>
+    <p class="clock" id="clock" hidden>Same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
+  </div>
   <ul class="boards" id="daily" aria-label="Today's puzzles in our games"></ul>
-  <p class="clock" id="clock" hidden>Same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
-  <ul class="pills"><li>Every fact sourced</li><li>About 3 minutes</li><li>Free, no sign-up</li></ul>
 </section>
 
 <section class="band sec all" id="all"><div class="in">
-  <h2>Games</h2>
-  <p class="lede" id="allnote">Every mini-game, one tap away.</p>
-  <ol class="list" id="list"></ol>
+  <h2>Every game, one tap away</h2>
+  <p class="lede" id="allnote"></p>
+  <div class="fams" id="list"></div>
 </div></section>
 
 <section class="band sec trophies" id="badges" hidden><div class="in">
-  <h2>Your trophy shelf</h2>
-  <p class="lede" id="tsum">Stars, streaks and badges you've earned. They're saved in this browser only, so nobody else sees them.</p>
+  <div class="thead">
+    <div><h2>Your trophy shelf</h2>
+    <p class="lede">Saved in this browser only, so nobody else sees it.</p></div>
+  </div>
   <div class="tgrid" id="tstats"></div>
-  <h3 class="bh" id="bnexth">Next to earn</h3>
-  <ul class="bnext" id="bnext" aria-labelledby="bnexth"></ul>
+  <ul class="shelf" id="shelf" aria-label="Badges"></ul>
+  <div class="plank" aria-hidden="true"></div>
   <details class="ball"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
 
-<section class="band sec about" id="about"><div class="in">
-  <h2>About us</h2>
-  <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
-  <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
-  <h3 class="src">Where our data comes from</h3>
-  <ul class="src">
-   <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
-   <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
-   <li><b>Popularity Contest:</b> Data source: Google Trends.</li>
-  </ul>
-  <p>Every source and licence is listed on our <a href="/credits/">Credits</a> page.</p>
-  <p class="more">More games are on the way. Keep an eye out. <a href="/about/">More about us</a>.</p>
-</div></section>
-
-<section class="band sec fb" id="feedback"><div class="in">
-  <h2>Spotted a bug? Got an idea?</h2>
-  <p class="lede">Tell us what's broken, what's wrong or what you'd add. We read everything and fix the games from it.</p>
-  <form id="fbf" novalidate>
-    <div class="row">
-      <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
-      <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
-    </div>
-    <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
-    <button class="play" type="submit" style="--btn:#1d2bd8">Send feedback</button>
-    <p id="fbo" class="fbo" role="status"></p>
-  </form>
+<section class="band sec pair"><div class="in">
+  <div class="about" id="about">
+    <h2>Made by two quiz nerds</h2>
+    <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
+    <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
+    <h3 class="src">Where our data comes from</h3>
+    <ul class="src">
+     <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
+     <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
+     <li><b>Popularity Contest:</b> Data source: Google Trends.</li>
+    </ul>
+    <p>Every source and licence is listed on our <a href="/credits/">Credits</a> page.</p>
+    <p class="more">More games are on the way. Keep an eye out. <a href="/about/">More about us</a>.</p>
+  </div>
+  <div class="fb" id="feedback">
+    <h2>Spotted a bug? Got an idea?</h2>
+    <form id="fbf" novalidate>
+      <div class="row">
+        <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
+        <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
+      </div>
+      <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
+      <button class="play" type="submit" style="--btn:#14110f">Send feedback</button>
+      <p id="fbo" class="fbo" role="status"></p>
+    </form>
+  </div>
 </div></section>
 
 <footer class="band"><div class="in">
-  <a class="brand" href="#top" aria-label="Back to top"><span class="word"></span></a>
-  <p>Made for the know-it-all in you. Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
+  <p class="tag">Made for the know-it-all in you.</p>
+  <p>Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
   <p data-legal><a href="/about/">About us</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms of use</a> · <a href="/credits/">Credits</a> · <a href="/privacy/">Privacy policy</a> · <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
 </div></footer>
 
@@ -223,11 +243,11 @@ const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" st
 const PS_MARK='<g transform="scale(.9375)"><circle cx="13" cy="13" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M20 20l8 8" stroke="#2f49ff" stroke-width="5" stroke-linecap="round"/><path d="M8 15l3-4 3 3 3-5" fill="none" stroke="#ffc629" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
 
 const GAMES=[
- {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',emoji:'🔎',blurb:'What did the world search the most?',
+ {name:'Popularity Contest',daily:'searchparty',tagline:'What did the world search more?',src:'Monthly search interest since 2004, from Google Trends',url:'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3',emoji:'🔎',blurb:'What did the world search the most?',
   screen:'#14110f',body:'#ffc629',btn:'#ffc629',btnInk:'#14110f',accent:'#8a6100',tile:'#fff3c4',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   modes:[['Search Off','#ff5a36','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#2f49ff','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
+ {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',src:'Countries, years and history from World Bank data',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1d2bd8',btn:'#1d2bd8',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   modes:[['Data Rewind','#1d2bd8','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>'],
    ['Era Stack','#0f7f6f','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
@@ -235,7 +255,7 @@ const GAMES=[
    ['Bullseye','#f2b100','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#6b3fd6','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
    ['Misprint','#c2185b','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>']]},
- {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Prove you know the stock market',
+ {name:'Stock Jock',daily:'stockjock',tagline:'Six months of the stock market in three quick games',src:'The Nasdaq-100, from free SEC filings',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Prove you know the stock market',
   screen:'#0a0f1e',body:'#0c8a5f',btn:'#0c8a5f',tile:'#dff5e9',word:'#0a2a1d',scr:'#ffffff',mark:BULL_LINE,
   modes:[['Stock Duel','#d6283e','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'],
    ['Pair Trade','#0c8a5f','<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
@@ -251,23 +271,38 @@ const BANG='<svg class="bang" viewBox="0 0 10 30" aria-hidden="true"><path d="M1
 const wordmark=STUDIO.split(' ').map(w=>/k$/i.test(w)?esc(w.slice(0,-1))+K_GLYPH:esc(w)).join('<span class="sp"></span>');
 document.querySelectorAll('.word').forEach(e=>{e.innerHTML=wordmark+BANG;e.parentNode.setAttribute('aria-label',STUDIO+'!'+(e.closest('footer')?', back to top':', home'))});
 
-/* Game boards: a sign on a post per game, in the game's colour, holding a white panel with the game's emoji and name,
-   today's daily puzzle (shared/daily.js) and two buttons: today's puzzle, and Free play (the game's page, every mini-game).
-   Without daily.js (e.g. an artifact copy) a board shows the game's one line and Play now.
+/* Game boards: a sign on a post per game, in the game's colour, holding a white panel with the game's mark, name and one line,
+   and two buttons: Daily gameplay (today's puzzle, shared/daily.js) and Play standard games (the game's page, every mini-game).
+   No dates or times on the screens; the countdown sits above them. Without daily.js (e.g. an artifact copy) a board shows Play now.
    Every panel uses the same type sizes, so a long name wraps instead of shrinking. The sign lifts on hover or focus. */
 const DAILY=window.ARCADE&&ARCADE.dailyInfo?ARCADE:null;
 const board=g=>{
-  if(g.soon)return `<li><div class="board soon" style="--body:#c9cbe0" aria-hidden="true"><span class="unit"><span class="sign"><span class="panel"><span class="em">❔</span><h2>Coming soon</h2><p>A new game is in the works</p></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
-  const t=DAILY&&g.daily?DAILY.dailyInfo(g.daily):null,d=t&&DAILY.DAILY[g.daily];
+  if(g.soon)return `<li><div class="board soon" style="--body:#c9cbe0" aria-hidden="true"><span class="unit"><span class="sign"><span class="panel"><h2>Coming soon</h2><p>A new game is in the works</p></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
   const go=(href,cls,txt,label)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${label?` aria-label="${esc(label)}"`:''}>${txt}</a>`;
-  const inner=t?`<span class="dtt">${esc(d.title)}${t.done&&t.grid?' '+esc(t.grid):''}</span><p>${esc(d.d)}</p><span class="dnote">${t.note}</span><span class="btns">${go(g.url+'#daily','go',t.cta,`${g.name}: ${t.cta}, ${d.title}`)}${go(g.url,'go free','Free play',`${g.name}: free play, any mini-game`)}</span>`
-    :`<p>${esc(g.blurb)}</p><span class="btns">${go(g.url,'go','Play now')}</span>`;
-  return `<li><div class="board" style="--body:${esc(g.body)};--btn:${esc(g.btn)}${g.btnInk?';--btn-ink:'+esc(g.btnInk):''}${g.accent?';--accent:'+esc(g.accent):''}"><span class="unit"><span class="sign"><span class="panel"><span class="em" aria-hidden="true">${g.emoji}</span><h2>${esc(g.name)}</h2>${inner}</span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
+  const btns=DAILY&&g.daily?go(g.url+'#daily','go','Daily gameplay',`${g.name}: today's daily puzzle`)+go(g.url,'go free','Play standard games',`${g.name}: play any mini-game`)
+    :go(g.url,'go','Play now');
+  return `<li><div class="board" style="--body:${esc(g.body)};--btn:${esc(g.btn)}${g.btnInk?';--btn-ink:'+esc(g.btnInk):''}${g.accent?';--accent:'+esc(g.accent):''}"><span class="unit"><span class="sign"><span class="panel"><h2><svg viewBox="0 0 30 30" aria-hidden="true">${g.mark}</svg>${esc(g.name)}</h2><p>${esc(g.blurb)}</p><span class="btns">${btns}</span></span></span><span class="post"></span><span class="foot"></span></span></div></li>`;
 };
 const hall=document.getElementById('daily');hall.innerHTML=GAMES.map(board).join('');
 /* one column per game on wide screens; tablets wrap two to a row, centring an odd one out */
 hall.style.setProperty('--n',GAMES.length);
-if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);DAILY.dailyMount(document.getElementById('daily'));}
+if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);}
+
+/* Turn the crank: the handle spins, a light flips across the screens and stops on a random game, whose first button gets focus. */
+{const btn=document.getElementById('crank'),arm=btn.querySelector('svg'),pick=document.getElementById('pick');
+  const games=GAMES.filter(g=>!g.soon),boards=[...hall.querySelectorAll('.board:not(.soon)')];
+  let turns=0,busy=false;
+  const light=n=>boards.forEach((b,i)=>b.classList.toggle('lit',i===n));
+  btn.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,n=Math.floor(Math.random()*boards.length);
+    turns+=2;arm.style.transform=`rotate(${turns*360}deg)`;
+    const steps=calm?0:boards.length*2+n;let i=0;
+    const land=()=>{light(n);busy=false;pick.textContent=`Tuned in to ${games[n].name}. Press play.`;
+      boards[n].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});boards[n].querySelector('.go').focus({preventScroll:true})};
+    const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,80+i*14)};
+    tick();
+  });}
 
 /* Phones: Daily stays in the header as a button and the other links open from Menu */
 {const hd=document.querySelector('header'),mb=hd.querySelector('.menu');
@@ -276,38 +311,67 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
   hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){shut();mb.focus()}});}
 
-/* All games list. Each mini-game opens straight into its game via the game's #id route.
+/* Every game, grouped by family with its data source. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
-   rewrites this object at midnight; the list sorts most played first. While it is empty, the list keeps the page order. */
+   rewrites this object at midnight; each family then lists its most played first. While it is empty, the page order stays. */
 const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
 const PLAYS={};
-const all=[];GAMES.forEach(g=>{if(g.soon)return;g.modes.forEach(m=>all.push({n:m[0],c:m[1],svg:m[2],g:g.name,href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))});
 const ranked=Object.keys(PLAYS).length>0;
-if(ranked){all.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0));document.getElementById('allnote').textContent='Most played first. The order updates every night at midnight.'}
-document.getElementById('list').innerHTML=all.map((m,i)=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><span class="n">${ranked?i+1:""}</span><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span><b>${esc(m.n)}</b><small>${esc(m.g)}</small></span><span class="go">Play</span></a></li>`).join('');
+const fams=GAMES.filter(g=>!g.soon).map(g=>({g,modes:g.modes.map(m=>({n:m[0],c:m[1],svg:m[2],g:g.name,id:MODE_IDS[m[0]],href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))}));
+if(ranked)fams.forEach(f=>f.modes.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0)));
+const all=fams.flatMap(f=>f.modes);
+const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
+const word=n=>NUM[n]||String(n);
+document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
+document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
-/* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): stars per game, daily streaks, badges.
+/* Badge art: one drawing per badge in shared/rewards.js, on a 48 by 48 grid. The medal behind it takes the colour c and ring r. */
+const K='#14110f',SW=`stroke="${K}" stroke-width="2.6" stroke-linejoin="round"`;
+const star=(x,y,r,f)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>`};
+const flame=(t,o,i)=>`<g transform="${t}"><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 4-10 6-12 0 4 2 6 4 6 0-8-2-12 2-18z" fill="${o}" ${SW}/><path d="M24 26c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z" fill="${i}"/></g>`;
+const big=(t,y,s)=>`<text x="24" y="${y}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="${s}" fill="${K}">${t}</text>`;
+let chk='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)if((r+c)%2===0)chk+=`<rect x="${16+c*5.5}" y="${9+r*5.5}" width="5.5" height="5.5" fill="${K}"/>`;
+const ART={
+ first:['#ffc629','#fff3c4',`<path d="M13 7v35M8 42h12" stroke="${K}" stroke-width="3.4" stroke-linecap="round"/><rect x="16" y="9" width="22" height="16.5" fill="#fff" ${SW}/>${chk}`],
+ combo3:['#ffd2bf','#fff1ea',`<rect x="19" y="5" width="10" height="28" rx="5" fill="#fff" ${SW}/><rect x="22" y="15" width="4" height="20" fill="#ff5a36"/><circle cx="24" cy="36" r="7.5" fill="#ff5a36" ${SW}/><path d="M34 10c3 2-1 5 2 7M38 20c3 2-1 5 2 7" fill="none" stroke="#ff5a36" stroke-width="2.6" stroke-linecap="round"/>`],
+ combo5:['#ffc629','#fff3c4',flame('translate(0 2)','#ff5a36','#fff3c4')],
+ combo8:['#1d2bd8','#b9c3ff',`<path d="M24 4c7 5 10 13 9 24H15C14 17 17 9 24 4z" fill="#fff" ${SW}/><circle cx="24" cy="18" r="4" fill="#2f49ff" ${SW}/><path d="M15 22l-6 8v6l7-4M33 22l6 8v6l-7-4" fill="#ff5a36" ${SW}/><path d="M18 32l2 10 4-5 4 5 2-10z" fill="#ffc629" ${SW}/>`],
+ stars3:['#2f49ff','#b9c3ff',star(24,17,11,'#ffc629')+star(12,33,8,'#ffc629')+star(36,33,8,'#ffc629')],
+ perfect:['#b9f0ff','#e6fbff',`<path d="M10 18l7-10h14l7 10-14 22z" fill="#fff" ${SW}/><path d="M10 18h28M17 8l3 10 4 22 4-22 3-10M20 18h8" fill="none" ${SW}/>`],
+ victory:['#e8452c','#ffc3b3',`<path d="M24 4v5" stroke="${K}" stroke-width="2.6"/><circle cx="24" cy="4" r="2.5" fill="#ffc629" ${SW}/><rect x="9" y="10" width="30" height="26" rx="6" fill="#fff" ${SW}/><path d="M15 17l5 5m0-5l-5 5M28 17l5 5m0-5l-5 5" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/><rect x="16" y="27" width="16" height="4" rx="2" fill="${K}"/><path d="M14 36v6h20v-6" fill="#e8e2d3" ${SW}/>`],
+ stars10:['#0f7f6f','#a9e3cd',`<path d="M14 12h20v4l3 4v20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V20l3-4z" fill="#fff" ${SW}/><rect x="13" y="7" width="22" height="6" rx="2" fill="#ffc629" ${SW}/>`+star(19,28,5,'#ffc629')+star(29,27,5,'#ffc629')+star(24,37,5,'#ffc629')],
+ stars33:['#14110f','#4a4d63',`<path d="M8 34l10-12 9 6 13-16M27 28l5 12" stroke="#fff" stroke-width="2" stroke-dasharray="3 2" fill="none"/>`+star(8,34,4,'#ffc629')+star(18,22,4,'#ffc629')+star(27,28,4,'#ffc629')+star(40,12,5,'#ffc629')+star(32,40,4,'#ffc629')],
+ explorer:['#0c8a5f','#a9e3cd',`<circle cx="24" cy="24" r="18" fill="#fff" ${SW}/><path d="M24 8v3M24 37v3M8 24h3M37 24h3" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/><path d="M24 12l5 12h-10z" fill="#ff5a36" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M24 36l5-12h-10z" fill="#e8e2d3" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.4" fill="${K}"/>`],
+ complete:['#ffc629','#fff3c4',`<path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z" fill="#fff" ${SW}/><path d="M18 8v28M30 12v28" stroke="${K}" stroke-width="2"/><path d="M15 26l6 6 13-14" fill="none" stroke="#0c8a5f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`],
+ hattrick:['#6b3fd6','#d6c7ff',`<circle cx="13" cy="9" r="4" fill="#ff5a36" stroke="${K}" stroke-width="2"/><circle cx="24" cy="6" r="4" fill="#ffc629" stroke="${K}" stroke-width="2"/><circle cx="35" cy="9" r="4" fill="#2f49ff" stroke="${K}" stroke-width="2"/><rect x="14" y="16" width="20" height="20" rx="2" fill="${K}"/><rect x="14" y="28" width="20" height="4" fill="#ff5a36"/><rect x="7" y="35" width="34" height="6" rx="3" fill="${K}"/>`],
+ streak3:['#ff5a36','#ffc3b3',flame('translate(-11 6) scale(.62)','#ffc629','#fff')+flame('translate(13 6) scale(.62)','#ffc629','#fff')+flame('translate(3.5 -1) scale(.8)','#ffc629','#fff')],
+ streak7:['#ffc629','#fff3c4',`<path d="M24 5l16 6v12c0 10-7 17-16 21-9-4-16-11-16-21V11z" fill="#2f49ff" ${SW}/>`+big('7',33,20).replace(`fill="${K}"`,'fill="#fff"')],
+ streak30:['#2f49ff','#b9c3ff',`<rect x="7" y="10" width="34" height="32" rx="4" fill="#fff" ${SW}/><path d="M7 14a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v6H7z" fill="#ff5a36" ${SW}/><path d="M16 6v8M32 6v8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`+big('30',38,15)],
+ streak100:['#ffc629','#fff3c4',`<path d="M7 34l-2-20 10 8 9-14 9 14 10-8-2 20z" fill="#ffc629" ${SW}/><rect x="7" y="34" width="34" height="7" rx="2" fill="#ff5a36" ${SW}/>`+big('100',30,11)],
+ freeze:['#b9f0ff','#e6fbff',`<path d="M12 14l12-6 12 6v18l-12 8-12-8z" fill="#e6fbff" ${SW}/><path d="M12 14l12 6 12-6M24 20v20" fill="none" ${SW}/><path d="M16 18l3 1.5M17 24l2 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`],
+};
+const medal=b=>{const a=ART[b.id]||['#ffc629','#fff3c4',big('?',31,20)];return `<span class="medal" style="--c:${a[0]};--r:${a[1]}" aria-hidden="true"><svg viewBox="0 0 48 48">${a[2]}</svg></span>`};
+
+/* Trophy shelf (shared/rewards.js, copied to /rewards.js by the build): streak, stars and badges, then a shelf with every badge
+   earned so far and the next three to earn, each a drawn medal with its name below. "See all" lists every badge.
    Only the live site shares one browser storage between the home page and the games, so only it fills this in. */
 if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
-  const sh=document.getElementById('badges'),A=ARCADE,got=A.badges.all();
-  document.getElementById('tstats').innerHTML=GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const s=A.stars.brand(g.name),k=A.daily.streak(g.daily);
-    return `<div class="tstat"><b>${esc(g.name)}</b><div class="row"><span>⭐ ${s.stars} of ${s.max} stars</span><span>${s.played} of ${A.GAME_COUNT[g.name]||0} played</span></div>
-    <div class="bar" role="img" aria-label="${s.stars} of ${s.max} stars"><i style="width:${s.max?Math.round(100*s.stars/s.max):0}%"></i></div>
-    <small>${k.count?`🔥 ${k.count}-day daily streak`:'No daily streak yet'}${k.best>k.count?` · best ${k.best}`:''}${k.frz?` · 🧊 ${k.frz} freeze${k.frz>1?'s':''}`:''}</small></div>`}).join('');
-  /* a summary line; the per-game panels only once something has been played; the next three badges to earn in colour;
-     every badge folded into "See all" */
-  const earned=A.BADGES.filter(b=>got[b.id]).length,stats=GAMES.filter(g=>!g.soon&&g.daily).map(g=>({s:A.stars.brand(g.name),k:A.daily.streak(g.daily)}));
-  const stars=stats.reduce((n,x)=>n+x.s.stars,0),played=stats.some(x=>x.s.played||x.k.count||x.k.best);
-  document.getElementById('tsum').textContent=`${earned} of ${A.BADGES.length} badges and ${stars} star${stars===1?'':'s'} so far. They're saved in this browser only, so nobody else sees them.`;
-  document.getElementById('tstats').hidden=!played;
-  const next=A.BADGES.filter(b=>!got[b.id]).slice(0,3),NC=['#1d2bd8','#e8452c','#0c8a5f'];
-  document.getElementById('bnext').innerHTML=next.map((b,i)=>`<li style="--c:${NC[i]}"><i aria-hidden="true">${b.i}</i><b>${esc(b.t)}</b><span>${esc(b.d)}</span></li>`).join('');
-  document.getElementById('bnexth').textContent=next.length?'Next to earn':'Every badge earned. Nice.';
+  const sh=document.getElementById('badges'),A=ARCADE,got=A.badges.all(),live=GAMES.filter(g=>!g.soon&&g.daily);
+  const streak=Math.max(0,...live.map(g=>A.daily.streak(g.daily).count||0));
+  const st=live.map(g=>A.stars.brand(g.name)),stars=st.reduce((n,s)=>n+s.stars,0),played=st.reduce((n,s)=>n+s.played,0);
+  const earned=A.BADGES.filter(b=>got[b.id]),next=A.BADGES.filter(b=>!got[b.id]).slice(0,3);
+  const stat=(big,line)=>`<div class="tstat"><b>${big}</b><span>${line}</span></div>`;
+  document.getElementById('tstats').innerHTML=
+    stat(`${streak} day${streak===1?'':'s'}`,streak?'Current daily streak':'No daily streak yet. Finish a daily puzzle to start one.')+
+    stat(stars,`Star${stars===1?'':'s'} earned across ${played} game${played===1?'':'s'}`)+
+    stat(`${earned.length} of ${A.BADGES.length}`,'Badges won');
+  document.getElementById('shelf').innerHTML=earned.map(b=>`<li>${medal(b)}<b>${esc(b.t)}</b><small>Won</small></li>`).join('')
+    +next.map(b=>`<li class="off">${medal(b)}<b>${esc(b.t)}<span class="vh">, not earned yet</span></b><small>${esc(b.d)}</small></li>`).join('');
   document.getElementById('bsum').textContent=`See all ${A.BADGES.length} badges`;
-  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}"><i aria-hidden="true">${b.i}</i><span><b>${esc(b.t)}<span class="vh">${got[b.id]?', earned':', not earned yet'}</span></b><span>${esc(b.d)}</span></span></li>`).join('');
+  document.getElementById('blist').innerHTML=A.BADGES.map(b=>`<li class="${got[b.id]?'on':''}">${medal(b)}<span><b>${esc(b.t)}<span class="vh">${got[b.id]?', earned':', not earned yet'}</span></b><span>${esc(b.d)}</span></span></li>`).join('');
   sh.hidden=false;
-  /* mini stars on the All games list */
-  document.querySelectorAll('#list li').forEach((li,i)=>{const m=all[i],id=MODE_IDS[m.n],n=id?A.stars.get(m.g,id):null;if(n!==null)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
+  /* mini stars on the games list */
+  document.querySelectorAll('#list li[data-k]').forEach(li=>{const m=all.find(x=>x.k===li.dataset.k),n=m&&m.id?A.stars.get(m.g,m.id):null;if(n!==null&&n!==undefined)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
 }
 
 const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
