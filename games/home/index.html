@@ -346,7 +346,10 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
   groups.forEach(g=>{const b=g.querySelector('.gmb'),m=g.querySelector('.gmenu');
     b.addEventListener('click',()=>{const o=m.hidden;gshut(g);if(o)m.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--i',Math.min(i,10)));m.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
   document.addEventListener('click',e=>{if(!e.target.closest('.gm'))gshut()});
+  /* a link to #allbadges (from the menu, or shared from outside) opens the list it points at */
+  const openAll=()=>{if(location.hash==='#allbadges')document.getElementById('allbadges').open=true};
   hd.querySelector('a[href="#allbadges"]').addEventListener('click',()=>{document.getElementById('allbadges').open=true});
+  addEventListener('hashchange',openAll);openAll();
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>!x.querySelector('.gmenu').hidden);
     if(g){gshut();g.querySelector('.gmb').focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
 
