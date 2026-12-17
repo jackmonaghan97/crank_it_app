@@ -61,6 +61,7 @@
 
   const CSS = `
 .ae{text-align:center}
+.ae{scroll-margin-top:72px}
 .ae-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 14px 18px;margin-bottom:14px}
 .ae-hero.win{background:#fff;color:#14110f}
 .ae-hero.lose{background:color-mix(in srgb,currentColor 12%,transparent);border:2px solid color-mix(in srgb,currentColor 28%,transparent)}
@@ -286,6 +287,9 @@
       else try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
     };
     const first = el.querySelector(dy ? '[data-a=share]' : '[data-a=again]'); if (first) first.focus({preventScroll: true});
+    /* bring the result to the top of the screen, so nobody has to scroll up from the last question to see it */
+    const box = el.querySelector('.ae'), top = box ? box.getBoundingClientRect().top : 0;
+    if (box && (top < 0 || top > innerHeight / 3)) box.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     if (dy) A.dailyMount(el);
     el.querySelectorAll('a[href="#daily"]').forEach(x => x.addEventListener('click', e => { /* already on #daily (after a practice round): reload the route */
       if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));
