@@ -1,9 +1,9 @@
 {
-  "_help": "Text for the 'About this game' guide that build.mjs adds under each game's main area, so the page has readable content for visitors and search engines (and for Google AdSense's content review) before the game script runs. Keys are the game folders in games/. The 'How to play' part is built from each game's own rules.js, so only the intro, data and tips live here.",
+  "_help": "Text for the game guides that build.mjs adds to the About us page (one section per game), so the site has readable content for visitors and search engines (and for Google AdSense's content review) before any game script runs. Keys are the game folders in games/. The 'How to play' part is built from each game's own rules.js, so only the intro, data and tips live here.",
   "yearth": {
     "name": "Yearth",
     "intro": [
-      "Yearth is a set of five short geography and history games built on real country statistics. Every number you see, from a country's population and life expectancy to its internet use and GDP per person, comes from the World Bank's World Development Indicators. Flags, official languages, driving sides and independence dates are added from public reference sources and checked by hand.",
+      "Yearth is a set of six short geography and history games built on real country statistics. Every number you see, from a country's population and life expectancy to its internet use and GDP per person, comes from the World Bank's World Development Indicators. Flags, official languages, driving sides and independence dates are added from public reference sources and checked by hand.",
       "Each game takes about three minutes. You can play the daily puzzle, where everyone in the world gets the same rounds that day and you can compare scores, or practise as often as you like with new rounds every time."
     ],
     "data": "Statistics come from the World Bank (CC BY 4.0), country names and languages from the open mledoze/countries dataset (ODbL), and driving sides, languages and independence days from Wikidata and Wikipedia, restated in our own words. The full list, with licences, is on our credits page.",

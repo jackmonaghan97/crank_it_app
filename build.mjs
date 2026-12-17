@@ -105,47 +105,37 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 `);
 if (CLIENT) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
-// Game guides: each game page gets a plain-HTML "About <game>" section after its <main>, with an intro, how to play each
-// mini-game (from the game's own rules.js, so it stays in step), where the data comes from and tips. It is in the page
-// before any script runs, so visitors, search engines and AdSense's content review all see it. Text lives in guides.json.
+// Game guides: the About us page gets a plain-HTML guide to each game, with an intro, how to play each mini-game (from
+// the game's own rules.js, so it stays in step), where the data comes from and tips. It is in the page before any script
+// runs, so visitors, search engines and AdSense's content review all see it. Text lives in guides.json. The game pages
+// themselves stay just the game.
 const GUIDES = JSON.parse(readFileSync('guides.json', 'utf8'));
-const GUIDE_CSS = `<style>.cg-guide{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 8px;border-top:1px solid var(--line,#8884)}
-.cg-guide h2{font:800 clamp(24px,4vw,32px)/1.15 Montserrat,system-ui,sans-serif;margin:0 0 12px}
-.cg-guide h3{font:800 19px/1.25 Montserrat,system-ui,sans-serif;margin:26px 0 6px}
-.cg-guide p,.cg-guide li{font-size:16px;line-height:1.6}.cg-guide ol,.cg-guide ul{padding-left:22px;margin:6px 0}
-.cg-guide a{color:var(--link,inherit)}html:has(body.cg-playing) .cg-guide{display:none}</style>
-<script>addEventListener('hashchange',()=>document.body.classList.toggle('cg-playing',!!location.hash.slice(1)));addEventListener('DOMContentLoaded',()=>document.body.classList.toggle('cg-playing',!!location.hash.slice(1)))</script>
-`;
-function guideHtml(src) {
+function guideHtml(src, path) {
   const g = GUIDES[src]; if (!g) return '';
   const html = readFileSync(join('games', src, 'game', 'index.html'), 'utf8');
   const titles = Object.fromEntries([...html.matchAll(/\{id:'([a-z]+)',t:'([^']+)'/g)].map(m => [m[1], m[2]]));
   const ctx = {}; ctx.window = ctx; runInNewContext(readFileSync(join('games', src, 'game', 'rules.js'), 'utf8'), ctx);
   const rules = Object.values(ctx).find(v => v && v.RULES).RULES;
-  const how = Object.entries(rules).map(([id, r]) => `<h3>${esc(titles[id] || id)}: ${esc(r.headline)}</h3>
+  const how = Object.entries(rules).map(([id, r]) => `<h4>${esc(titles[id] || id)}: ${esc(r.headline)}</h4>
 <ol>${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
 <p><strong>Scoring:</strong> ${esc(r.score)}</p>`).join('\n');
-  return `<section class="cg-guide" aria-labelledby="cg-guide-h">
-<h2 id="cg-guide-h">About ${esc(g.name)}</h2>
+  return `<section class="cg-guide" id="${path}" aria-labelledby="cg-guide-${path}">
+<h2 id="cg-guide-${path}">About ${esc(g.name)}</h2>
 ${g.intro.map(p => `<p>${esc(p)}</p>`).join('\n')}
-<h2 style="margin-top:34px">How to play</h2>
+<p><a href="/${path}/">Play ${esc(g.name)}</a></p>
+<h3>How to play</h3>
 ${how}
-<h2 style="margin-top:34px">Where the data comes from</h2>
+<h3>Where the data comes from</h3>
 <p>${esc(g.data)} <a href="/credits/">See all credits</a>.</p>
-<h2 style="margin-top:34px">Tips</h2>
+<h3>Tips</h3>
 <ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-<p>Questions, a wrong fact or an idea? <a href="/contact/">Contact us</a> or read <a href="/about/">about Crank it!</a></p>
 </section>
 `;
 }
-for (const [src, path] of Object.entries(GAMES)) {
-  const f = join(OUT, path, 'index.html'), s = readFileSync(f, 'utf8'), gh = guideHtml(src);
-  if (gh && (s.split('</main>').length !== 2)) throw new Error(`${f}: needs exactly one </main> for the game guide`);
-  // The game pages lay out <main> between two ad rails in a 3-column .wrap grid, so the guide goes after that grid
-  // closes (after the right rail and the .wrap </div>); inside it, it would be squeezed into the right rail's column.
-  const AFTER_WRAP = /<\/main>(\s*<aside class="rail"[^]*?<\/aside>\s*<\/div>)/;
-  if (gh && !AFTER_WRAP.test(s)) throw new Error(`${f}: expected </main>, the right ad rail and the .wrap </div> for the game guide`);
-  if (gh) writeFileSync(f, s.replace('</head>', GUIDE_CSS + '</head>').replace(AFTER_WRAP, (m, rest) => '</main>' + rest + '\n' + gh));
+{
+  const f = join(OUT, 'about', 'index.html'), s = readFileSync(f, 'utf8'), MARK = '<h2>How we make them</h2>';
+  if (!s.includes(MARK)) throw new Error(`${f}: expected "${MARK}" to put the game guides before`);
+  writeFileSync(f, s.replace(MARK, Object.entries(GAMES).map(([src, path]) => guideHtml(src, path)).join('\n') + MARK));
 }
 
 const files = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]);

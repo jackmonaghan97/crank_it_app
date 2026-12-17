@@ -15,17 +15,16 @@ for (const path of PAGES) {
   });
 }
 
-// The "About <game>" guide sits under the game across the full content width, not in a side column.
+// The "About <game>" guides live on the About us page only, not under the games.
+test('game guides are on the About us page', async ({ page, baseURL }) => {
+  const seen = await watch(page, baseURL);
+  await page.goto('/about/');
+  for (const path of Object.values(GAMES)) await expect(page.locator(`section.cg-guide#${path.replaceAll('/', '')}`)).toBeVisible();
+  expectClean(seen);
+});
 for (const path of Object.values(GAMES)) {
-  test(`game guide on ${path} sits below the game at full width`, async ({ page, baseURL }) => {
-    const seen = await watch(page, baseURL);
+  test(`no game guide under the game on ${path}`, async ({ page }) => {
     await page.goto(path);
-    const guide = page.locator('.cg-guide');
-    await expect(guide).toBeVisible();
-    const vw = page.viewportSize().width;
-    const [g, main] = await Promise.all([guide.boundingBox(), page.locator('main').boundingBox()]);
-    expect(g.width, 'guide width').toBeGreaterThanOrEqual(Math.min(600, vw - 64));
-    expect(g.y, 'guide starts below the game').toBeGreaterThanOrEqual(main.y + main.height - 1);
-    expectClean(seen);
+    await expect(page.locator('.cg-guide')).toHaveCount(0);
   });
 }
