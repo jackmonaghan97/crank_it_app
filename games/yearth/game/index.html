@@ -80,6 +80,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .about p{margin:0;font-size:15px;color:var(--muted)}
 .about div{border-top:3px solid var(--ink);padding-top:10px}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
+footer .srch{margin:0 0 4px;font-weight:700;color:var(--ink)}footer .srcs{margin:0 0 10px;padding-left:18px}footer .srcs li{margin:0 0 4px}footer p{margin:0}
 /* shared game parts */
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
@@ -146,7 +147,24 @@ input[type=range]{margin:0;display:block}
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
-    <footer>Statistics: The World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, used under <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Driving side: Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>. Languages: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a> (de facto languages are marked where none is official). Independence: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>. Country names and languages: <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Wikipedia lists are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; facts are restated in our own words. Flags: Unicode national flags, shown with the device's own emoji or, where it has no flags, Google's Noto Color Emoji font. Era Stack events: widely documented events, with years from the historical record; descriptions are built from Wikidata (CC0). In Impostor and Misprint, one fact per round is deliberately made up by the game and is always revealed. Extra stats (in Data Duel, and after each answer in Data Rewind): obesity, tobacco use and alcohol (WHO), military spending (SIPRI) and age at first marriage (UN), all via the World Bank, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>; hours worked from <a href="https://ilostat.ilo.org/">ILOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; coffee, cocoa and meat supply from <a href="https://www.fao.org/faostat/">FAOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; age leaving home from <a href="https://ec.europa.eu/eurostat/">Eurostat</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; prison rates (World Prison Brief), billionaires (Forbes), McDonald's restaurant counts, civilian guns (Small Arms Survey, 2017) and divorce rates, from Wikipedia lists (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Per-person figures use World Bank population. <a href="/credits/">All credits</a>.</footer>
+    <footer>
+      <p class="srch">Sources</p>
+      <ul class="srcs">
+        <li><b>Statistics:</b> The World Bank, <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, fetched December 2026 (SP.POP.TOTL, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.DYN.IMRT.IN, NY.GDP.PCAP.CD, IT.NET.USER.ZS, AG.SRF.TOTL.K2). Per-person figures use World Bank population.</li>
+        <li><b>Driving side:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic">Left- and right-hand traffic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+        <li><b>Languages:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory">List of official languages by country and territory</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (de facto languages are marked where none is official).</li>
+        <li><b>Independence:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+        <li><b>Country names and languages:</b> <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</li>
+        <li><b>Flags:</b> Unicode national flags, shown with the device's own emoji or, where it has no flags, Google's Noto Color Emoji font.</li>
+        <li><b>Era Stack events:</b> widely documented events, with years from the historical record; descriptions built from Wikidata (CC0).</li>
+        <li><b>Extra stats</b> (Data Duel, and after each answer in Data Rewind): obesity, tobacco use and alcohol (WHO), military spending (SIPRI) and age at first marriage (UN), all via the World Bank, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>.</li>
+        <li><b>Hours worked:</b> <a href="https://ilostat.ilo.org/">ILOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+        <li><b>Coffee, cocoa and meat supply:</b> <a href="https://www.fao.org/faostat/">FAOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+        <li><b>Age leaving home:</b> <a href="https://ec.europa.eu/eurostat/">Eurostat</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+        <li><b>Prison rates</b> (World Prison Brief), <b>billionaires</b> (Forbes), <b>McDonald's restaurant counts</b>, <b>civilian guns</b> (Small Arms Survey, 2017) and <b>divorce rates:</b> Wikipedia lists, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+      </ul>
+      <p>Facts from Wikipedia are restated in our own words. In Impostor and Misprint, one fact per round is deliberately made up by the game and is always revealed. <a href="/credits/">All credits</a>.</p>
+    </footer>
   </main>
   <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
