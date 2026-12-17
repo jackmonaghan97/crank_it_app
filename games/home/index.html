@@ -154,7 +154,7 @@ footer [data-legal]{font-weight:600}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
- header.open nav{display:grid}header nav>a[href="#daily"]{display:none}header nav a{padding:12px 10px;font-size:16px}
+ header.open nav{display:grid}header nav .gm.daily{display:none}header nav a{padding:12px 10px;font-size:16px}
  .gm{grid-column:1/-1}.gmb{width:100%;justify-content:space-between;padding:12px 10px;font-size:16px;border-radius:12px}
  .gmenu{position:static;width:auto;max-height:none;margin:2px 0 6px;background:rgb(0 0 0/.14);color:#fff;box-shadow:none}
  header nav .gmenu a:hover{background:rgb(255 255 255/.12)}.gmenu small{color:rgb(255 255 255/.75)}.gmenu .dg{border-color:rgb(255 255 255/.25)}}
@@ -166,7 +166,7 @@ footer [data-legal]{font-weight:600}
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
   <a class="dpill" href="#daily">Daily</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="secnav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
-  <nav aria-label="Sections" id="secnav"><a href="#daily">Daily</a><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections" id="secnav"><div class="gm daily"><button class="gmb" type="button" aria-expanded="false" aria-controls="dmenu">Daily<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="dmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Today's puzzles</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="bmenu">Badges<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="bmenu" hidden><li><a href="#badges"><span>Your trophy shelf<small>Streak, stars and badges</small></span></a></li><li><a href="#allbadges"><span>See all badges<small>What each one takes</small></span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="amenu">About us<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="amenu" hidden><li><a href="#about"><span>Who we are</span></a></li><li><a href="#sources"><span>Where our data comes from</span></a></li><li><a href="/credits/"><span>Credits<small>Every source and licence</small></span></a></li><li><a href="/about/"><span>More about us</span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="fmenu">Feedback<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="fmenu" hidden><li><a href="#feedback"><span>Send feedback<small>Bugs, wrong facts, ideas</small></span></a></li><li><a href="/contact/"><span>Contact us</span></a></li></ul></div></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -201,7 +201,7 @@ footer [data-legal]{font-weight:600}
   <div class="tgrid" id="tstats"></div>
   <ul class="shelf" id="shelf" aria-label="Badges"></ul>
   <div class="plank" aria-hidden="true"></div>
-  <details class="ball"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
+  <details class="ball" id="allbadges"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
@@ -211,7 +211,7 @@ footer [data-legal]{font-weight:600}
     <h2>Made by two quiz nerds</h2>
     <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
     <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
-    <h3 class="src">Where our data comes from</h3>
+    <h3 class="src" id="sources">Where our data comes from</h3>
     <ul class="src">
      <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
      <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
@@ -326,12 +326,16 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
   const shut=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
   mb.addEventListener('click',()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))});
   hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a')){shut();gshut()}});
-  /* Games opens a list: Daily games first, then every mini-game (filled in below, once the list of mini-games exists) */
-  const gb=hd.querySelector('.gmb'),gm=document.getElementById('gmenu');
-  const gshut=()=>{gm.hidden=true;gb.setAttribute('aria-expanded','false')};
-  gb.addEventListener('click',()=>{const o=gm.hidden;gm.hidden=!o;gb.setAttribute('aria-expanded',String(o))});
-  document.addEventListener('click',e=>{if(!gm.hidden&&!e.target.closest('.gm'))gshut()});
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!gm.hidden){gshut();gb.focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
+  /* Each header link opens a short list. Games lists Daily games first, then every mini-game; Daily lists today's puzzles
+     (both filled in below, once the games are known). Only one list is open at a time. */
+  const groups=[...hd.querySelectorAll('.gm')];
+  const gshut=keep=>groups.forEach(g=>{if(g===keep)return;g.querySelector('.gmenu').hidden=true;g.querySelector('.gmb').setAttribute('aria-expanded','false')});
+  groups.forEach(g=>{const b=g.querySelector('.gmb'),m=g.querySelector('.gmenu');
+    b.addEventListener('click',()=>{const o=m.hidden;gshut(g);m.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
+  document.addEventListener('click',e=>{if(!e.target.closest('.gm'))gshut()});
+  hd.querySelector('a[href="#allbadges"]').addEventListener('click',()=>{document.getElementById('allbadges').open=true});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>!x.querySelector('.gmenu').hidden);
+    if(g){gshut();g.querySelector('.gmb').focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
 
 /* Every game, grouped by family with its data source. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
@@ -345,6 +349,8 @@ const all=fams.flatMap(f=>f.modes);
 const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
 const word=n=>NUM[n]||String(n);
 document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
+document.getElementById('dmenu').insertAdjacentHTML('beforeend',GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const d=DAILY&&DAILY.DAILY[g.daily];
+  return `<li><a href="${esc(g.url)}#daily" target="_blank" rel="noopener"><svg viewBox="0 0 30 30" style="background:#fff" aria-hidden="true">${g.mark}</svg><span>${esc(d?d.title:g.name+' daily')}<small>${esc(g.name)}</small></span></a></li>`}).join(''));
 document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
 document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
