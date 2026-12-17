@@ -54,7 +54,7 @@ h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,Montserrat,sans-serif;margin:0
 .sb.a{border-color:var(--a)}.sb.b{border-color:var(--b)}
 .vs{font:800 13px Montserrat,sans-serif;background:var(--sun);color:#15161c;border-radius:999px;padding:3px 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.gc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
+.gc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
 .gc:hover{border-color:var(--c)}
 .gc .tt{font:800 24px/1.1 Unbounded,Montserrat,sans-serif;color:var(--c)}
 .gc p{margin:0;color:var(--muted)}
@@ -63,9 +63,12 @@ h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,Montserrat,sans-serif;margin:0
 .gc .pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:16px}
 .gc .pl svg{width:14px;height:14px}
 .gc:hover .pl{filter:brightness(1.08)}
-.gc svg{width:100%;height:70px}
+/* icon on the left, the name and text to its right (as in the other games' cards); the play row spans the card */
+.gc>*{grid-column:2}.gc>.play{grid-column:1/-1}
+.gc>.gi{grid-column:1;grid-row:1/span 3;align-self:start;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--c)}
+.gc .gi svg{width:38px;height:38px}
 .gc h2.tt{margin:0}.gc.today{outline-color:var(--c);outline-offset:-3px}.gc .today-tag{background:var(--c);color:#fff}.gc .free,.gc .today-note{color:var(--ink)}
-footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
 footer p{margin:0 0 6px}
 /* game chrome */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:14px}
@@ -127,7 +130,7 @@ footer p{margin:0 0 6px}
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
-    <footer id="foot"></footer>
+    <footer><details class="cg-fold"><summary>Sources</summary><div id="foot"></div></details></footer>
   </main>
   <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
@@ -157,8 +160,8 @@ PS.VERB='searched';
 PS.term=t=>`<span class="nm">${PS.esc(t)}${PS.def(t)?`<span class="dfn">${PS.esc(PS.def(t))}</span>`:''}</span>`; /* name + its one-line definition */
 PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 PS.GAMES=[
-  {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
-  {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
+  {id:'versus',t:'Search Off',c:'#c84f00',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
+  {id:'curves',t:'Curve Match',c:'#814d00',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
 PS.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Popularity Contest',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES,daily:o.daily});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.
@@ -192,15 +195,17 @@ PS.mount=root=>root.querySelectorAll('.fig[data-ch]').forEach(fig=>{
   fig.onpointerleave=()=>{tip.style.display='none';const hv=s.querySelector('.hv');if(hv)hv.setAttribute('opacity',0)};
 });
 PS.foot=()=>`<p>Data source: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Worldwide monthly search interest, ${PS.span()}, exported ${PS.esc(D.meta.built)}. Interest is relative: 100 is the busiest month among the terms compared together, and “&lt;1” months count as 0.5.</p><p>Popularity Contest is an independent game and is not affiliated with or endorsed by Google. Best scores stay in this browser.</p>`;
-function spark(seed){const pts=[];let v=30;for(let i=0;i<40;i++){v+=Math.sin(i*seed)*6+(i===24?50:0)-(i===26?40:0);pts.push(v)}const mx=Math.max(...pts),mn=Math.min(...pts);return pts.map((p,i)=>(i?'L':'M')+(i*300/39).toFixed(1)+','+(64-(p-mn)/(mx-mn)*58).toFixed(1)).join('')}
+/* mini-game icons, the same glyphs as on the home page's game list */
+const ICONS={versus:'<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>',
+  curves:'<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>'};
 function landing(app){
   const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
   const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
   app.innerHTML=`<section class="hero">
     <div><h1>What did the world search more?</h1><p class="lede">${PS.months.length/12>>0}+ years of real searches, monthly, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
-    <div class="cards">${PS.GAMES.map((g,k)=>{const sp=`<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>`;
-      if(g.id===ARCADE.DAILY.searchparty.game)return ARCADE.dailyCab('searchparty',{cls:'gc',style:'--c:'+g.c,h2:'tt',after:sp,btn:'pl',free:'#'+g.id});
-      return `<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>${sp}<p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`}).join('')}</div>
+    <div class="cards">${PS.GAMES.map(g=>{const ic=`<span class="gi" aria-hidden="true"><svg viewBox="0 0 72 72">${ICONS[g.id]||''}</svg></span>`;
+      if(g.id===ARCADE.DAILY.searchparty.game)return ARCADE.dailyCab('searchparty',{cls:'gc',style:'--c:'+g.c,icon:ic,h2:'tt',btn:'pl',free:'#'+g.id});
+      return `<a class="gc" href="#${g.id}" style="--c:${g.c}">${ic}<span class="tt">${g.t}</span><p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`}).join('')}</div>
     <section class="ex" aria-labelledby="ex-h"><h2 id="ex-h">How it works</h2><p>Every matchup is two real searches. Pick the one the world searched more, then see both curves since ${PS.esc(PS.mlabel(0).split(' ')[1])}.</p>
     <div class="row"><div class="sb a">${PS.GLASS}${PS.term(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.term(ex2)}</div></div></section>`;
   ARCADE.dailyMount(app);

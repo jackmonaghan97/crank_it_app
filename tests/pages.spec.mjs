@@ -15,17 +15,20 @@ for (const path of PAGES) {
   });
 }
 
-// The "About <game>" guide sits under the game across the full content width, not in a side column.
+// Under each game, after the ad banner: folded About, How to play, Tips and Sources sections, closed until tapped.
 for (const path of Object.values(GAMES)) {
-  test(`game guide on ${path} sits below the game at full width`, async ({ page, baseURL }) => {
+  test(`folded info sections under the game on ${path}`, async ({ page, baseURL }) => {
     const seen = await watch(page, baseURL);
     await page.goto(path);
-    const guide = page.locator('.cg-guide');
-    await expect(guide).toBeVisible();
-    const vw = page.viewportSize().width;
-    const [g, main] = await Promise.all([guide.boundingBox(), page.locator('main').boundingBox()]);
-    expect(g.width, 'guide width').toBeGreaterThanOrEqual(Math.min(600, vw - 64));
-    expect(g.y, 'guide starts below the game').toBeGreaterThanOrEqual(main.y + main.height - 1);
+    const folds = page.locator('details.cg-fold');
+    await expect(folds).toHaveCount(4);
+    await expect(folds.locator('summary')).toHaveText([/^About /, 'How to play', 'Tips', 'Sources']);
+    for (const d of await folds.all()) expect(await d.getAttribute('open'), 'starts closed').toBeNull();
+    const inOrder = await page.evaluate(() => { const [app, ad, info] = ['#app', 'main .banner', '.cg-info'].map(q => document.querySelector(q));
+      return !!(app.compareDocumentPosition(ad) & 4) && !!(ad.compareDocumentPosition(info) & 4); });
+    expect(inOrder, 'game, then the ad banner, then the folded sections').toBe(true);
+    await folds.first().locator('summary').click();
+    await expect(folds.first().locator('p').first()).toBeVisible();
     expectClean(seen);
   });
 }

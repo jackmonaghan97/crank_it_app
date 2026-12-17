@@ -52,7 +52,7 @@ SC.G.duel = function (app, opt) {
   const lowerWins = k => !SC.IND[k].hi;
   const srcOf = k => SC.IND[k].src ? `${SC.IND[k].src}, ${SC.IND[k].y}` : `World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2' : SC.IND[k].code}, ${SC.SNAP_YEAR}`;
   app.innerHTML = SC.head('duel', `Pick a stat from your card. Higher wins, except <b>infant deaths</b>.`) + `
-  <section class="stage" style="--c:#e8452c" aria-live="polite"><div id="body"></div></section>
+  <section class="stage" style="--c:#0076cc" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>125 per round won. Streaks multiply it.</p></div></div>`;
   let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;

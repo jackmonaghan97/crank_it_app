@@ -105,16 +105,22 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 `);
 if (CLIENT) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
-// Game guides: each game page gets a plain-HTML "About <game>" section after its <main>, with an intro, how to play each
-// mini-game (from the game's own rules.js, so it stays in step), where the data comes from and tips. It is in the page
-// before any script runs, so visitors, search engines and AdSense's content review all see it. Text lives in guides.json.
+// Game guides: each game page gets folded sections under the game, after the ad banner: About <game> (intro and where
+// the data comes from), How to play (from the game's own rules.js, so it stays in step) and Tips. The page's own
+// Sources footer folds the same way (class cg-fold in each game's HTML). They are closed <details>, so the page shows
+// just the game, but the text is in the page before any script runs, so visitors, search engines and AdSense's content
+// review all see it. Text lives in guides.json.
 const GUIDES = JSON.parse(readFileSync('guides.json', 'utf8'));
-const GUIDE_CSS = `<style>.cg-guide{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 8px;border-top:1px solid var(--line,#8884)}
-.cg-guide h2{font:800 clamp(24px,4vw,32px)/1.15 Montserrat,system-ui,sans-serif;margin:0 0 12px}
-.cg-guide h3{font:800 19px/1.25 Montserrat,system-ui,sans-serif;margin:26px 0 6px}
-.cg-guide p,.cg-guide li{font-size:16px;line-height:1.6}.cg-guide ol,.cg-guide ul{padding-left:22px;margin:6px 0}
-.cg-guide a{color:var(--link,inherit)}html:has(body.cg-playing) .cg-guide{display:none}</style>
-<script>addEventListener('hashchange',()=>document.body.classList.toggle('cg-playing',!!location.hash.slice(1)));addEventListener('DOMContentLoaded',()=>document.body.classList.toggle('cg-playing',!!location.hash.slice(1)))</script>
+const FOLD_CSS = `<style>.cg-fold{border-top:1px solid var(--line,#8884);font-size:16px;color:var(--ink,inherit)}
+.cg-info{margin-top:28px}.cg-info+footer{margin-top:0}footer .cg-fold{border-bottom:1px solid var(--line,#8884)}
+.cg-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;
+  font:800 18px/1.2 Montserrat,system-ui,sans-serif;color:var(--ink,inherit)}
+.cg-fold>summary::-webkit-details-marker{display:none}
+.cg-fold>summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}.cg-fold[open]>summary::after{content:"\\2212"}
+.cg-fold>summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.cg-fold>:not(summary){margin-top:0}.cg-fold[open]{padding-bottom:16px}
+.cg-fold h3{font:800 16px/1.3 Montserrat,system-ui,sans-serif;margin:18px 0 4px}.cg-fold p,.cg-fold li{line-height:1.6}
+.cg-fold ol,.cg-fold ul{padding-left:22px;margin:6px 0}.cg-fold a{color:var(--link,inherit)}</style>
 `;
 function guideHtml(src) {
   const g = GUIDES[src]; if (!g) return '';
@@ -125,27 +131,25 @@ function guideHtml(src) {
   const how = Object.entries(rules).map(([id, r]) => `<h3>${esc(titles[id] || id)}: ${esc(r.headline)}</h3>
 <ol>${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
 <p><strong>Scoring:</strong> ${esc(r.score)}</p>`).join('\n');
-  return `<section class="cg-guide" aria-labelledby="cg-guide-h">
-<h2 id="cg-guide-h">About ${esc(g.name)}</h2>
+  return `<section class="cg-info" aria-label="About this game">
+<details class="cg-fold"><summary>About ${esc(g.name)}</summary>
 ${g.intro.map(p => `<p>${esc(p)}</p>`).join('\n')}
-<h2 style="margin-top:34px">How to play</h2>
-${how}
-<h2 style="margin-top:34px">Where the data comes from</h2>
 <p>${esc(g.data)} <a href="/credits/">See all credits</a>.</p>
-<h2 style="margin-top:34px">Tips</h2>
+</details>
+<details class="cg-fold"><summary>How to play</summary>
+${how}
+</details>
+<details class="cg-fold"><summary>Tips</summary>
 <ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <p>Questions, a wrong fact or an idea? <a href="/contact/">Contact us</a> or read <a href="/about/">about Crank it!</a></p>
+</details>
 </section>
 `;
 }
 for (const [src, path] of Object.entries(GAMES)) {
   const f = join(OUT, path, 'index.html'), s = readFileSync(f, 'utf8'), gh = guideHtml(src);
-  if (gh && (s.split('</main>').length !== 2)) throw new Error(`${f}: needs exactly one </main> for the game guide`);
-  // The game pages lay out <main> between two ad rails in a 3-column .wrap grid, so the guide goes after that grid
-  // closes (after the right rail and the .wrap </div>); inside it, it would be squeezed into the right rail's column.
-  const AFTER_WRAP = /<\/main>(\s*<aside class="rail"[^]*?<\/aside>\s*<\/div>)/;
-  if (gh && !AFTER_WRAP.test(s)) throw new Error(`${f}: expected </main>, the right ad rail and the .wrap </div> for the game guide`);
-  if (gh) writeFileSync(f, s.replace('</head>', GUIDE_CSS + '</head>').replace(AFTER_WRAP, (m, rest) => '</main>' + rest + '\n' + gh));
+  if (gh && s.split('<footer><details class="cg-fold">').length !== 2) throw new Error(`${f}: expected one folded Sources <footer> after the ad banner, to put the game guide before`);
+  if (gh) writeFileSync(f, s.replace('</head>', FOLD_CSS + '</head>').replace('<footer><details class="cg-fold">', gh + '<footer><details class="cg-fold">'));
 }
 
 const files = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]);
