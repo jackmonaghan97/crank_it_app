@@ -261,7 +261,7 @@ SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
 SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
-  app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Statistics from the World Bank, plus flags, languages, driving sides, independence dates and history. Guess years, sort history, battle with country cards, bet on ranges, catch fake facts and spot misprints.</p></section>
+  app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Guess years, sort history, battle with country cards, bet on ranges, catch fake facts and fix misprints.</p></section>
   <div class="cabs">${SC.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
     if(g.id===ARCADE.DAILY.yearth.game)return ARCADE.dailyCab('yearth',{cls:'cab'+(g.dark?' dark':''),style:'--c:'+g.c,icon,free:'#'+g.id});
     const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
