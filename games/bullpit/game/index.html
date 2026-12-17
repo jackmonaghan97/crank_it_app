@@ -51,7 +51,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .cab:hover{transform:translateY(-3px)}
 .cab svg{width:72px;height:72px}
 .cab h2{margin:4px 0 0;font:800 24px/1.1 Unbounded,Montserrat,sans-serif}
-.cab p{margin:0;font-size:15px;opacity:.94;flex:1}
+.cab p{margin:0;font-size:15px;flex:1}
 .cab .play{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
 .cab .play span:last-child{background:#fff;color:#0a0f1e;border-radius:999px;padding:6px 14px}
 @media(max-width:700px){.cabs{grid-template-columns:minmax(0,1fr)}.cab:first-child{grid-column:auto}.cab{min-height:0}}
@@ -141,13 +141,13 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
 </header>
 <div class="tape mono" id="tape" aria-hidden="true"></div>
 <div class="wrap">
-  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <aside class="rail" aria-label="Advertisement space, left"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
     <footer id="foot"></footer>
   </main>
-  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
 
 <script src="data.js"></script>
