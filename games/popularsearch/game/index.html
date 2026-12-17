@@ -18,7 +18,7 @@
    PICTURE: two oversized search bars with a "vs" between them; big monthly line charts on reveal
    COLOUR and TYPE: white page (ink at night), tomato and electric blue for the two terms, sunshine accent; Montserrat throughout
    LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#111219);--ink:light-dark(#15161c,#f2f2f7);--soft:light-dark(#f6f0e6,#1b1d27);--line:light-dark(#e8e0d2,#2a2d3b);--muted:light-dark(#5d6070,#a3a6b8);--a:#ff5a36;--b:#2f49ff;--bl:light-dark(#2f49ff,#7d8cff);--sun:#ffc629;--ok:#14a85f;--no:#e0402a}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#111219);--ink:light-dark(#15161c,#f2f2f7);--soft:light-dark(#f6f0e6,#1b1d27);--line:light-dark(#e8e0d2,#2a2d3b);--muted:light-dark(#5d6070,#a3a6b8);--a:#f06414;--b:#2f49ff;--bl:light-dark(#2f49ff,#7d8cff);--sun:#ffc629;--ok:#14a85f;--no:#e0402a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -160,8 +160,8 @@ PS.VERB='searched';
 PS.term=t=>`<span class="nm">${PS.esc(t)}${PS.def(t)?`<span class="dfn">${PS.esc(PS.def(t))}</span>`:''}</span>`; /* name + its one-line definition */
 PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 PS.GAMES=[
-  {id:'versus',t:'Search Off',c:'#c84f00',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
-  {id:'curves',t:'Curve Match',c:'#814d00',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
+  {id:'versus',t:'Search Off',c:'#8247e0',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
+  {id:'curves',t:'Curve Match',c:'#4b2a96',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
 PS.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Popularity Contest',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES,daily:o.daily});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.

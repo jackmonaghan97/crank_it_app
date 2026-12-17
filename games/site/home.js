@@ -12,14 +12,14 @@
   /* The bar takes the colour of the game you are in (the same colour as its screen on the home page):
      background, text and the darker shadow under the popup button. Other pages keep the Crank it! orange. */
   const GAME_COLOURS = {
-    '/yearth/': ['#1d2bd8', '#fff', '#121c8f'],
+    '/yearth/': ['#1769c2', '#fff', '#0f4c8f'],
     '/stock-jock/': ['#0b7d56', '#fff', '#07563b'],
-    '/popularity-contest/': ['#ffc629', '#14110f', '#c99400']
+    '/popularity-contest/': ['#6a3fc8', '#fff', '#4b2a96']
   };
   const gc = Object.keys(GAME_COLOURS).find(p => location.pathname.startsWith(p));
   if (gc) ['--ckb', '--ckt', '--cks'].forEach((v, i) => document.documentElement.style.setProperty(v, GAME_COLOURS[gc][i]));
   const CSS = `
-:root{--ckb:#ff5a36;--ckt:#fff;--cks:#c8401f}
+:root{--ckb:#f06414;--ckt:#fff;--cks:#b84a08}
 .ck-bar{position:sticky;top:0;z-index:9000;display:flex;align-items:center;padding:0 max(3vw,8px);background:var(--ckb);color:var(--ckt);
   padding-top:env(safe-area-inset-top);font-family:Montserrat,system-ui,sans-serif}
 .ck-home{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;color:var(--ckt);text-decoration:none;

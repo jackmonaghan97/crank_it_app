@@ -46,7 +46,7 @@
   /* every game on the platform; the end screen suggests a different one after each finish */
   A.HOME = 'https://claude.ai/artifact/H4BnMfnfhPKo4oXBbiaBhY';
   A.SITE = [
-    {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
+    {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1769c2', d: 'Guess years, sort history and battle with country cards.'},
     {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Five years of stocks in three quick games.'},
     {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
@@ -128,7 +128,7 @@
       x.beginPath(); x.ellipse(-r * .35, -r * .25, r * .42, r * .3, .5, 0, TAU); x.fill(); x.beginPath(); x.ellipse(r * .4, r * .35, r * .35, r * .42, -.3, 0, TAU); x.fill(); x.restore();
       x.strokeStyle = 'rgb(255 255 255/.7)'; x.lineWidth = Math.max(1, r * .08); x.beginPath(); x.ellipse(0, 0, r * .45, r, 0, 0, TAU); x.moveTo(-r, 0); x.lineTo(r, 0); x.stroke();
       x.beginPath(); x.arc(0, 0, r, 0, TAU); x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .1); x.stroke(); },
-    clock(x, r) { x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .16; x.strokeStyle = '#1d2bd8'; x.stroke();
+    clock(x, r) { x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.lineWidth = r * .16; x.strokeStyle = '#1769c2'; x.stroke();
       x.strokeStyle = '#14110f'; x.lineWidth = r * .12; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r * .6); x.moveTo(0, 0); x.lineTo(r * .45, 0); x.stroke(); },
     arrow(x, r) { x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .8, 0); x.lineTo(r * .32, 0); x.lineTo(r * .32, r); x.lineTo(-r * .32, r); x.lineTo(-r * .32, 0); x.lineTo(-r * .8, 0); x.closePath();
       x.fillStyle = '#19c37d'; x.fill(); x.strokeStyle = '#14110f'; x.lineWidth = Math.max(1.5, r * .12); x.stroke(); },
