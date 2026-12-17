@@ -42,6 +42,18 @@ header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
 header nav a:hover{background:rgb(255 255 255/.16)}
+.gm{position:relative}
+.gmb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;cursor:pointer;font:600 15px Montserrat,sans-serif;padding:10px 14px;border-radius:999px}
+.gmb:hover,.gmb[aria-expanded=true]{background:rgb(255 255 255/.16)}.gmb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gmb svg{width:12px;height:12px;transition:transform .2s}.gmb[aria-expanded=true] svg{transform:rotate(180deg)}
+.gmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:270px;max-height:calc(100vh - 90px);overflow:auto;margin:0;padding:8px;list-style:none;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 12px 32px rgb(0 0 0/.22)}
+.gmenu[hidden]{display:none}
+header nav .gmenu a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;font-size:15px}
+header nav .gmenu a:hover{background:var(--soft)}
+.gmenu svg{flex:none;width:28px;height:28px;border-radius:7px;padding:4px}
+.gmenu small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.gmenu .dg{font-weight:800;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:6px}
+.gmenu .dg span{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--tom);color:#fff}
 .dpill,.menu{display:none;align-items:center;gap:6px;min-height:40px;border-radius:999px;font:800 14px Montserrat,sans-serif;padding:0 14px;text-decoration:none;flex:none}
 .dpill{margin-left:auto;background:#fff;color:#c63a1c}
 .menu{border:0;cursor:pointer;background:rgb(0 0 0/.16);color:#fff}.menu svg{width:16px;height:16px}
@@ -142,7 +154,10 @@ footer [data-legal]{font-weight:600}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
- header.open nav{display:grid}header nav a[href="#daily"]{display:none}header nav a{padding:12px 10px;font-size:16px}}
+ header.open nav{display:grid}header nav>a[href="#daily"]{display:none}header nav a{padding:12px 10px;font-size:16px}
+ .gm{grid-column:1/-1}.gmb{width:100%;justify-content:space-between;padding:12px 10px;font-size:16px;border-radius:12px}
+ .gmenu{position:static;width:auto;max-height:none;margin:2px 0 6px;background:rgb(0 0 0/.14);color:#fff;box-shadow:none}
+ header nav .gmenu a:hover{background:rgb(255 255 255/.12)}.gmenu small{color:rgb(255 255 255/.75)}.gmenu .dg{border-color:rgb(255 255 255/.25)}}
 @media(max-width:600px) and (prefers-reduced-motion:no-preference){header.open nav{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}}
 </style>
 </head>
@@ -151,7 +166,7 @@ footer [data-legal]{font-weight:600}
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
   <a class="dpill" href="#daily">Daily</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="secnav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
-  <nav aria-label="Sections" id="secnav"><a href="#daily">Daily</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections" id="secnav"><a href="#daily">Daily</a><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
 </div></header>
 
 <section class="band hero" id="top">
@@ -310,8 +325,13 @@ if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMou
 {const hd=document.querySelector('header'),mb=hd.querySelector('.menu');
   const shut=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
   mb.addEventListener('click',()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))});
-  hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){shut();mb.focus()}});}
+  hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a')){shut();gshut()}});
+  /* Games opens a list: Daily games first, then every mini-game (filled in below, once the list of mini-games exists) */
+  const gb=hd.querySelector('.gmb'),gm=document.getElementById('gmenu');
+  const gshut=()=>{gm.hidden=true;gb.setAttribute('aria-expanded','false')};
+  gb.addEventListener('click',()=>{const o=gm.hidden;gm.hidden=!o;gb.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!gm.hidden&&!e.target.closest('.gm'))gshut()});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!gm.hidden){gshut();gb.focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
 
 /* Every game, grouped by family with its data source. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
@@ -325,6 +345,7 @@ const all=fams.flatMap(f=>f.modes);
 const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
 const word=n=>NUM[n]||String(n);
 document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
+document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
 document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
 /* Badge art: one drawing per badge in shared/rewards.js, on a 48 by 48 grid. The medal behind it takes the colour c and ring r. */
