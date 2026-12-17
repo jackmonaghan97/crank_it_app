@@ -47,7 +47,7 @@
   A.HOME = 'https://claude.ai/artifact/H4BnMfnfhPKo4oXBbiaBhY';
   A.SITE = [
     {brand: 'Yearth', path: '/yearth/', url: 'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS', c: '#1d2bd8', d: 'Guess years, sort history and battle with country cards.'},
-    {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Six months of the stock market in three quick games.'},
+    {brand: 'Stock Jock', path: '/stock-jock/', url: 'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf', c: '#0c8a5f', d: 'Five years of stocks in three quick games.'},
     {brand: 'Popularity Contest', path: '/popularity-contest/', url: 'https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3', c: '#2f49ff', d: 'What did the world search more? Real Google Trends data.'}
   ];
 
@@ -61,6 +61,7 @@
 
   const CSS = `
 .ae{text-align:center}
+.ae{scroll-margin-top:72px}
 .ae-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 14px 18px;margin-bottom:14px}
 .ae-hero.win{background:#fff;color:#14110f}
 .ae-hero.lose{background:color-mix(in srgb,currentColor 12%,transparent);border:2px solid color-mix(in srgb,currentColor 28%,transparent)}
@@ -154,7 +155,7 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, x = cv.getContext('2d');
     if (!x) { if (!canvas) cv.remove(); return; }
     cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const kinds = A.CELEBRATE[brand] || ['globe', 'arrow', 'lens'], R = Math.random, P = [], S = Math.min(W, H), sz = S * .032 + 7;
+    const kinds = A.CELEBRATE[brand] || ['globe', 'arrow', 'lens'], R = Math.random, P = [], S = Math.min(W, H), phone = W < 600, sz = (S * .032 + 7) * (phone ? .6 : 1);  /* smaller pieces on phones */
     const add = (px, py, ang, spd, o) => P.push(Object.assign({x: px, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: R() * TAU, vr: (R() - .5) * .35,
       s: sz * (.75 + R() * .7), kind: kinds[P.length % kinds.length], k: P.length, age: 0, g: .28, ph: R() * 6}, o || {}));
     const n = big ? 34 : 18;
@@ -166,7 +167,7 @@
     const cx = W / 2, cy = H * .42;
     for (let k = 0; k < (big ? 26 : 12); k++) { const a = R() * TAU; add(cx, cy, a, (5 + R() * 9) * S / 700, {g: .18, age: -4}); }      /* burst from the middle */
     for (let k = 0; k < (big ? 24 : 10); k++) add(R() * W, -30 - R() * H * .3, Math.PI / 2, 2 + R() * 3, {g: .2});                 /* shower from the top */
-    for (let k = 0; k < (big ? 30 : 14); k++) { const a = R() * TAU; add(cx, cy, a, (8 + R() * 10) * S / 700, {kind: 'spark', s: 4 + R() * 7, g: .05, age: -4}); }
+    for (let k = 0; k < (big ? 30 : 14); k++) { const a = R() * TAU; add(cx, cy, a, (8 + R() * 10) * S / 700, {kind: 'spark', s: (4 + R() * 7) * (phone ? .6 : 1), g: .05, age: -4}); }
     const T = 2000, t0 = performance.now();
     function frame(now) {
       if (!cv.isConnected) return;
@@ -209,7 +210,7 @@
     const did = !o.daily && A.dailyFor ? A.dailyFor(o.brand) : null, dg = did && !A.daily.status(did).done ? A.DAILY[did] : null;
     if (!up && !site && !dg) return '';
     return `<div class="ae-next"><h3>Keep playing</h3>
-      ${dg ? `<a class="ae-up" href="#daily" style="--c:${esc(dg.c)}"><span class="t"><small>Today's daily puzzle · #${A.day().n}</small><b>${esc(dg.title)}</b><span class="d">Same puzzle for everyone today. Keep your streak going.</span></span><span class="go2">Play daily</span></a>` : ''}
+      ${dg ? `<a class="ae-up" href="#daily" style="--c:${esc(dg.c)}"><span class="t"><small>Today's daily puzzle</small><b>${esc(dg.title)}</b><span class="d">Same puzzle for everyone today. Keep your streak going.</span></span><span class="go2">Play daily</span></a>` : ''}
       ${up ? `<a class="ae-up" href="#${esc(up.id)}" style="--c:${esc(up.c || '#14110f')}"><span class="t"><small>Up next in ${esc(o.brand)}</small><b>${esc(up.t)}</b>${up.d ? `<span class="d">${esc(up.d)}</span>` : ''}</span><span class="go2">Play now</span></a>` : ''}
       ${rest.length ? `<div class="ae-more">${rest.map(x => `<a href="#${esc(x.id)}" style="--c:${esc(x.c || '#14110f')}"><i></i>${esc(x.t)}</a>`).join('')}</div>` : ''}
       ${site ? `<a class="ae-site" href="${esc(site.url)}" target="_blank" rel="noopener" style="--c:${esc(site.c)}"><span class="t"><small>Try another game</small><b>${esc(site.brand)}</b><span class="d">${esc(site.d)}</span></span><span class="go2">Play</span></a>` : ''}
@@ -242,7 +243,7 @@
       if (!good && o.mode !== 'match') sub = (o.detail ? o.detail + ' · ' : '') + `${o.right} of ${o.of} right. ` + (o.right > 0 ? 'Half right earns the celebration.' : 'Every round is a fresh chance.');
     }
     const big = win; win = good;
-    if (dy && dy.revisit) { win = false; h = `Daily #${dy.n} done`; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
+    if (dy && dy.revisit) { win = false; h = 'Daily done'; sub = "You've played today's puzzle. A new one unlocks at midnight."; }
     const k = dy ? A.daily.streak(dy.id) : null;
     /* stars (shared/rewards.js): 1 to 3 per mini-game, the best kept; then any badges this game unlocked */
     const R = !!(A.stars && A.starsFor), nStars = R ? A.starsFor(o.total, o.max) : 0;
@@ -252,13 +253,13 @@
     if (R) A.rewardsCss();
     const starBox = st ? `${A.starsHtml(st.n, true)}<p class="ax-snote">${st.up ? `${st.n} star${st.n > 1 ? 's' : ''}<span class="ae-tag">NEW</span>` : st.prev !== null && st.prev > st.n ? `Your best: ${st.prev} star${st.prev > 1 ? 's' : ''}` : `${st.n} of 3 stars`}${A.starsNeed(st.n, o.max, f) ? ` · ${esc(A.starsNeed(st.n, o.max, f))}` : ''}</p>` : '';
     const badgeBox = fresh.length ? `<div class="ax-new"><h3>${fresh.length > 1 ? `${fresh.length} badges unlocked` : 'Badge unlocked'}</h3><ul>${fresh.map(x => `<li>${A.medal(x)}<span><b>${esc(x.t)}</b>${esc(x.d)}</span></li>`).join('')}</ul><a href="${esc(A.HOME)}#badges" target="_blank" rel="noopener">See all your badges</a></div>` : '';
-    const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily #${dy.n}</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
+    const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
       ${k.milestone ? `<span class="ax-ms">${A.ico('medal')}${k.count}-day milestone!</span>` : ''}
       ${k.count ? `<span class="s">${A.ico('flame')}${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
       ${k.saved ? '<span class="ax-frz">' + A.ico('ice') + 'A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">${A.ico('ice')}7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">${A.ico('ice')}${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
       <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
     const y = dy && dy.yesterday;
-    const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers${y.n ? ` (#${y.n})` : ''}</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
+    const yBox = y && y.items && y.items.length ? `<div class="ae-yd"><h3>Yesterday's answers</h3><ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
     const tag = (b.newBest || b.first) && (win || o.mode !== 'match') ? '<span class="ae-tag">NEW</span>' : '';
     el.innerHTML = `<div class="ae pop">
       <div class="ae-hero ${win ? 'win' : 'lose'}" role="status">${win ? TROPHY : RETRY}<p class="ae-h">${esc(h)}</p><p class="ae-sub">${esc(sub)}</p></div>
@@ -286,6 +287,9 @@
       else try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
     };
     const first = el.querySelector(dy ? '[data-a=share]' : '[data-a=again]'); if (first) first.focus({preventScroll: true});
+    /* bring the result to the top of the screen, so nobody has to scroll up from the last question to see it */
+    const box = el.querySelector('.ae'), top = box ? box.getBoundingClientRect().top : 0;
+    if (box && (top < 0 || top > innerHeight / 3)) box.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     if (dy) A.dailyMount(el);
     el.querySelectorAll('a[href="#daily"]').forEach(x => x.addEventListener('click', e => { /* already on #daily (after a practice round): reload the route */
       if (location.hash === '#daily') { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }));

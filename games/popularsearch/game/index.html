@@ -90,7 +90,6 @@ footer p{margin:0 0 6px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);display:none;z-index:2}
 /* curves */
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .cv{border:2px solid var(--line);border-radius:16px;padding:10px 10px 4px;background:var(--bg);text-align:left;width:100%}
 .cv.sel{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
 .cv.ok{border-color:var(--ok)}.cv.no{border-color:var(--no)}
@@ -110,6 +109,10 @@ footer p{margin:0 0 6px}
 .chip{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
 .chip .dfn{font-size:12.5px;margin-top:2px}.chip.on .dfn{color:#15161c}
 .cv .lab .t{display:flex;flex-direction:column}.cv .lab .t .dfn{font-size:12.5px}
+.cv .lab .ph{display:none}
+/* Phones: keep all four terms and all four curves on about one screen, so matching needs little scrolling. */
+@media(max-width:600px){.cv .lab .ph{display:inline}.cgrid{gap:8px}.cv{padding:8px 6px 2px}.cv .fig.sm{min-height:120px}.cv .lab{font-size:14px;gap:6px}.cv .lab .pc{display:none}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.chip{width:100%;padding:6px 12px;min-height:44px;border-radius:16px}}
 .hint{font-size:14px;color:var(--muted);margin:0 0 6px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
 </style>
@@ -194,7 +197,7 @@ function landing(app){
   const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
   const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
   app.innerHTML=`<section class="hero">
-    <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
+    <div><h1>What did the world search more?</h1><p class="lede">${PS.months.length/12>>0}+ years of real searches, monthly, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
     <div class="cards">${PS.GAMES.map((g,k)=>{const sp=`<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>`;
       if(g.id===ARCADE.DAILY.searchparty.game)return ARCADE.dailyCab('searchparty',{cls:'gc',style:'--c:'+g.c,h2:'tt',after:sp,btn:'pl',free:'#'+g.id});
       return `<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>${sp}<p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`}).join('')}</div>

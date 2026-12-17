@@ -35,19 +35,17 @@ SC.duelDaily = n => {
   }
   return you.map((d, r) => ({you: d, cpu: cpu[r], keys: D.offer(d, cpu[r], rand)}));
 };
-/* yesterday's duels: the stat that won each one by the most, and one fun fact */
+/* yesterday's duels: the stat that won each one by the most */
 SC.duelYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const rand = ARCADE.rng('fact' + y.key), facts = [];
   const items = SC.duelDaily(y.n).map(({you, cpu, keys}) => {
     const ratio = k => Math.max(you[k], cpu[k]) / Math.max(Math.min(you[k], cpu[k]), 1e-9);
     const best = keys.filter(k => SC.duelKit.wins(you, cpu, k)).sort((a, b) => ratio(b) - ratio(a))[0];
     if (!best) return `${you.c} v ${cpu.c}: no winning stat`;
-    const m = SC.IND[best], r = ratio(best), hi = you[best] >= cpu[best] ? you : cpu, lo = hi === you ? cpu : you;
-    if (r >= 3 && isFinite(r)) facts.push(`${m.k}: ${hi.c} has ${r >= 10 ? Math.round(r).toLocaleString('en-US') : r.toFixed(1)} times the figure of ${lo.c} (${m.fmt(hi[best])} v ${m.fmt(lo[best])}).`);
+    const m = SC.IND[best];
     return `${you.c} v ${cpu.c}: ${m.k} (${m.fmt(you[best])} v ${m.fmt(cpu[best])})`;
   });
-  return {n: y.n, items, fact: facts.length ? facts[Math.floor(rand() * facts.length)] : ''};
+  return {n: y.n, items};
 };
 SC.G.duel = function (app, opt) {
   const D = SC.duelKit, N = D.N, $ = id => app.querySelector('#' + id);
@@ -112,7 +110,7 @@ SC.G.duel = function (app, opt) {
   }
   function finish(revisit) {
     const grid = log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join('');
-    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle #${ARCADE.day().n} · ` : '') + `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
+    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
       rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
       head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost' : 'Tie']),
       share: grid, again: () => start(false),

@@ -28,6 +28,8 @@
 .ar.dark .ar-go{background:#14110f;color:#fff}
 .ar-help{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--c);background:transparent;color:inherit;font:700 15px Montserrat,Sora,sans-serif;cursor:pointer}
 .ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}
+.ar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}.ar-row>h1,.ar-row>h2{margin:0}.ar-row .ar-help{margin:0;flex:none}
+@media(max-width:370px){.ar-row{flex-wrap:nowrap;gap:8px}.ar-row>h1,.ar-row>h2{font-size:22px;white-space:nowrap}.ar-row .ar-help{font-size:13px;padding:4px 10px 4px 6px;gap:6px}.ar-row .ar-help i{width:24px;height:24px;font-size:14px}}
 .ar-help:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
 .ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
 .ar-dim .ar{width:100%;max-width:640px}
@@ -71,7 +73,14 @@
       b.type = 'button'; b.className = 'ar-help'; b.style.setProperty('--c', o.c || '#14110f');
       b.innerHTML = '<i aria-hidden="true">?</i>How to play';
       b.onclick = () => A.howTo(o);
-      app.prepend(b);
+      /* a game that opens with a bare title (Popularity Contest) gets the button on the same line, to its right */
+      const t = app.firstElementChild;
+      if (t && /^H[12]$/.test(t.tagName)) {
+        const row = document.createElement('div');
+        row.className = 'ar-row';
+        t.replaceWith(row);
+        row.append(t, b);
+      } else app.prepend(b);
       return;
     }
     app.innerHTML = `<div class="ar-top"><h1>${esc(o.title)}</h1><a href="#">← All games</a></div>
