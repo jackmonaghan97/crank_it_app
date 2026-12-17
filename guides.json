@@ -1,5 +1,5 @@
 {
-  "_help": "Text for the game guides that build.mjs adds to the About us page (one section per game), so the site has readable content for visitors and search engines (and for Google AdSense's content review) before any game script runs. Keys are the game folders in games/. The 'How to play' part is built from each game's own rules.js, so only the intro, data and tips live here.",
+  "_help": "Text for the folded 'About <game>', 'How to play' and 'Tips' sections that build.mjs adds under each game (after the ad banner), so the page has readable content for visitors and search engines (and for Google AdSense's content review) before the game script runs. Keys are the game folders in games/. The 'How to play' part is built from each game's own rules.js, so only the intro, data and tips live here.",
   "yearth": {
     "name": "Yearth",
     "intro": [

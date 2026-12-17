@@ -15,16 +15,20 @@ for (const path of PAGES) {
   });
 }
 
-// The "About <game>" guides live on the About us page only, not under the games.
-test('game guides are on the About us page', async ({ page, baseURL }) => {
-  const seen = await watch(page, baseURL);
-  await page.goto('/about/');
-  for (const path of Object.values(GAMES)) await expect(page.locator(`section.cg-guide#${path.replaceAll('/', '')}`)).toBeVisible();
-  expectClean(seen);
-});
+// Under each game, after the ad banner: folded About, How to play, Tips and Sources sections, closed until tapped.
 for (const path of Object.values(GAMES)) {
-  test(`no game guide under the game on ${path}`, async ({ page }) => {
+  test(`folded info sections under the game on ${path}`, async ({ page, baseURL }) => {
+    const seen = await watch(page, baseURL);
     await page.goto(path);
-    await expect(page.locator('.cg-guide')).toHaveCount(0);
+    const folds = page.locator('details.cg-fold');
+    await expect(folds).toHaveCount(4);
+    await expect(folds.locator('summary')).toHaveText([/^About /, 'How to play', 'Tips', 'Sources']);
+    for (const d of await folds.all()) expect(await d.getAttribute('open'), 'starts closed').toBeNull();
+    const inOrder = await page.evaluate(() => { const [app, ad, info] = ['#app', 'main .banner', '.cg-info'].map(q => document.querySelector(q));
+      return !!(app.compareDocumentPosition(ad) & 4) && !!(ad.compareDocumentPosition(info) & 4); });
+    expect(inOrder, 'game, then the ad banner, then the folded sections').toBe(true);
+    await folds.first().locator('summary').click();
+    await expect(folds.first().locator('p').first()).toBeVisible();
+    expectClean(seen);
   });
 }

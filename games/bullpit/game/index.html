@@ -58,12 +58,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 /* phones: compact rows, icon on the left */
 @media(max-width:560px){.cabs{gap:12px}.cab{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:3px;padding:14px 16px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 50%,#000)}.cab>*{grid-column:2}.cab>svg{grid-column:1;grid-row:1/span 3;width:48px;height:48px;align-self:start}.cab h2{margin:0;font-size:20px}.cab p{font-size:14px}.cab .play{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
-.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-@media(max-width:700px){.about{grid-template-columns:1fr}}
 .tips div{background:var(--soft);border-radius:16px;padding:14px}
-.about b,.tips b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
-.about p,.tips p{margin:0;font-size:15px;color:var(--muted)}
-.about div{border-top:3px solid currentColor;padding-top:10px}
+.tips b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
+.tips p{margin:0;font-size:15px;color:var(--muted)}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .ghead h1{margin:0;font:800 clamp(28px,4.5vw,38px)/1.05 Unbounded,Montserrat,sans-serif;flex:1;letter-spacing:-.02em}
@@ -146,7 +143,7 @@ button.srow:hover:not(:disabled){border-color:#0a0f1e}
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
-    <footer id="foot"></footer>
+    <footer><details class="cg-fold"><summary>Sources</summary><div id="foot"></div></details></footer>
   </main>
   <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
@@ -235,8 +232,7 @@ function landing(app){
   app.innerHTML=`<section class="hero"><h1>Five years of stocks in three quick games</h1><p>Real numbers on the 100 companies in the Nasdaq-100 index: prices, market caps, revenue and margins from public SEC filings. Battle company cards, run a pair trade and tell two stocks apart on the ghost chart.</p></section>
   <div class="cabs">${BP.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
     if(g.id===ARCADE.DAILY.stockjock.game)return ARCADE.dailyCab('stockjock',{cls:'cab',style:'--c:'+g.c,icon,free:'#'+g.id});
-    const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Stock Jock',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Stock Jock',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>
-  <div class="about"><div><b>Real data only</b><p>Every number comes from public SEC data. Window: ${BP.WIN}.</p></div><div><b>The Nasdaq-100</b><p>All 100 current members, including foreign names like ASML and Arm. Market caps are worked out from SEC data.</p></div><div><b>Free, no sign-up</b><p>Your best scores are saved in your own browser.</p></div></div>`;
+    const b=BP.best(g.id);return `<a class="cab" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+(g.id==='pair'?'$':'')+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Stock Jock',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Stock Jock',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>`;
   ARCADE.dailyMount(app);
 }
 function tape(){
