@@ -31,11 +31,12 @@ SC.RULES = {
   "score": "Narrower range, more points. A miss scores 0."
  },
  "misprint": {
-  "headline": "Spot the misprint",
+  "headline": "Fix the misprint",
   "steps": [
-   "Three facts about a country in one year. One is wrong. Tap it."
+   "Three facts about a country in one year. One number is a misprint, marked in red.",
+   "Use the other facts as clues and pick the real figure from three choices."
   ],
-  "score": "1,000 for each one you catch."
+  "score": "1,000 for each one you fix. Streaks multiply it."
  },
  "impostor": {
   "headline": "Find the fake fact",
