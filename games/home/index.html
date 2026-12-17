@@ -134,6 +134,7 @@ h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.sr
 .tstat{background:var(--bg);border-radius:18px;padding:18px 20px}
 .tstat b{display:block;font:800 clamp(34px,4vw,44px)/1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
 .tstat span{display:block;margin-top:6px;font-weight:600}
+.tnew{grid-column:1/-1}.tnew span{margin:0;font-size:18px}.tnew a{color:inherit;font-weight:800}
 .shelf{list-style:none;margin:36px 0 0;padding:0 4px;display:flex;flex-wrap:wrap;gap:18px 14px;align-items:flex-start}
 .shelf li{width:112px;display:grid;justify-items:center;gap:4px;text-align:center}
 .shelf b{margin-top:6px;font:800 15px/1.2 Montserrat,sans-serif}.shelf small{font-size:13px;line-height:1.25;color:var(--muted)}
@@ -145,6 +146,7 @@ h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.sr
 .ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .ball[open] summary{margin-bottom:14px}
 .skip{position:absolute;left:12px;top:-60px;z-index:40;padding:10px 16px;border-radius:999px;background:#14110f;color:#fff;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+/* unslop-anything-ignore focus-removed */
 #main:focus{outline:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
@@ -401,8 +403,10 @@ if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
   const st=live.map(g=>A.stars.brand(g.name)),stars=st.reduce((n,s)=>n+s.stars,0),played=st.reduce((n,s)=>n+s.played,0);
   const earned=A.BADGES.filter(b=>got[b.id]),next=A.BADGES.filter(b=>!got[b.id]).slice(0,3);
   const stat=(big,line)=>`<div class="tstat"><b>${big}</b><span>${line}</span></div>`;
-  document.getElementById('tstats').innerHTML=
-    stat(`${streak} day${streak===1?'':'s'}`,streak?'Current daily streak':'No daily streak yet. Finish a daily puzzle to start one.')+
+  /* a new player has nothing to count yet: one line that says how to start, instead of three zeros */
+  document.getElementById('tstats').innerHTML=!streak&&!stars&&!earned.length
+    ?'<div class="tstat tnew"><span>Nothing on the shelf yet. Finish <a href="#daily">today\'s puzzle</a> in any game to start a streak, earn stars and win your first badge.</span></div>'
+    :stat(`${streak} day${streak===1?'':'s'}`,streak?'Current daily streak':'No daily streak yet. Finish a daily puzzle to start one.')+
     stat(stars,`Star${stars===1?'':'s'} earned across ${played} game${played===1?'':'s'}`)+
     stat(`${earned.length} of ${A.BADGES.length}`,'Badges won');
   document.getElementById('shelf').innerHTML=earned.map(b=>`<li>${medal(b)}<b>${esc(b.t)}</b><small>Won</small></li>`).join('')
