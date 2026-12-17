@@ -155,7 +155,7 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, x = cv.getContext('2d');
     if (!x) { if (!canvas) cv.remove(); return; }
     cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const kinds = A.CELEBRATE[brand] || ['globe', 'arrow', 'lens'], R = Math.random, P = [], S = Math.min(W, H), sz = S * .032 + 7;
+    const kinds = A.CELEBRATE[brand] || ['globe', 'arrow', 'lens'], R = Math.random, P = [], S = Math.min(W, H), phone = W < 600, sz = (S * .032 + 7) * (phone ? .6 : 1);  /* smaller pieces on phones */
     const add = (px, py, ang, spd, o) => P.push(Object.assign({x: px, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: R() * TAU, vr: (R() - .5) * .35,
       s: sz * (.75 + R() * .7), kind: kinds[P.length % kinds.length], k: P.length, age: 0, g: .28, ph: R() * 6}, o || {}));
     const n = big ? 34 : 18;
@@ -167,7 +167,7 @@
     const cx = W / 2, cy = H * .42;
     for (let k = 0; k < (big ? 26 : 12); k++) { const a = R() * TAU; add(cx, cy, a, (5 + R() * 9) * S / 700, {g: .18, age: -4}); }      /* burst from the middle */
     for (let k = 0; k < (big ? 24 : 10); k++) add(R() * W, -30 - R() * H * .3, Math.PI / 2, 2 + R() * 3, {g: .2});                 /* shower from the top */
-    for (let k = 0; k < (big ? 30 : 14); k++) { const a = R() * TAU; add(cx, cy, a, (8 + R() * 10) * S / 700, {kind: 'spark', s: 4 + R() * 7, g: .05, age: -4}); }
+    for (let k = 0; k < (big ? 30 : 14); k++) { const a = R() * TAU; add(cx, cy, a, (8 + R() * 10) * S / 700, {kind: 'spark', s: (4 + R() * 7) * (phone ? .6 : 1), g: .05, age: -4}); }
     const T = 2000, t0 = performance.now();
     function frame(now) {
       if (!cv.isConnected) return;
