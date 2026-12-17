@@ -251,11 +251,11 @@
     const fresh = R ? A.badges.drain() : [];
     if (R) A.rewardsCss();
     const starBox = st ? `${A.starsHtml(st.n, true)}<p class="ax-snote">${st.up ? `${st.n} star${st.n > 1 ? 's' : ''}<span class="ae-tag">NEW</span>` : st.prev !== null && st.prev > st.n ? `Your best: ${st.prev} star${st.prev > 1 ? 's' : ''}` : `${st.n} of 3 stars`}${A.starsNeed(st.n, o.max, f) ? ` · ${esc(A.starsNeed(st.n, o.max, f))}` : ''}</p>` : '';
-    const badgeBox = fresh.length ? `<div class="ax-new"><h3>${fresh.length > 1 ? `${fresh.length} badges unlocked` : 'Badge unlocked'}</h3><ul>${fresh.map(x => `<li><i aria-hidden="true">${x.i}</i><span><b>${esc(x.t)}</b>${esc(x.d)}</span></li>`).join('')}</ul><a href="${esc(A.HOME)}#badges" target="_blank" rel="noopener">See all your badges</a></div>` : '';
+    const badgeBox = fresh.length ? `<div class="ax-new"><h3>${fresh.length > 1 ? `${fresh.length} badges unlocked` : 'Badge unlocked'}</h3><ul>${fresh.map(x => `<li>${A.medal(x)}<span><b>${esc(x.t)}</b>${esc(x.d)}</span></li>`).join('')}</ul><a href="${esc(A.HOME)}#badges" target="_blank" rel="noopener">See all your badges</a></div>` : '';
     const dayBox = dy ? `<div class="ae-day"><span class="k">${esc((A.DAILY[dy.id] || {}).brand || o.brand)} daily #${dy.n}</span><span class="g" aria-label="Your result">${esc(dy.grid)}</span>
-      ${k.milestone ? `<span class="ax-ms">🏅 ${k.count}-day milestone!</span>` : ''}
-      ${k.count ? `<span class="s">${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
-      ${k.saved ? '<span class="ax-frz">🧊 A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">🧊 7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
+      ${k.milestone ? `<span class="ax-ms">${A.ico('medal')}${k.count}-day milestone!</span>` : ''}
+      ${k.count ? `<span class="s">${A.ico('flame')}${esc(A.streakText(k.count))}</span>` : ''}${k.best > k.count ? `<span class="s none">Best streak: ${k.best} days</span>` : ''}
+      ${k.saved ? '<span class="ax-frz">' + A.ico('ice') + 'A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">${A.ico('ice')}7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">${A.ico('ice')}${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
       <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
     const y = dy && dy.yesterday;
     const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers${y.n ? ` (#${y.n})` : ''}</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
