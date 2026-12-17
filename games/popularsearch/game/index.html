@@ -54,7 +54,7 @@ h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,Montserrat,sans-serif;margin:0
 .sb.a{border-color:var(--a)}.sb.b{border-color:var(--b)}
 .vs{font:800 13px Montserrat,sans-serif;background:var(--sun);color:#15161c;border-radius:999px;padding:3px 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.gc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
+.gc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
 .gc:hover{border-color:var(--c)}
 .gc .tt{font:800 24px/1.1 Unbounded,Montserrat,sans-serif;color:var(--c)}
 .gc p{margin:0;color:var(--muted)}
@@ -63,7 +63,10 @@ h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,Montserrat,sans-serif;margin:0
 .gc .pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:16px}
 .gc .pl svg{width:14px;height:14px}
 .gc:hover .pl{filter:brightness(1.08)}
-.gc .gi{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--c)}.gc .gi svg{width:38px;height:38px}
+/* icon on the left, the name and text to its right (as in the other games' cards); the play row spans the card */
+.gc>*{grid-column:2}.gc>.play{grid-column:1/-1}
+.gc>.gi{grid-column:1;grid-row:1/span 3;align-self:start;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--c)}
+.gc .gi svg{width:38px;height:38px}
 .gc h2.tt{margin:0}.gc.today{outline-color:var(--c);outline-offset:-3px}.gc .today-tag{background:var(--c);color:#fff}.gc .free,.gc .today-note{color:var(--ink)}
 footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 footer p{margin:0 0 6px}
