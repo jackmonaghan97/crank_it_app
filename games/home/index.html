@@ -161,8 +161,8 @@ footer [data-legal]{font-weight:600}
       <p>Three quick games built on real facts, with a new puzzle in each one every day. About three minutes each, free, no sign-up.</p>
     </div>
     <div class="crankbox">
-      <button class="crank" id="crank" type="button" aria-label="Turn the crank to pick a game for me" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
-      <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">It flips through the screens and tunes in one of today's games.</p></div>
+      <button class="crank" id="crank" type="button" aria-label="Turn the crank to open a random mini-game" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
+      <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">It spins and drops you straight into a random game.</p></div>
     </div>
   </div>
   <div class="ttl">
@@ -288,21 +288,23 @@ const hall=document.getElementById('daily');hall.innerHTML=GAMES.map(board).join
 hall.style.setProperty('--n',GAMES.length);
 if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);}
 
-/* Turn the crank: the handle spins, a light flips across the screens and stops on a random game, whose first button gets focus. */
+/* Turn the crank: the handle spins, a light flips across the screens and stops on the game of a random mini-game,
+   then that mini-game opens straight away. With reduced motion it opens at once. */
 {const btn=document.getElementById('crank'),arm=btn.querySelector('svg'),pick=document.getElementById('pick');
   const games=GAMES.filter(g=>!g.soon),boards=[...hall.querySelectorAll('.board:not(.soon)')];
   let turns=0,busy=false;
   const light=n=>boards.forEach((b,i)=>b.classList.toggle('lit',i===n));
   btn.addEventListener('click',()=>{
     if(busy)return;busy=true;
-    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,n=Math.floor(Math.random()*boards.length);
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,m=all[Math.floor(Math.random()*all.length)],n=games.findIndex(g=>g.name===m.g);
     turns+=2;arm.style.transform=`rotate(${turns*360}deg)`;
     const steps=calm?0:boards.length*2+n;let i=0;
-    const land=()=>{light(n);busy=false;pick.textContent=`Tuned in to ${games[n].name}. Press play.`;
-      boards[n].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});boards[n].querySelector('.go').focus({preventScroll:true})};
-    const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,80+i*14)};
+    const land=()=>{light(n);pick.textContent=`Opening ${m.n} in ${m.g}…`;setTimeout(()=>location.assign(m.href),calm?0:450)};
+    const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,70+i*12)};
     tick();
-  });}
+  });
+  /* coming back with the browser's Back button shows the page as it was left; let the crank turn again */
+  addEventListener('pageshow',()=>{busy=false;light(-1)});}
 
 /* Phones: Daily stays in the header as a button and the other links open from Menu */
 {const hd=document.querySelector('header'),mb=hd.querySelector('.menu');
