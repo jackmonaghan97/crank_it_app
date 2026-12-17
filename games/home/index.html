@@ -20,7 +20,7 @@
    COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
    LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
    About us and Feedback side by side, black footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f4f4f8,#181b38);--line:light-dark(#e2e3ee,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#ff5a36;--hall:light-dark(#ff5a36,#c63a1c);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -42,22 +42,39 @@ header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
 header nav a:hover{background:rgb(255 255 255/.16)}
+.gm{position:relative}
+.gmb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;cursor:pointer;font:600 15px Montserrat,sans-serif;padding:10px 14px;border-radius:999px}
+.gmb:hover,.gmb[aria-expanded=true]{background:rgb(255 255 255/.16)}.gmb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gmb svg{width:12px;height:12px;transition:transform .2s}.gmb[aria-expanded=true] svg{transform:rotate(180deg)}
+.gmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:270px;max-height:calc(100vh - 90px);overflow:auto;margin:0;padding:8px;list-style:none;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 12px 32px rgb(0 0 0/.22)}
+.gmenu[hidden]{display:none}
+/* a list opens the way the How to play card does after Play: it grows out of its button and the rows slide in one by one,
+   all of it done inside 400ms (the Doherty threshold) so the list never feels slow */
+@media(prefers-reduced-motion:no-preference){.gmenu:not([hidden]){animation:gm-grow .2s cubic-bezier(.3,1.3,.5,1);transform-origin:top left}
+.gmenu:not([hidden]) li{animation:ar-in .25s ease-out backwards;animation-delay:calc(var(--i,0)*15ms)}
+@keyframes gm-grow{from{opacity:0;transform:scale(.92,.6)}}@keyframes ar-in{from{opacity:0;transform:translateY(8px)}}}
+header nav .gmenu a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;font-size:15px}
+header nav .gmenu a:hover{background:var(--soft)}
+.gmenu svg{flex:none;width:28px;height:28px;border-radius:7px;padding:4px}
+.gmenu small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.gmenu .dg{font-weight:800;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:6px}
+.gmenu .dg span{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--tom);color:#fff}
 .dpill,.menu{display:none;align-items:center;gap:6px;min-height:40px;border-radius:999px;font:800 14px Montserrat,sans-serif;padding:0 14px;text-decoration:none;flex:none}
 .dpill{margin-left:auto;background:#fff;color:#c63a1c}
 .menu{border:0;cursor:pointer;background:rgb(0 0 0/.16);color:#fff}.menu svg{width:16px;height:16px}
 .hero{background:var(--hall);color:var(--hallink);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)}
 .hero .lead{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font:800 clamp(38px,7vw,88px)/.98 Unbounded,Montserrat,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.hero .lead p{margin:20px 0 0;max-width:46ch;font-size:18px;font-weight:500;color:#14110f}
+.hero .lead p{margin:20px 0 0;max-width:46ch;font-size:18px;font-weight:500;color:var(--hallsub)}
 .crankbox{display:flex;align-items:center;gap:18px;background:color-mix(in srgb,var(--hall) 78%,#000);border-radius:24px;padding:18px 22px 18px 18px}
 .crank{flex:none;width:104px;height:104px;border-radius:50%;border:0;background:#14110f;cursor:pointer;display:grid;place-items:center;padding:0}
 .crank svg{width:92px;height:92px;transition:transform 1.2s cubic-bezier(.3,1.2,.5,1)}
 .crank:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .crankbox b{display:block;font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
-.crankbox p{margin:6px 0 0;font-size:15px;color:rgb(255 255 255/.9)}
+.hero .crankbox p{margin:6px 0 0;font-size:15px;color:#fff}
 .ttl{max-width:1180px;margin:clamp(40px,5vw,64px) auto 18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 .ttl h2{font:800 28px/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
-.ttl .clock{margin:0;font-weight:600;color:#14110f}
+.ttl .clock{margin:0;font-weight:600;color:var(--hallsub)}
 @media(max-width:820px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero .lead p{font-size:16px}.crank{width:84px;height:84px}.crank svg{width:74px;height:74px}.crankbox b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.crank svg{transition:none}}
@@ -127,6 +144,8 @@ h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.sr
 .ball{margin-top:18px}.ball summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;list-style:none}
 .ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .ball[open] summary{margin-bottom:14px}
+.skip{position:absolute;left:12px;top:-60px;z-index:40;padding:10px 16px;border-radius:999px;background:#14110f;color:#fff;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+#main:focus{outline:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .badges li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
 .badges li.on{border-color:#ffc629;background:color-mix(in srgb,#ffc629 12%,transparent)}
@@ -142,18 +161,23 @@ footer [data-legal]{font-weight:600}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
- header.open nav{display:grid}header nav a[href="#daily"]{display:none}header nav a{padding:12px 10px;font-size:16px}}
+ header.open nav{display:grid}header nav .gm.daily{display:none}header nav a{padding:12px 10px;font-size:16px}
+ .gm{grid-column:1/-1}.gmb{width:100%;justify-content:space-between;padding:12px 10px;font-size:16px;border-radius:12px}
+ .gmenu{position:static;width:auto;max-height:none;margin:2px 0 6px;background:rgb(0 0 0/.14);color:#fff;box-shadow:none}
+ header nav .gmenu a:hover{background:rgb(255 255 255/.12)}.gmenu small{color:rgb(255 255 255/.75)}.gmenu .dg{border-color:rgb(255 255 255/.25)}}
 @media(max-width:600px) and (prefers-reduced-motion:no-preference){header.open nav{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the games</a>
 <header><div class="in">
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
   <a class="dpill" href="#daily">Daily</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="secnav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
-  <nav aria-label="Sections" id="secnav"><a href="#daily">Daily</a><a href="#all">Games</a><a href="#badges">Badges</a><a href="#about">About us</a><a href="#feedback">Feedback</a></nav>
+  <nav aria-label="Sections" id="secnav"><div class="gm daily"><button class="gmb" type="button" aria-expanded="false" aria-controls="dmenu">Daily<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="dmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Today's puzzles</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="bmenu">Badges<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="bmenu" hidden><li><a href="#badges"><span>Your trophy shelf<small>Streak, stars and badges</small></span></a></li><li><a href="#allbadges"><span>See all badges<small>What each one takes</small></span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="amenu">About us<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="amenu" hidden><li><a href="#about"><span>Who we are</span></a></li><li><a href="#sources"><span>Where our data comes from</span></a></li><li><a href="/credits/"><span>Credits<small>Every source and licence</small></span></a></li><li><a href="/about/"><span>More about us</span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="fmenu">Feedback<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="fmenu" hidden><li><a href="#feedback"><span>Send feedback<small>Bugs, wrong facts, ideas</small></span></a></li><li><a href="/contact/"><span>Contact us</span></a></li></ul></div></nav>
 </div></header>
 
+<main id="main" tabindex="-1">
 <section class="band hero" id="top">
   <div class="lead">
     <div>
@@ -161,8 +185,8 @@ footer [data-legal]{font-weight:600}
       <p>Three quick games built on real facts, with a new puzzle in each one every day. About three minutes each, free, no sign-up.</p>
     </div>
     <div class="crankbox">
-      <button class="crank" id="crank" type="button" aria-label="Turn the crank to pick a game for me" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
-      <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">It flips through the screens and tunes in one of today's games.</p></div>
+      <button class="crank" id="crank" type="button" aria-label="Turn the crank to open a random mini-game" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
+      <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">It spins and drops you straight into a random game.</p></div>
     </div>
   </div>
   <div class="ttl">
@@ -186,7 +210,7 @@ footer [data-legal]{font-weight:600}
   <div class="tgrid" id="tstats"></div>
   <ul class="shelf" id="shelf" aria-label="Badges"></ul>
   <div class="plank" aria-hidden="true"></div>
-  <details class="ball"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
+  <details class="ball" id="allbadges"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
@@ -196,7 +220,7 @@ footer [data-legal]{font-weight:600}
     <h2>Made by two quiz nerds</h2>
     <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
     <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
-    <h3 class="src">Where our data comes from</h3>
+    <h3 class="src" id="sources">Where our data comes from</h3>
     <ul class="src">
      <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
      <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
@@ -219,6 +243,7 @@ footer [data-legal]{font-weight:600}
   </div>
 </div></section>
 
+</main>
 <footer class="band"><div class="in">
   <p class="tag">Made for the know-it-all in you.</p>
   <p>Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
@@ -288,28 +313,40 @@ const hall=document.getElementById('daily');hall.innerHTML=GAMES.map(board).join
 hall.style.setProperty('--n',GAMES.length);
 if(DAILY){const c=document.getElementById('clock');c.hidden=false;DAILY.dailyMount(c);}
 
-/* Turn the crank: the handle spins, a light flips across the screens and stops on a random game, whose first button gets focus. */
+/* Turn the crank: the handle spins, a light flips across the screens and stops on the game of a random mini-game,
+   then that mini-game opens straight away. With reduced motion it opens at once. */
 {const btn=document.getElementById('crank'),arm=btn.querySelector('svg'),pick=document.getElementById('pick');
   const games=GAMES.filter(g=>!g.soon),boards=[...hall.querySelectorAll('.board:not(.soon)')];
   let turns=0,busy=false;
   const light=n=>boards.forEach((b,i)=>b.classList.toggle('lit',i===n));
   btn.addEventListener('click',()=>{
     if(busy)return;busy=true;
-    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,n=Math.floor(Math.random()*boards.length);
+    pick.textContent='Turning…';
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,m=all[Math.floor(Math.random()*all.length)],n=games.findIndex(g=>g.name===m.g);
     turns+=2;arm.style.transform=`rotate(${turns*360}deg)`;
     const steps=calm?0:boards.length*2+n;let i=0;
-    const land=()=>{light(n);busy=false;pick.textContent=`Tuned in to ${games[n].name}. Press play.`;
-      boards[n].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});boards[n].querySelector('.go').focus({preventScroll:true})};
-    const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,80+i*14)};
+    const land=()=>{light(n);pick.textContent=`Opening ${m.n} in ${m.g}…`;setTimeout(()=>location.assign(m.href),calm?0:450)};
+    const tick=()=>{if(i>=steps)return land();light(i%boards.length);i++;setTimeout(tick,70+i*12)};
     tick();
-  });}
+  });
+  /* coming back with the browser's Back button shows the page as it was left; let the crank turn again */
+  addEventListener('pageshow',()=>{busy=false;light(-1)});}
 
 /* Phones: Daily stays in the header as a button and the other links open from Menu */
 {const hd=document.querySelector('header'),mb=hd.querySelector('.menu');
   const shut=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
   mb.addEventListener('click',()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))});
-  hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){shut();mb.focus()}});}
+  hd.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a')){shut();gshut()}});
+  /* Each header link opens a short list. Games lists Daily games first, then every mini-game; Daily lists today's puzzles
+     (both filled in below, once the games are known). Only one list is open at a time. */
+  const groups=[...hd.querySelectorAll('.gm')];
+  const gshut=keep=>groups.forEach(g=>{if(g===keep)return;g.querySelector('.gmenu').hidden=true;g.querySelector('.gmb').setAttribute('aria-expanded','false')});
+  groups.forEach(g=>{const b=g.querySelector('.gmb'),m=g.querySelector('.gmenu');
+    b.addEventListener('click',()=>{const o=m.hidden;gshut(g);if(o)m.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--i',Math.min(i,10)));m.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
+  document.addEventListener('click',e=>{if(!e.target.closest('.gm'))gshut()});
+  hd.querySelector('a[href="#allbadges"]').addEventListener('click',()=>{document.getElementById('allbadges').open=true});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>!x.querySelector('.gmenu').hidden);
+    if(g){gshut();g.querySelector('.gmb').focus()}else if(hd.classList.contains('open')){shut();mb.focus()}});}
 
 /* Every game, grouped by family with its data source. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
@@ -323,6 +360,9 @@ const all=fams.flatMap(f=>f.modes);
 const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
 const word=n=>NUM[n]||String(n);
 document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
+document.getElementById('dmenu').insertAdjacentHTML('beforeend',GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const d=DAILY&&DAILY.DAILY[g.daily];
+  return `<li><a href="${esc(g.url)}#daily" target="_blank" rel="noopener"><svg viewBox="0 0 30 30" style="background:#fff" aria-hidden="true">${g.mark}</svg><span>${esc(d?d.title:g.name+' daily')}<small>${esc(g.name)}</small></span></a></li>`}).join(''));
+document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
 document.getElementById('list').innerHTML=fams.map(f=>`<div class="fam" style="--c:${esc(f.g.body)}"><h3>${esc(f.g.name)}</h3><p>${esc(f.g.src)}</p><ul class="list">${f.modes.map(m=>`<li data-k="${esc(m.k)}"><a href="${esc(m.href)}" target="_blank" rel="noopener"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><b>${esc(m.n)}</b><span class="go">Play</span></a></li>`).join('')}</ul></div>`).join('');
 
 /* Badge art: one drawing per badge in shared/rewards.js, on a 48 by 48 grid. The medal behind it takes the colour c and ring r. */

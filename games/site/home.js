@@ -2,7 +2,8 @@
    <head> of each page other than dist/index.html.
    - A slim bar sticks to the top of the screen with one big link back to the Crank it! home page (/).
    - If the player is in the middle of a game (a game is open in #app and it is not on its How to play screen or its
-     end screen), tapping the link opens a popup first: "Keep playing" or "Quit to home page".
+     end screen), tapping the link opens a popup first: "Keep playing" or "Quit to home page". The page behind it
+     steps back (shrinks a little, blurs and darkens), so only the popup stays bright.
    The check is generic: the games route by #hash, the shared rules screen renders .ar and the shared end screen
    renders .ae (games/shared/rules.js, endscreen.js), so new games get the popup without changes here. */
 (function () {
@@ -17,7 +18,7 @@
 .ck-home:focus-visible{outline:3px solid #14110f;outline-offset:-3px}
 .ck-home svg{flex:none;width:26px;height:26px}
 .ck-home b{font-weight:800}
-.ck-dim{position:fixed;inset:0;z-index:9500;background:rgb(10 8 6/.6);display:flex;align-items:center;justify-content:center;padding:16px;
+.ck-dim{position:fixed;inset:0;z-index:9500;background:rgb(10 8 6/.78);display:flex;align-items:center;justify-content:center;padding:16px;
   font-family:Montserrat,system-ui,sans-serif}
 .ck-dlg{background:#fff;color:#14110f;border-radius:22px;padding:24px 20px 20px;width:100%;max-width:400px;text-align:center;
   box-shadow:0 18px 50px rgb(0 0 0/.35)}
@@ -28,7 +29,11 @@
 .ck-keep{background:#ff5a36;color:#fff;box-shadow:0 4px 0 #c8401f}
 .ck-quit{background:#f1ece8;color:#14110f}
 .ck-dlg button:focus-visible{outline:3px solid #14110f;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.ck-dlg{animation:ck-in .18s ease-out}@keyframes ck-in{from{opacity:0;transform:translateY(12px) scale(.97)}}}
+html.ck-away{overflow:hidden}
+html.ck-away body>:not(.ck-dim){transform:scale(.94);filter:blur(3px) brightness(.7);transform-origin:50% 30vh;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.ck-dlg{animation:ck-in .2s ease-out}@keyframes ck-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
+  .ck-dim{animation:ck-fade .2s ease-out}@keyframes ck-fade{from{opacity:0}}
+  body>:not(.ck-dim){transition:transform .25s ease-out,filter .25s ease-out}}
 @media print{.ck-bar{display:none}}`;
   const ICON = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M15.5 7.5 10 13l5.5 5.5" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -43,6 +48,7 @@
   function close() {
     if (!dim) return;
     dim.remove(); dim = null;
+    document.documentElement.classList.remove('ck-away'); /* the page steps forward again */
     window.removeEventListener('keydown', onKey, true);
     if (opener) opener.focus({preventScroll: true});
   }
@@ -67,6 +73,7 @@
     dim.addEventListener('click', e => { if (e.target === dim) close(); });
     window.addEventListener('keydown', onKey, true);
     document.body.appendChild(dim);
+    document.documentElement.classList.add('ck-away'); /* the page steps back and darkens, so only the popup stays bright */
     dim.querySelector('.ck-keep').focus({preventScroll: true});
   }
 
