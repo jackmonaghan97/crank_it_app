@@ -50,7 +50,7 @@ SC.misprintOptions = (k, v, shown, rand) => {
 SC.G.misprint = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id);
   app.innerHTML = SC.head('misprint', 'Three facts about a country. <b>One number is a misprint.</b> Fix it.') + `
-  <section class="stage" style="--c:#4158bd" aria-live="polite"><div id="body"></div></section>`;
+  <section class="stage" style="--c:#2c5aa0" aria-live="polite"><div id="body"></div></section>`;
   let r, res, cb, rounds;
   const MAX = ARCADE.comboMax(1000, N), CHEERS = ['Fixed it!', 'Spot on.', 'Nothing gets past you.', 'Proofreader instincts.'];
   const muted = 'font-size:13px;color:#5d6078';

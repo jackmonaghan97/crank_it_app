@@ -30,10 +30,10 @@
 .ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}
 .ar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}.ar-row>h1,.ar-row>h2{margin:0}.ar-row .ar-help{margin:0;flex:none}
 @media(max-width:370px){.ar-row{flex-wrap:nowrap;gap:8px}.ar-row>h1,.ar-row>h2{font-size:22px;white-space:nowrap}.ar-row .ar-help{font-size:13px;padding:4px 10px 4px 6px;gap:6px}.ar-row .ar-help i{width:24px;height:24px;font-size:14px}}
-.ar-help:focus-visible{outline:3px solid #ca4407;outline-offset:2px}
+.ar-help:focus-visible{outline:3px solid #f06414;outline-offset:2px}
 .ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
 .ar-dim .ar{width:100%;max-width:640px}
-.ar-go:focus-visible{outline:3px solid #ca4407;outline-offset:3px}
+.ar-go:focus-visible{outline:3px solid #f06414;outline-offset:3px}
 #app [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){.ar li{animation:ar-in .35s ease-out backwards}.ar li:nth-child(2){animation-delay:.06s}.ar li:nth-child(3){animation-delay:.12s}.ar li:nth-child(4){animation-delay:.18s}@keyframes ar-in{from{opacity:0;transform:translateY(8px)}}}`;
   function css() {
