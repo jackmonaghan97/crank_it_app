@@ -259,7 +259,7 @@
       ${k.saved ? '<span class="ax-frz">' + A.ico('ice') + 'A streak freeze covered the day you missed.</span>' : ''}${k.earned ? `<span class="ax-frz">${A.ico('ice')}7 days in a row earns a streak freeze: it covers one missed day.</span>` : k.frz && !k.saved ? `<span class="ax-frz">${A.ico('ice')}${k.frz} streak freeze${k.frz > 1 ? 's' : ''} banked</span>` : ''}
       <span class="cd">Next puzzle in <b data-cd></b></span></div>` : '';
     const y = dy && dy.yesterday;
-    const yBox = y && (y.items && y.items.length || y.fact) ? `<div class="ae-yd"><h3>Yesterday's answers</h3>${y.items && y.items.length ? `<ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${y.fact ? `<p><b>Fun fact:</b> ${esc(y.fact)}</p>` : ''}</div>` : '';
+    const yBox = y && y.items && y.items.length ? `<div class="ae-yd"><h3>Yesterday's answers</h3><ol>${y.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
     const tag = (b.newBest || b.first) && (win || o.mode !== 'match') ? '<span class="ae-tag">NEW</span>' : '';
     el.innerHTML = `<div class="ae pop">
       <div class="ae-hero ${win ? 'win' : 'lose'}" role="status">${win ? TROPHY : RETRY}<p class="ae-h">${esc(h)}</p><p class="ae-sub">${esc(sub)}</p></div>

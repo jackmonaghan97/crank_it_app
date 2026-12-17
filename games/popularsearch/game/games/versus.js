@@ -23,13 +23,10 @@ PS.versusRounds = (rand = Math.random, n) => {
 };
 PS.versusYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key), y.n), rand = ARCADE.rng('fact' + y.key), facts = [];
-  const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a, r = Math.max(sa, sb) / Math.min(sa, sb);
-    const ser = PS.ser(W[1], g), pk = ser.indexOf(Math.max(...ser));
-    if (r >= 2) facts.push(`People searched ${W[0]} ${r >= 10 ? Math.round(r) : r.toFixed(1)} times as much as ${L[0]}. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
-    else facts.push(`${W[0]} beat ${L[0]} by just ${Math.round((r - 1) * 100)}%. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
+  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key), y.n);
+  const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a;
     return `${W[0]} beat ${L[0]}`; });
-  return { n: y.n, items, fact: facts.length ? facts[Math.floor(rand() * facts.length)] : '' };
+  return { n: y.n, items };
 };
 PS.G.versus = function (app, opt) {
   const $ = id => app.querySelector('#' + id);

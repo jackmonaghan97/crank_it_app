@@ -54,12 +54,8 @@ BP.ghostKit = () => {
 };
 BP.ghostYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const K = BP.ghostKit(), rs = K.dailyRounds(y.n, ARCADE.rng('ghost' + y.key)), rand = ARCADE.rng('fact' + y.key);
-  const facts = rs.map(r => {
-    const [c, m] = Math.abs(r.w.mA) >= Math.abs(r.w.mB) ? [r.a, r.w.mA] : [r.b, r.w.mB];
-    return `$1,000 in ${c.n} ${r.w.len >= 104 ? r.w.yrs : 'a year'} earlier ended up as $${Math.round(1000 * (1 + m / 100)).toLocaleString('en-US')}${c.known && c.known.length ? `. It's best known for ${c.known.slice(0, 2).join(' and ')}` : ''}.`;
-  });
-  return { n: y.n, items: rs.map(r => `A: ${r.a.n} · B: ${r.b.n}`), fact: facts[Math.floor(rand() * facts.length)] || '' };
+  const K = BP.ghostKit(), rs = K.dailyRounds(y.n, ARCADE.rng('ghost' + y.key));
+  return { n: y.n, items: rs.map(r => `A: ${r.a.n} · B: ${r.b.n}`) };
 };
 BP.G.ghost = function (app, opt) {
   const N = 5, $ = id => app.querySelector('#' + id), K = BP.ghostKit(), CA = '#ffc629', CB = '#ff6fb1';
