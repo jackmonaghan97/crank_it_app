@@ -37,11 +37,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @keyframes tape{to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.tape div{animation:none;padding-left:14px}}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.wrap{display:grid;grid-template-columns:160px minmax(0,800px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
+.wrap{display:grid;grid-template-columns:160px minmax(0,960px) 160px;gap:28px;justify-content:center;padding:22px max(3vw,14px) 40px}
 .rail{position:sticky;top:20px;align-self:start;height:600px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
 .rail b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ink)}
 .banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
-@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,800px)}.rail{display:none}.banner{display:grid}}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,960px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
 .hero h1{font:800 clamp(34px,6vw,52px)/1.05 Unbounded,Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 .hero p{margin:0 0 22px;color:var(--muted);font-size:17px;max-width:62ch}
