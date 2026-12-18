@@ -167,15 +167,16 @@ SC.G.jetlap = function (app) {
       const pop = $('jlpop'); pop.innerHTML = msg; pop.classList.remove('jl-show'); void pop.offsetWidth; pop.classList.add('jl-show');
     }
 
-    /* answers: an exact name counts as soon as it's typed, unless it is the start of another country still to find
-       (Niger, Nigeria); then, and for misspellings, it counts on Enter or after a short pause */
+    /* answers: an exact name counts as soon as it's typed, unless it is the start of a longer name still to find
+       (Niger, Nigeria; US, USA); then, and for misspellings, it counts on Enter or after a short pause, so the rest of
+       a longer name never spills into the box */
     function check(final) {
       clearTimeout(idle);
       const v = input.value, m = X.match(v); if (!m) { if (final && v.trim()) nope(); return; }
       const open = m.codes.filter(c => want.has(c) && !seen.has(c));
       if (!open.length) { if (final) nope(m.codes.some(c => seen.has(c)) ? 'Already found' : m.codes.every(c => !want.has(c)) ? `Not in ${mode}` : ''); return; }
       const t = X.norm(v);
-      const longer = Object.entries(X.KEYS).some(([k, cs]) => k !== t && k.startsWith(t) && cs.some(c => want.has(c) && !seen.has(c) && !m.codes.includes(c)));
+      const longer = Object.entries(X.KEYS).some(([k, cs]) => k !== t && k.startsWith(t) && cs.some(c => want.has(c) && !seen.has(c)));
       if (!final && (!m.exact || longer)) { idle = setTimeout(() => check(true), 900); return; }
       open.forEach(take); input.value = '';
       if (seen.size === all.length) finish('all');
