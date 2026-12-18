@@ -72,22 +72,21 @@ SC.G.duel = function (app, opt) {
     cb = ARCADE.combo(log.filter(x => x.w !== 'tie').map(x => x.w === 'win'));
     render();
   }
+  /* cards are styled in index.html (.dgrid, .dcard): on phones the computer's card is a narrow column to the right of yours */
   function card(d, o) {
-    if (o.hidden) return `<div style="background:#14110f;color:#fff;border-radius:18px;padding:16px;min-height:clamp(180px,32vh,420px);display:grid;place-items:center;text-align:center"><div><div style="font:800 64px/1 Montserrat,sans-serif;color:#ffc629">?</div><div style="margin-top:8px;opacity:.85">Computer's card</div>${o.from && SC.continent(o.from) ? `<div style="margin-top:10px;font:700 18px/1.2 Montserrat,sans-serif">A country in ${SC.continent(o.from)}</div>` : ''}${o.k ? `<div style="margin-top:12px;background:#ffc629;color:#14110f;border-radius:999px;padding:4px 14px;font-weight:700">Plays: ${SC.IND[o.k].k}</div>` : ''}</div></div>`;
-    const bg = o.res === 'win' ? '#1f9d55' : o.res === 'lose' ? '#5d6078' : '#14110f';
-    return `<div style="background:#fffaf2;color:#14110f;border-radius:18px;padding:12px 14px;border:4px solid ${o.res ? bg : '#fff'}">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px"><b style="font:800 21px/1.15 Montserrat,sans-serif;overflow-wrap:anywhere">${SC.flag(d.i, 26)} ${SC.esc(d.c)}</b><span style="font-size:13px;color:#5d6078;white-space:nowrap">${o.who}</span></div>
+    if (o.hidden) return `<div class="dcard cpu dback"><div><div class="q">?</div><div class="who">Computer's card</div>${o.from && SC.continent(o.from) ? `<div class="hint">A country in ${SC.continent(o.from)}</div>` : ''}${o.k ? `<div class="plays">Plays: ${SC.IND[o.k].k}</div>` : ''}</div></div>`;
+    return `<div class="dcard${o.cpu ? ' cpu' : ''}${o.res ? ' ' + o.res : ''}">
+      <div class="dhead"><b>${SC.flag(d.i, 26)} ${SC.esc(d.c)}</b><span>${o.who}</span></div>
       ${(o.keys || keys).map(k => {
-        const m = SC.IND[k], hl = o.k === k, inner = `<span style="color:#5d6078;font-size:14px">${m.k}${lowerWins(k) ? ' <i style="font-style:normal;font-size:12px">(lower wins)</i>' : ''}</span><b style="font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere">${SC.esc(m.fmt(d[k]))}</b>`;
-        const st = `display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;min-height:44px;padding:6px 10px;margin-top:4px;border-radius:10px;text-align:left;border:0;background:${hl ? (o.res === 'win' ? '#dff5e8' : o.res === 'lose' ? '#eceef5' : '#fff1c2') : '#f6f6f8'}`;
-        return o.click ? `<button data-k="${k}" style="${st};cursor:pointer;color:#14110f">${inner}</button>` : `<div style="${st}">${inner}</div>`;
+        const m = SC.IND[k], cl = o.k === k ? ' on' : '', inner = `<span class="k">${m.k}${lowerWins(k) ? ' <i>(lower wins)</i>' : ''}</span><b class="v">${SC.esc(m.fmt(d[k]))}</b>`;
+        return o.click ? `<button data-k="${k}" class="drow">${inner}</button>` : `<div class="drow${cl}">${inner}</div>`;
       }).join('')}
-      <div style="margin-top:8px;font-size:13px;color:#5d6078;line-height:1.4">Official language: ${SC.esc(SC.FACT[d.i].l)}</div></div>`;
+      <div class="lang">Official language: ${SC.esc(SC.FACT[d.i].l)}</div></div>`;
   }
   function frame(left, right, below, title) {
     $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><span class="dots">${SC.dots(N, t)}</span><span>You ${won} · Computer ${lost}${cb.tag()}</span></div>
       <h2 class="ctitle" style="font-size:clamp(24px,4vw,34px)">${title || 'Pick a stat'}</h2>
-      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${left}${right}</div>${below || ''}`;
+      <div class="dgrid">${left}${right}</div>${below || ''}`;
   }
   function render() {
     keys = daily ? rounds[t].keys : D.offer(you[t], cpu[t]);
@@ -101,7 +100,7 @@ SC.G.duel = function (app, opt) {
     const gap = Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9), near = w === 'lose' && gap < 0.1;
     log.push({you: you[t].c, cpu: cpu[t].c, k, w, pts: h ? h.pts : 0});
     if (daily) ARCADE.daily.save('yearth', {res: {log}});
-    frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
+    frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", cpu: true, k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
       `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? 'Computer wins' : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
       <p class="src">Source: ${SC.esc(srcOf(k))}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');

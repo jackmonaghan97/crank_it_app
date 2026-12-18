@@ -91,6 +91,33 @@ footer .srcs{margin:0 0 10px;padding-left:18px}footer .srcs li{margin:0 0 4px}fo
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Data Duel: your card and the computer's side by side; on phones the computer's is a narrow column with each stat's name over its value */
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.dcard{background:#fffaf2;color:#14110f;border-radius:18px;padding:12px 14px;border:4px solid #fff}
+.dcard.win{border-color:#1f9d55}.dcard.lose{border-color:#5d6078}.dcard.tie{border-color:#14110f}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.dhead b{font:800 21px/1.15 Montserrat,sans-serif;overflow-wrap:anywhere}.dhead span{font-size:13px;color:#5d6078;white-space:nowrap}
+.drow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;min-height:44px;padding:6px 10px;margin-top:4px;border-radius:10px;text-align:left;border:0;background:#f6f6f8;color:#14110f;font:inherit}
+button.drow{cursor:pointer}
+.drow .k{color:#5d6078;font-size:14px}.drow .k i{font-style:normal;font-size:12px}
+.drow .v{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.drow.on{background:#fff1c2}.win .drow.on{background:#dff5e8}.lose .drow.on{background:#eceef5}
+.dcard .lang{margin-top:8px;font-size:13px;color:#5d6078;line-height:1.4}
+.dcard.dback{background:#14110f;color:#fff;border:0;padding:16px;min-height:clamp(180px,32vh,420px);display:grid;place-items:center;text-align:center}
+.dback .q{font:800 64px/1 Montserrat,sans-serif;color:#ffc629}.dback .who{margin-top:8px;opacity:.85}
+.dback .hint{margin-top:10px;font:700 18px/1.2 Montserrat,sans-serif}
+.dback .plays{margin-top:12px;background:#ffc629;color:#14110f;border-radius:999px;padding:4px 14px;font-weight:700}
+@media(max-width:600px){
+  .dgrid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:6px}
+  .dcard{padding:8px 9px;border-width:3px;border-radius:14px}.dhead b{font-size:17px}
+  .drow{padding:6px 8px}.drow .k{font-size:13px}
+  .dcard.cpu .dhead b{font-size:14px}.dcard.cpu .dhead span{font-size:11px;white-space:normal}
+  .cpu .drow{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 7px}
+  .cpu .drow .k{font-size:11px;line-height:1.2}.cpu .drow .k i{font-size:10px}.cpu .drow .v{font-size:14px;text-align:left}
+  .dcard.cpu .lang{font-size:11px}
+  .dcard.dback{padding:10px 6px;min-height:0;align-self:stretch}
+  .dback .q{font-size:44px}.dback .who{font-size:13px}.dback .hint{font-size:14px}.dback .plays{font-size:12px;padding:3px 8px;border-radius:10px}
+}
 .stat{background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:14px;padding:12px;text-align:left}
 .stat .k{font-size:13px;opacity:.85}
 .stat .v{font:700 clamp(18px,3vw,25px)/1.15 Montserrat,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
