@@ -109,6 +109,7 @@ header nav .gmenu a:hover{background:var(--soft)}
 .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
 .fam{border-top:6px solid var(--c);padding-top:16px}
 .fam h3{font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
+.fam h3 a{color:inherit;text-decoration:none}
 .fam>p{margin:6px 0 14px;font-size:14px;color:var(--muted)}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .list a{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px 6px 6px;border-radius:14px;background:var(--soft);text-decoration:none}
@@ -193,8 +194,14 @@ footer [data-legal]{font-weight:600}
 
 <section class="band sec all" id="all"><div class="in">
   <h2>Every game, one tap away</h2>
-  <p class="lede" id="allnote"></p>
-  <div class="fams" id="list"></div>
+  <p class="lede" id="allnote">Twelve mini-games across three games. Play any of them as often as you like. The daily puzzle is just the start.</p>
+  <!-- The same list in plain HTML, so visitors without JavaScript, search engines and Google's AdSense review can see and
+       follow every game link. The script below replaces it with the full version (icons, ranking, press-to-play). -->
+  <div class="fams" id="list">
+    <div class="fam" style="--c:#6a3fc8"><h3><a href="https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3">Popularity Contest</a></h3><p>Monthly search interest since 2004, from Google Trends</p><ul class="list"><li><a href="https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3#versus"><b>Search Off</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/RZFVWV39smCg4kxL6N71n3#curves"><b>Curve Match</b><span class="go">Play</span></a></li></ul></div>
+    <div class="fam" style="--c:#1769c2"><h3><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS">Yearth</a></h3><p>Countries, years and history from World Bank data</p><ul class="list"><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#duel"><b>Data Duel</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#eras"><b>Era Stack</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#bullseye"><b>Bullseye</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#impostor"><b>Impostor</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#jetlap"><b>Jet Lap</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#misprint"><b>Misprint</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS#rewind"><b>Data Rewind</b><span class="go">Play</span></a></li></ul></div>
+    <div class="fam" style="--c:#0c8a5f"><h3><a href="https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf">Stock Jock</a></h3><p>The Nasdaq-100, from free SEC filings</p><ul class="list"><li><a href="https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf#duel"><b>Stock Duel</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf#pair"><b>Pair Trade</b><span class="go">Play</span></a></li><li><a href="https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf#ghost"><b>Ghost Chart</b><span class="go">Play</span></a></li></ul></div>
+  </div>
 </div></section>
 
 <section class="band sec trophies" id="badges" hidden><div class="in">
