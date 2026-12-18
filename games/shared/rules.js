@@ -81,7 +81,7 @@
       /* the button sits on the title's line, to its right; a game that opens with a bare title (Popularity Contest) gets a row for it */
       const t = app.firstElementChild;
       const head = t && t.classList.contains('ghead') && t.querySelector('h1');
-      if (head) { b.style.margin = '0'; head.after(b); } /* a title row with a back link (Yearth, Bullpit): next to the title */
+      if (head) { b.style.margin = '0'; head.after(b); } /* a title row with a back link: next to the title */
       else if (t && /^H[12]$/.test(t.tagName)) {
         const row = document.createElement('div');
         row.className = 'ar-row';
