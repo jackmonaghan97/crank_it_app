@@ -77,6 +77,16 @@ header nav .gmenu a:hover{background:var(--soft)}
 .crank:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .crankbox b{display:block;font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em}
 .hero .crankbox p{margin:6px 0 0;font-size:15px;color:#fff}
+/* "More games, any time": a long arrow down to the free-play list. Under the crank on most screens; on wide screens it
+   runs down the empty right margin beside today's screens, from the heading to the bottom of the hero */
+.stage{position:relative}
+.more{display:flex;flex-direction:column;align-items:center;width:max-content;margin:26px auto 0;padding:6px 10px;border-radius:14px;color:var(--hallink);font:800 15px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:none}
+.more:hover{background:rgb(0 0 0/.08)}
+.more i{width:4px;height:56px;margin-top:10px;border-radius:2px;background:currentColor}
+.more svg{width:24px;height:14px;margin-top:-9px}
+@media(min-width:1600px){.more{position:absolute;top:0;bottom:calc(8px - clamp(28px,4vw,56px));left:calc(50% + 690px);right:calc(-1*max(3vw,16px) + 10px);width:auto;margin:0;padding:12px 10px}
+ .more i{flex:1;height:auto;min-height:56px}}
+@media(prefers-reduced-motion:no-preference){.more i,.more svg{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(6px)}}}
 .ttl{max-width:1360px;margin:clamp(40px,5vw,64px) auto 18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 .ttl h2{font:800 28px/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
 .ttl .clock{margin:0;font-weight:600;color:var(--hallsub)}
@@ -189,6 +199,7 @@ footer .disc{max-width:none;font-size:13px}
       <p>Three quick games on real facts, made for the <b>know-it-all in you</b>. New puzzles every day.</p>
     </div>
   </div>
+  <div class="stage">
   <div class="ttl">
     <h2>Today's puzzles</h2>
     <p class="clock" id="clock" hidden>Same puzzles for everyone. New ones at midnight, in <b class="tm" data-cd></b>.</p>
@@ -198,6 +209,9 @@ footer .disc{max-width:none;font-size:13px}
   <div class="crankbox">
     <button class="crank" id="crank" type="button" aria-label="Turn the crank to open a random mini-game" aria-describedby="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2a2522"/><path d="M50 50 76 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="20" r="13" fill="#ffc629" stroke="#14110f" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#ffc629"/></svg></button>
     <div><b>Can't pick? Turn the crank.</b><p id="pick" role="status">Random game.</p></div>
+  </div>
+  <!-- points past the daily screens to the free-play games below; a tall arrow in the right margin on wide screens -->
+  <a class="more" href="#all"><span>More games, any time</span><i aria-hidden="true"></i><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
