@@ -103,7 +103,7 @@ for (const old of NAMES.retired) {
   }
 }
 const GUIDES = JSON.parse(read('guides.json'));
-const home = read(join(OUT, 'index.html')), about = read(join(OUT, 'about/index.html')), credits = read(join(OUT, 'credits/index.html'));
+const home = read(join(OUT, 'index.html')), about = read(join(OUT, 'about/index.html')), credits = read(join(OUT, 'credits/index.html')), contact = read(join(OUT, 'contact/index.html'));
 const daily = read('games/shared/daily.js'), endscreen = read('games/shared/endscreen.js');
 for (const g of NAMES.games) {
   const page = resolve(g.path);
@@ -113,7 +113,7 @@ for (const g of NAMES.games) {
   if (!og.startsWith(g.name)) fail(`${g.path}: link preview title (og:title) "${og}" should start with "${g.name}"`);
   if ((GUIDES[g.source] || {}).name !== g.name) fail(`guides.json: ${g.source} guide is called "${(GUIDES[g.source] || {}).name}", should be "${g.name}"`);
   if (!new RegExp(`name:'${g.name}'[^}]*url:'${g.path}'`).test(home)) fail(`home page: no "${g.name}" game card linking to ${g.path}`);
-  if (!home.includes(`<option>${g.name}</option>`)) fail(`home page: feedback form has no "${g.name}" option`);
+  if (!contact.includes(`<option>${g.name}</option>`)) fail(`/contact/: feedback form has no "${g.name}" option`);
   if (!about.includes(`<a href="${g.path}">${g.name}</a>`)) fail(`/about/: no link "${g.name}" to ${g.path}`);
   if (!credits.includes(`<h2>${g.name}</h2>`)) fail(`/credits/: no "${g.name}" section`);
   const d = daily.match(new RegExp(`${g.daily}: \\{brand: '([^']*)', game: '([^']*)', title: '([^']*)', path: '([^']*)'`));

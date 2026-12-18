@@ -80,7 +80,7 @@ To check a build locally: `node build.mjs`, then `cd dist` and `python -m http.s
 
 ## Ads (Google AdSense)
 
-Ads are off until `site.config.json` has your AdSense publisher ID. Then the build adds the AdSense script to every page, writes `/ads.txt`, and shows a display ad in two places only: on the home page between the games list and About us, and on each game's end screen under "Keep playing". Nothing shows during play.
+Ads are off until `site.config.json` has your AdSense publisher ID. Then the build adds the AdSense script to every page, writes `/ads.txt`, and shows a display ad in two places only: on the home page under the games list, and on each game's end screen under "Keep playing". Nothing shows during play.
 
 1. Put your publisher ID (`ca-pub-` and 16 digits) in `adsenseClient`. That alone lets AdSense verify the site.
 2. Once the site is approved, create two display ad units in AdSense (Ads > By ad unit) and put their IDs in `adSlots.home` and `adSlots.end`.
@@ -92,7 +92,7 @@ Local copies and the claude.ai artifact versions never load ads.
 
 - Consent: AdSense's own consent message (Privacy & messaging > European regulations, set up in AdSense) asks EEA, UK and Swiss visitors before any ad cookies. `games/site/legal.js` adds "Privacy policy" and "Cookie settings" links to every page; Cookie settings reopens that message.
 - Fonts are self-hosted in `games/site/fonts/`; the build swaps out Google Fonts links and fails if any page still loads them. To add a font, put its CSS and files there and add it to `FONTS` in `build.mjs`.
-- The privacy policy is `games/site/privacy/index.html`. Its controller name and contact email come from `owner` and `contactEmail` in `site.config.json` `feedbackEmail` is where the home page feedback form sends (it falls back to `contactEmail`).
+- The privacy policy is `games/site/privacy/index.html`. Its controller name and contact email come from `owner` and `contactEmail` in `site.config.json` `feedbackEmail` is where the feedback form on the contact page sends (it falls back to `contactEmail`).
 
 ## Google search and link previews
 
