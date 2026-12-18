@@ -12,7 +12,7 @@
       "Fertility rates and infant deaths have fallen almost everywhere since 1960, so high values usually mean an early year.",
       "In Data Duel, pick the stat where your country is strongest for its continent; the computer's card is hidden but its continent is not.",
       "In Bullseye a narrow range scores big, but a miss scores nothing. Go wide when you are unsure.",
-      "In Jet Lap, work through neighbours one after another: countries that share a border are 0 km apart, so every hop earns the full flight bonus."
+      "In Jet Lap, work through neighbours one after another: countries that share a border are 0 km apart, so every hop earns the full short flight bonus."
     ],
     "modes": {
       "duel": "Data Duel is Yearth's daily puzzle and plays like a card game. You and the computer each hold a country card with real statistics such as population, life expectancy, income per person and internet use. You choose the stat every round, so the skill is knowing where your country is strong for its part of the world. Infant deaths is the one stat where the lower number wins. Everyone gets the same cards on the same day, so you can compare results with friends.",

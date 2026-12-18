@@ -1,5 +1,5 @@
 /* Jet Lap: name every country before the clock runs out. Each country you name lights up on the map, and a plane flies
-   there from the last one; a short flight (border to border) earns a bonus. World: 196 countries in 20 minutes.
+   there from the last one; a short flight (border to border) earns a short flight bonus. World: 196 countries in 20 minutes.
    Continents: 10 minutes each. Map and distances: jetlap-map.js (data-tools/jetlap-map.mjs). */
 window.SC = window.SC || {}; SC.G = SC.G || {};
 SC.JET = (() => {
@@ -44,6 +44,8 @@ SC.JET = (() => {
     }
     return codes.size === 1 ? {exact: false, codes: [...codes]} : null;
   };
+  /* how far a typed answer is from a country's closest name */
+  const gap = (typed, c) => Math.min(...Object.entries(KEYS).filter(([, cs]) => cs.includes(c)).map(([k]) => dist(norm(typed), k)));
   /* border-to-border distance in km (0 for neighbours) */
   const N = J.ORDER.length, IDX = Object.fromEntries(J.ORDER.map((c, i) => [c, i]));
   const km = (a, b) => {
@@ -53,7 +55,7 @@ SC.JET = (() => {
   };
   const BONUS = [[500, 100], [1500, 50], [3000, 25], [6000, 10]];
   const bonus = k => (BONUS.find(b => k < b[0]) || [0, 0])[1];
-  return {norm, match, km, bonus, BONUS, KEYS};
+  return {norm, match, gap, km, bonus, BONUS, KEYS};
 })();
 
 SC.G.jetlap = function (app) {
@@ -76,7 +78,7 @@ SC.G.jetlap = function (app) {
   let timer = null, idle = null;
   addEventListener('hashchange', stop, {once: true}); // leaving the game stops the clock
 
-  app.innerHTML = SC.head('jetlap', 'Name every country before the clock runs out. Short flights between them score a bonus.') + '<div id="jl"></div>';
+  app.innerHTML = SC.head('jetlap', 'Name every country. Short flights score a bonus.') + '<div id="jl"></div>';
   const host = $('jl');
 
   function picker() {
@@ -101,7 +103,7 @@ SC.G.jetlap = function (app) {
       <ol>${byName(list(ct)).map(c => `<li data-c="${c}"></li>`).join('')}</ol></div>`).join('');
     host.innerHTML = `<div id="jlend"></div><section class="stage jl-stage" style="--c:${SC.meta('jetlap').c}">
       <div class="jl-hud"><b class="jl-tag">${mode}</b><span class="jl-s"><small>Time</small><b id="jltime">${clock(left)}</b></span>
-        <span class="jl-s"><small>Found</small><b><span id="jlfound">0</span><i>/${all.length}</i></b></span><span class="jl-s"><small>✈ Bonus</small><b id="jlbonus">+0</b></span></div>
+        <span class="jl-s"><small>Found</small><b><span id="jlfound">0</span><i>/${all.length}</i></b></span><span class="jl-s"><small>✈ Short flight bonus</small><b id="jlbonus">+0</b></span></div>
       <div class="jl-map"><svg id="jlsvg" viewBox="${vb.join(' ')}" role="img" aria-label="Map of ${mode === 'World' ? 'the world' : mode}">
         <path class="jl-other" d="${J.O}"/>${J.ORDER.map(c => `<path class="jl-c${want.has(c) ? '' : ' jl-out'}" data-c="${c}" d="${J.C[c].d}"/>`).join('')}
         ${all.filter(c => J.C[c].dot).map(c => `<circle class="jl-dot" data-c="${c}" cx="${Math.min(J.C[c].p[0], J.W - dotR)}" cy="${J.C[c].p[1]}" r="${dotR}"/>`).join('')}
@@ -167,17 +169,29 @@ SC.G.jetlap = function (app) {
       const pop = $('jlpop'); pop.innerHTML = msg; pop.classList.remove('jl-show'); void pop.offsetWidth; pop.classList.add('jl-show');
     }
 
-    /* answers: an exact name counts as soon as it's typed, unless it is the start of another country still to find
-       (Niger, Nigeria); then, and for misspellings, it counts on Enter or after a short pause */
+    /* answers go in as soon as they're spelled, with no Enter. A misspelling waits while it could still be the start
+       of a name to find (Austra... for Australia, not Austria). After a name goes in, the next letters are checked
+       against it: typing on from Niger to Nigeria brings the word back, and the rest of a name that already counted
+       (the "a" of USA after US, the "n" of Kazakstan) is dropped instead of starting the next answer. */
+    let after = null; // {text, codes, gap} of the answer that just went in
+    const openKey = t => Object.entries(X.KEYS).some(([k, cs]) => k !== t && k.startsWith(t) && cs.some(c => want.has(c) && !seen.has(c)));
     function check(final) {
       clearTimeout(idle);
-      const v = input.value, m = X.match(v); if (!m) { if (final && v.trim()) nope(); return; }
+      let v = input.value;
+      if (after && v) {
+        const joined = after.text + v, jt = X.norm(joined), g = Math.min(...after.codes.map(c => X.gap(joined, c)));
+        const sameName = Object.entries(X.KEYS).some(([k, cs]) => k.startsWith(jt) && cs.some(c => after.codes.includes(c)));
+        if (openKey(jt) || (X.match(joined) || {codes: []}).codes.some(c => want.has(c) && !seen.has(c))) { input.value = v = joined; after = null; }
+        else if (sameName || g <= after.gap) { after = {...after, text: joined, gap: g}; input.value = ''; return; }
+        else after = null;
+      }
+      const m = X.match(v); if (!m) { if (final && v.trim()) nope(); return; }
       const open = m.codes.filter(c => want.has(c) && !seen.has(c));
-      if (!open.length) { if (final) nope(m.codes.some(c => seen.has(c)) ? 'Already found' : m.codes.every(c => !want.has(c)) ? `Not in ${mode}` : ''); return; }
-      const t = X.norm(v);
-      const longer = Object.entries(X.KEYS).some(([k, cs]) => k !== t && k.startsWith(t) && cs.some(c => want.has(c) && !seen.has(c) && !m.codes.includes(c)));
-      if (!final && (!m.exact || longer)) { idle = setTimeout(() => check(true), 900); return; }
+      const longer = openKey(X.norm(v));
+      if (!open.length) { if (final) { nope(m.codes.some(c => seen.has(c)) ? 'Already found' : `Not in ${mode}`); input.value = ''; } else if (!longer) idle = setTimeout(() => check(true), 900); return; }
+      if (!final && !m.exact && longer) { idle = setTimeout(() => check(true), 900); return; }
       open.forEach(take); input.value = '';
+      after = {text: v, codes: open, gap: Math.min(...open.map(c => X.gap(v, c)))};
       if (seen.size === all.length) finish('all');
     }
     function nope(txt) {
@@ -201,7 +215,7 @@ SC.G.jetlap = function (app) {
       const used = M.min * 60 - Math.max(0, left);
       saveToday(mode, {found: n, total, time: used});
       const rows = (mode === 'World' ? CONTS : [mode]).map(ct => [ct, `${list(ct).filter(c => seen.has(c)).length} of ${list(ct).length}`]);
-      rows.push(['Flight bonus', '+' + f(bonusPts)], ['Time', clock(used)]);
+      rows.push(['Short flight bonus', '+' + f(bonusPts)], ['Time', clock(used)]);
       ARCADE.end($('jlend'), {brand: 'Yearth', key: 'sc_best_jetlap_' + mode.replace(/\s/g, '').toLowerCase(), title: `Jet Lap: ${mode}`, mode: 'score',
         right: n, of: all.length, detail: `${n} of ${all.length} countries${why === 'all' ? ', every one!' : why === 'time' ? ' before time ran out' : ''}`,
         total, max, rank: n === all.length ? 'World traveller' : n >= all.length * 0.75 ? 'Frequent flyer' : n >= all.length * 0.4 ? 'Weekend tripper' : 'Still at the gate',
