@@ -13,6 +13,37 @@
       "In Data Duel, pick the stat where your country is strongest for its continent; the computer's card is hidden but its continent is not.",
       "In Bullseye a narrow range scores big, but a miss scores nothing. Go wide when you are unsure.",
       "In Jet Lap, work through neighbours one after another: countries that share a border are 0 km apart, so every hop earns the full flight bonus."
+    ],
+    "modes": {
+      "duel": "Data Duel is Yearth's daily puzzle and plays like a card game. You and the computer each hold a country card with real statistics such as population, life expectancy, income per person and internet use. You choose the stat every round, so the skill is knowing where your country is strong for its part of the world. Infant deaths is the one stat where the lower number wins. Everyone gets the same cards on the same day, so you can compare results with friends.",
+      "eras": "Era Stack gives you real moments from history, from one country or from several, in a shuffled pile. Put them back in the order they happened. Some rounds mix countries, so you have to think about what was happening in different parts of the world at the same time. The reveal shows the right order next to yours, with the year of each event.",
+      "bullseye": "Bullseye asks for a real number, like a country's life expectancy, land area or population, and lets you answer with a range instead of a single guess. A tight range that catches the answer scores the most, a wide one scores less, and a range that misses scores nothing. It rewards knowing how sure you really are.",
+      "impostor": "Impostor shows four facts about one country: numbers, its flag, its language, which side of the road it drives on or when it became independent. Three are true and one was made up. You get one try to spot the fake, so look for the fact that doesn't fit the rest of the picture.",
+      "misprint": "Misprint shows a real country in a real year with three facts, and one number has been printed wrong. The game tells you which one. Use the other two facts, and today's figures shown underneath, to work out which of three choices is the real number.",
+      "jetlap": "Jet Lap is the long game: name every country in the world in 20 minutes, or every country on one continent in 10. Each name you type lights up on the map and your plane flies there. Short hops between neighbours earn a bonus, so it pays to work across the map one border at a time.",
+      "rewind": "Data Rewind shows six real statistics about one country, all from the same hidden year, and you slide a dial to guess which year it was. The closer you get, the more you score. Changes like the rise of the internet, falling birth rates and longer lives make every decade look different."
+    },
+    "glossary": [
+      [
+        "Life expectancy",
+        "how many years a baby born that year could expect to live if health conditions stayed the same."
+      ],
+      [
+        "Fertility rate",
+        "the average number of children a woman would have over her lifetime at that year's rates."
+      ],
+      [
+        "Infant deaths",
+        "how many babies out of every 1,000 born die before their first birthday. Lower is better."
+      ],
+      [
+        "GDP per person",
+        "the value of everything a country produces in a year, divided by its population, in US dollars."
+      ],
+      [
+        "Internet use",
+        "the share of people who used the internet in the last three months."
+      ]
     ]
   },
   "bullpit": {

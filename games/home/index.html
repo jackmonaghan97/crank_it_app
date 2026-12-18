@@ -135,6 +135,12 @@ header nav .gmenu a:hover{background:var(--soft)}
 .medal svg{width:50px;height:50px}
 .off .medal{--c:#fff;--r:#e8e2d3;filter:grayscale(1);opacity:.75}
 .plank{height:16px;background:#a8590b;border-radius:4px;box-shadow:0 8px 0 #6a3806;margin-top:6px}
+.info .in{max-width:760px}
+.fold{border-top:1px solid var(--line)}.fold:last-child{border-bottom:1px solid var(--line)}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;font:800 18px/1.2 Montserrat,system-ui,sans-serif}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}.fold[open]>summary::after{content:"\2212"}
+.fold[open]{padding-bottom:16px}.fold p,.fold li{line-height:1.6}.fold ul{padding-left:22px;margin:6px 0}.fold a{color:inherit}
 .ball{margin-top:18px}.ball summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;list-style:none}
 .ball summary::-webkit-details-marker{display:none}.ball summary:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .ball[open] summary{margin-bottom:14px}
@@ -213,6 +219,26 @@ footer [data-legal]{font-weight:600}
   <ul class="shelf" id="shelf" aria-label="Badges"></ul>
   <div class="plank" aria-hidden="true"></div>
   <details class="ball" id="allbadges"><summary id="bsum">See all badges</summary><ul class="badges" id="blist"></ul></details>
+</div></section>
+
+<!-- Folded background text: closed by default, so the page still shows just the games, but the text is in the page's HTML
+     for visitors who want it, search engines and Google's AdSense content review. -->
+<section class="band info" aria-label="About Crank it!"><div class="in">
+<details class="fold"><summary>What is Crank it!?</summary>
+<p>Crank it! is a small set of free quiz games built on real, sourced facts. Instead of trivia questions someone typed from memory, every number comes from a public dataset: country statistics from the World Bank, company figures from SEC filings and search interest from Google Trends. Each game turns one of those datasets into quick rounds you can finish in a few minutes.</p>
+<p>There are three games. <a href="/yearth/">Yearth</a> is about countries, history and how the world has changed since 1960. <a href="/stock-jock/">Stock Jock</a> is about the 100 companies in the Nasdaq-100 and how their shares, sales and profits move. <a href="/popularity-contest/">Popularity Contest</a> is about what the world searched for, month by month, since 2004.</p>
+</details>
+<details class="fold"><summary>How the daily puzzles work</summary>
+<p>Each game has one daily puzzle. Everyone gets the same rounds on the same date, and a new puzzle starts at midnight in your own time zone, so you can compare results with friends. You get one attempt a day, and your progress is saved as you go, so closing the page doesn't lose your place.</p>
+<p>Play the daily puzzle on several days in a row to build a streak. Every finished game earns up to three stars, and badges unlock for streaks, combos, perfect scores and playing every game. When you've done the daily, every mini-game stays open for free play as often as you like.</p>
+</details>
+<details class="fold"><summary>Where the facts come from</summary>
+<p>We only use data we're allowed to share, and we name every source. Yearth uses the World Bank's World Development Indicators, with flags, languages and independence dates from open reference data. Stock Jock uses companies' public SEC filings and the SEC's published price data, refreshed every night. Popularity Contest uses Google Trends search interest. The <a href="/credits/">credits page</a> lists every source and its licence, and <a href="/about/#sources">about us</a> sums them up by game.</p>
+<p>Found a wrong fact? <a href="/contact/#feedback">Tell us</a> and we'll fix it.</p>
+</details>
+<details class="fold"><summary>Free, no sign-up</summary>
+<p>Every game is free and plays in your browser on a phone, tablet or computer. There's no account to make and nothing to install. Streaks, stars and badges are saved only in your own browser. Ads help keep the games free, and they never appear while you're playing. Read our <a href="/privacy/">privacy policy</a> to see what's stored and how to change your cookie settings.</p>
+</details>
 </div></section>
 
 <div class="band" id="ad-home" hidden></div>
