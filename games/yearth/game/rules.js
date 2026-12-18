@@ -44,7 +44,7 @@ SC.RULES = {
    "Pick the world (20 minutes) or one continent (10 minutes).",
    "Type country names. Each one lights up on the map and your plane flies there."
   ],
-  "score": "100 per country, plus up to 100 for a short flight from the last one."
+  "score": "100 per country, plus a short flight bonus of up to 100."
  },
  "impostor": {
   "headline": "Find the fake fact",
