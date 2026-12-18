@@ -3,15 +3,16 @@
   "yearth": {
     "name": "Yearth",
     "intro": [
-      "Yearth is a set of six short geography and history games built on real country statistics. Every number you see, from a country's population and life expectancy to its internet use and GDP per person, comes from the World Bank's World Development Indicators. Flags, official languages, driving sides and independence dates are added from public reference sources and checked by hand.",
-      "Each game takes about three minutes. You can play the daily puzzle, where everyone in the world gets the same rounds that day and you can compare scores, or practise as often as you like with new rounds every time."
+      "Yearth is a set of seven short geography and history games built on real country statistics. Every number you see, from a country's population and life expectancy to its internet use and GDP per person, comes from the World Bank's World Development Indicators. Flags, official languages, driving sides and independence dates are added from public reference sources and checked by hand.",
+      "Most games take about three minutes; Jet Lap, where you name every country on the map, runs for 10 or 20 minutes. You can play the daily puzzle, where everyone in the world gets the same rounds that day and you can compare scores, or practise as often as you like with new rounds every time."
     ],
-    "data": "Statistics come from the World Bank (CC BY 4.0), country names and languages from the open mledoze/countries dataset (ODbL), and driving sides, languages and independence days from Wikidata and Wikipedia, restated in our own words. The full list, with licences, is on our credits page.",
+    "data": "Statistics come from the World Bank (CC BY 4.0), country names and languages from the open mledoze/countries dataset (ODbL), and driving sides, languages and independence days from Wikidata and Wikipedia, restated in our own words. Jet Lap's map uses Natural Earth country borders (public domain). The full list, with licences, is on our credits page.",
     "tips": [
       "In Data Rewind, internet use is the best clock: almost every country was near zero before 1995 and climbed fast after 2005.",
       "Fertility rates and infant deaths have fallen almost everywhere since 1960, so high values usually mean an early year.",
       "In Data Duel, pick the stat where your country is strongest for its continent; the computer's card is hidden but its continent is not.",
-      "In Bullseye a narrow range scores big, but a miss scores nothing. Go wide when you are unsure."
+      "In Bullseye a narrow range scores big, but a miss scores nothing. Go wide when you are unsure.",
+      "In Jet Lap, work through neighbours one after another: countries that share a border are 0 km apart, so every hop earns the full flight bonus."
     ]
   },
   "bullpit": {
