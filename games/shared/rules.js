@@ -116,4 +116,19 @@
       t.focus({preventScroll: true});
     });
   }, true); /* capture: read the button's place before the game's own handler redraws it */
+
+  /* Phones: "Next" (#nx in every mini-game) sits under the answer, so the new question is drawn with the page still
+     scrolled down to it. Bring the top of the round (its progress bar and question) back up under the site bar.
+     The end screen after the last question scrolls itself. */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#app #nx');
+    if (!b) return;
+    const app = b.closest('#app');
+    setTimeout(() => {
+      const round = app.querySelector('.stage, [aria-live]');
+      if (!round || app.querySelector('.ae')) return;
+      const bar = document.querySelector('.ck-bar'), gap = (bar ? bar.offsetHeight : 0) + 8, top = round.getBoundingClientRect().top;
+      if (top < gap) window.scrollTo({top: scrollY + top - gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
+  }, true);
 })();

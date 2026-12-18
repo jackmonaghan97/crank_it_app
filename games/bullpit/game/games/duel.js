@@ -9,8 +9,8 @@ BP.G.duel = function (app) {
   const beats = (k, a, b) => BP.ST[k].hi ? a > b : a < b;
   function start() { const s = BP.shuffle(DECK); you = s.slice(0, N); cpu = s.slice(N, 2 * N); t = 0; score = 0; log = []; cb = ARCADE.combo(); round(); }
   function card(c, o) {
-    if (o.hidden) return `<div class="card back"><div><div style="font:800 22px Montserrat,sans-serif">Computer's card</div><div style="margin-top:14px;font-size:13px;opacity:.7">Hint: industry</div><div style="font:700 18px/1.25 Montserrat,sans-serif;margin-top:2px;color:#ffc629">${BP.esc(c.sector)}</div><div style="opacity:.6;margin-top:12px;font-size:14px">Company and numbers stay face down until the reveal</div></div></div>`;
-    return `<div class="card ${o.anim ? 'pop' : ''}"><div><div class="nm">${BP.esc(c.n)}</div><div class="tk">${BP.esc(c.t)} · ${BP.esc(c.sector)}</div></div>
+    if (o.hidden) return `<div class="card cpu back"><div><div class="bt">Computer's card</div><div class="bh">Hint: industry</div><div class="bs">${BP.esc(c.sector)}</div><div class="bn">Company and numbers stay face down until the reveal</div></div></div>`;
+    return `<div class="card${o.cpu ? ' cpu' : ''}${o.anim ? ' pop' : ''}"><div><div class="nm">${BP.esc(c.n)}</div><div class="tk">${BP.esc(c.t)} · ${BP.esc(c.sector)}</div></div>
       ${K.map(k => {
         const cl = o.res && k === stat ? (o.res === 'w' ? 'win' : o.res === 'l' ? 'lose' : 'pick') : (!o.res && k === stat ? 'pick' : '');
         const v = BP.ST[k].f(c[k]), vc = (k === 'mv' || k === 'gr') ? BP.cls(c[k]) : '';
@@ -26,7 +26,7 @@ BP.G.duel = function (app) {
     const mine = you[t];
     $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N} · Your pick</span><div class="dots">${BP.dots(N, t)}</div><span class="mono">Score ${score}${cb.tag()}</span></div>
       <p class="ctitle">${stat ? `You picked ${BP.ST[stat].k.toLowerCase()}. Size your bet.` : 'Pick your strongest stat'}</p>
-      <div class="grid2">${card(mine, { pick: !size, anim: !stat })}${card(cpu[t], { hidden: 1 })}</div>
+      <div class="grid2 duel">${card(mine, { pick: !size, anim: !stat })}${card(cpu[t], { hidden: 1 })}</div>
       ${stat ? `<div class="size" role="group" aria-label="Bet size">${[1, 2, 3].map(s => `<button data-s="${s}" class="${size === s ? 'on' : ''}">${s}x</button>`).join('')}</div>
       <button class="go" id="rev" ${size ? '' : 'disabled'}>Reveal</button>` : ''}`;
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { stat = b.dataset.k; draw(); });
@@ -41,7 +41,7 @@ BP.G.duel = function (app) {
     log.push([`${a.t} vs ${b.t}`, BP.ST[stat].k, `${size}x`, (pts > 0 ? '+' : '') + pts]);
     $('body').innerHTML = `<div class="bar"><span>Round ${t + 1} of ${N}</span><div class="dots">${BP.dots(N, t + 1)}</div><span class="mono">Score ${score}</span></div>
       <p class="ctitle">${res === 'w' ? `You win, +${pts}` : res === 'l' ? `You lose, ${pts}` : 'A tie. Nobody scores.'}</p>
-      <div class="grid2">${card(a, { res })}${card(b, { res: res === 'w' ? 'l' : res === 'l' ? 'w' : 't', anim: 1 })}</div>
+      <div class="grid2 duel">${card(a, { res })}${card(b, { cpu: 1, res: res === 'w' ? 'l' : res === 'l' ? 'w' : 't', anim: 1 })}</div>
       <div class="panel">${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}<p class="msg"><b>${BP.ST[stat].k}:</b> ${BP.esc(a.t)} <span class="mono">${BP.ST[stat].f(a[stat])}</span> vs ${BP.esc(b.t)} <span class="mono">${BP.ST[stat].f(b[stat])}</span></p><p class="src">Source: ${BP.ST[stat].src}. Window ${BP.WIN}.</p>
       <button class="go" id="nx">${t + 1 < N ? 'Next round' : 'See final score'}</button></div>`;
     const pn = $('body').querySelector('.panel'); if (h) ARCADE.fx.good(pn, '+' + pts, h); else if (near) ARCADE.fx.near(pn); else if (res === 'l') ARCADE.fx.bad(pn);
