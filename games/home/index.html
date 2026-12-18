@@ -277,12 +277,13 @@ const GAMES=[
   screen:'#14110f',body:'#6a3fc8',btn:'#6a3fc8',tile:'#ebe3fb',word:'#14110f',scr:'#ffffff',mark:PS_MARK,
   modes:[['Search Off','#8247e0','<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>'],
    ['Curve Match','#4b2a96','<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>']]},
- {name:'Yearth',daily:'yearth',tagline:'Six quick games, all made of real numbers',src:'Countries, years and history from World Bank data',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
+ {name:'Yearth',daily:'yearth',tagline:'Seven quick games, all made of real numbers',src:'Countries, years and history from World Bank data',url:'https://claude.ai/artifact/CmXVeMzk2CUzkGaAxMaAXS',emoji:'🌍',blurb:'Guess the year or the country',
   screen:'#ffffff',body:'#1769c2',btn:'#1769c2',tile:'#ffffff',word:'#14110f',mark:YEARTH_BARS,
   modes:[['Data Duel','#0076cc','<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/>'],
    ['Era Stack','#00516c','<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'],
    ['Bullseye','#81daef','<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'],
    ['Impostor','#233d8c','<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'],
+   ['Jet Lap','#1a4b9c','<circle cx="36" cy="38" r="26" fill="none" stroke="#fff" stroke-width="5"/><path d="M12 50c12-14 30-22 44-20" stroke="#ff5a36" stroke-width="4" stroke-dasharray="6 5" fill="none" stroke-linecap="round"/><path transform="translate(54 24) rotate(70) scale(1.6)" d="M0,-10 L2,-3 L10,2 L10,4 L2,1 L1.5,7 L4,9 L4,10.5 L0,9.5 L-4,10.5 L-4,9 L-1.5,7 L-2,1 L-10,4 L-10,2 L-2,-3 Z" fill="#fff"/>'],
    ['Misprint','#2c5aa0','<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'],
    ['Data Rewind','#1769c2','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="7" fill="none" stroke-linecap="round"/>']]},
  {name:'Stock Jock',daily:'stockjock',tagline:'Five years of stocks in three quick games',src:'The Nasdaq-100, from free SEC filings',url:'https://claude.ai/artifact/5yfruMxCP6x26opaLsAcFf',emoji:'📈',blurb:'Prove you know the stock market',
@@ -385,7 +386,7 @@ document.addEventListener('click',e=>{
 /* Every game, grouped by family with its data source. Each mini-game opens straight into its game via the game's #id route.
    PLAYS holds plays per mini-game over the last 30 days. A nightly job (on the public site, from its analytics)
    rewrites this object at midnight; each family then lists its most played first. While it is empty, the page order stays. */
-const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
+const MODE_IDS={'Search Off':'versus','Curve Match':'curves','Data Rewind':'rewind','Era Stack':'eras','Data Duel':'duel','Bullseye':'bullseye','Impostor':'impostor','Misprint':'misprint','Jet Lap':'jetlap','Stock Duel':'duel','Pair Trade':'pair','Ghost Chart':'ghost'};
 const PLAYS={};
 const ranked=Object.keys(PLAYS).length>0;
 const fams=GAMES.filter(g=>!g.soon).map(g=>({g,modes:g.modes.map(m=>({n:m[0],c:m[1],svg:m[2],g:g.name,id:MODE_IDS[m[0]],href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))}));

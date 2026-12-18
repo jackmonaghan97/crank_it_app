@@ -38,6 +38,14 @@ SC.RULES = {
   ],
   "score": "1,000 for each one you fix. Streaks multiply it."
  },
+ "jetlap": {
+  "headline": "Name every country",
+  "steps": [
+   "Pick the world (20 minutes) or one continent (10 minutes).",
+   "Type country names. Each one lights up on the map and your plane flies there."
+  ],
+  "score": "100 per country, plus up to 100 for a short flight from the last one."
+ },
  "impostor": {
   "headline": "Find the fake fact",
   "steps": [

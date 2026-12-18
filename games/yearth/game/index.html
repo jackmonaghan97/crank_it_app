@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cab .play span:last-child{background:#fff;color:var(--c);border-radius:999px;padding:6px 14px}
 .cab.dark{color:#14110f}.cab.dark .play span:last-child{background:#14110f;color:#fff}
 @media(max-width:700px){.cabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* phones: compact rows, icon on the left, so all six games fit on about one screen */
+/* phones: compact rows, icon on the left, so all seven games fit on about one screen */
 @media(max-width:560px){.cabs{grid-template-columns:minmax(0,1fr);gap:12px}.cab{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:3px;min-height:0;padding:14px 16px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}.cab>*{grid-column:2}.cab>svg{grid-column:1;grid-row:1/span 3;width:48px;height:48px;align-self:start}.cab h2{margin:0;font-size:20px}.cab p{font-size:14px}.cab .play{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
@@ -129,6 +129,58 @@ input[type=range]{margin:0;display:block}
 .flag{font-family:'Crank Flags','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1;display:inline-block;vertical-align:middle;font-weight:400}
 .bonus .bo button .flag{font-size:44px}
 .emb{flex:none;display:grid;place-items:center;border-radius:14px}
+/* Jet Lap (games/jetlap.js): the map quiz */
+.jl-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jl-mode{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:12px 14px;min-height:44px}
+.jl-mode:hover{border-color:var(--tom)}
+.jl-mode svg{width:100%;height:110px;margin-bottom:6px}.jl-mode path{fill:var(--ink)}
+.jl-mode b{font:800 19px/1.15 Unbounded,Montserrat,sans-serif}.jl-mode span{font-size:14px;color:var(--muted)}
+.jl-mode .jl-best{color:var(--tom);font-weight:700}
+.jl-world{grid-column:1/-1;background:#1a4b9c;border-color:#1a4b9c;color:#fff}.jl-world path{fill:#fff}.jl-world span{color:#fff}.jl-world svg{height:180px}
+@media(max-width:600px){.jl-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.jl-mode svg{height:80px}.jl-world svg{height:130px}}
+.jl-stage{padding:clamp(10px,2vw,18px)}
+.jl-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.jl-tag{flex:1;font:800 clamp(18px,3vw,24px)/1.1 Unbounded,Montserrat,sans-serif}
+.jl-s{background:color-mix(in srgb,#fff 14%,transparent);border-radius:12px;padding:4px 12px;text-align:center;min-width:76px}
+.jl-s small{display:block;font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.jl-s b{font:800 22px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}.jl-s i{font-style:normal;font-size:14px;opacity:.75}
+.jl-map{position:relative;background:#fffaf2;border-radius:16px;overflow:hidden}
+.jl-map svg{display:block;width:100%;height:auto;max-height:70vh;touch-action:none}
+.jl-map path{stroke:#fffaf2;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:.6}
+.jl-other{fill:#ece6d8}
+.jl-c{fill:#d6cfbf}.jl-c.jl-out{fill:#ece6d8}
+.jl-c.jl-on,.jl-dot.jl-on{fill:#f06414}
+.jl-c.jl-just,.jl-dot.jl-just{fill:#ffc629}
+.jl-c.jl-miss{fill:#fff;stroke:#e0402a;stroke-width:1}
+.jl-dot{fill:#d6cfbf;stroke:#14110f;stroke-width:.8;vector-effect:non-scaling-stroke}.jl-dot.jl-miss{fill:#fff;stroke:#e0402a}
+.jl-route{stroke:#14110f;fill:none;stroke-linecap:round}
+.jl-plane circle{fill:#fff;stroke:#14110f;stroke-width:1.5}.jl-plane path{fill:#14110f;stroke:none}
+.jl-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.jl-zoom button{width:40px;height:40px;border-radius:10px;border:0;background:#14110f;color:#fff;font:800 22px/1 Montserrat,sans-serif}
+.jl-pop{position:absolute;left:10px;top:10px;background:#14110f;color:#fff;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;opacity:0;pointer-events:none}
+.jl-pop em{font-style:normal;color:#ffc629;margin-left:6px}
+.jl-pop.jl-show{animation:jlpop 1.6s ease-out}
+@keyframes jlpop{0%,80%{opacity:1}100%{opacity:0}}
+.jl-in{display:flex;gap:8px;margin-top:10px}
+.jl-in input{flex:1;min-height:52px;border:3px solid #14110f;border-radius:14px;padding:8px 14px;font:700 20px Montserrat,sans-serif;background:#fff;color:#14110f}
+.jl-in input:disabled{opacity:.6}
+.jl-give{border:3px solid #fff;background:transparent;color:#fff;border-radius:14px;padding:0 16px;font-weight:700;min-height:52px}
+.jl-shake{animation:jlshake .3s}
+@keyframes jlshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.jl-shake{animation:none}.jl-pop.jl-show{animation:none;opacity:1}}
+.jl-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.jl-tables.jl-one{grid-template-columns:1fr}
+@media(max-width:600px){.jl-tables{grid-template-columns:1fr}}
+.jl-t{background:var(--soft);border-radius:16px;padding:12px 14px}
+.jl-th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.jl-th b{font:800 17px Unbounded,Montserrat,sans-serif}.jl-th span{font-weight:800;color:var(--tom);font-variant-numeric:tabular-nums}
+.jl-t ol{list-style:none;margin:0;padding:0;columns:2;column-gap:8px}
+.jl-one ol{columns:3}
+@media(max-width:600px){.jl-one ol{columns:2}}
+.jl-t li{break-inside:avoid;min-height:26px;margin-bottom:4px;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:13px;font-weight:700;line-height:1.3;padding:4px 8px}
+.jl-t li.jl-hit{background:#f06414;color:#fff}.jl-t li.jl-just{background:#ffc629;color:#14110f}
+.jl-t li.jl-missed{background:transparent;box-shadow:inset 0 0 0 2px #e0402a}
+.jl-other-mode{display:block;margin:0 auto 18px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
 </head>
@@ -150,6 +202,7 @@ input[type=range]{margin:0;display:block}
         <li><b>Independence:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_national_independence_days">List of national independence days</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
         <li><b>Country names and languages:</b> <a href="https://github.com/mledoze/countries">mledoze/countries</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</li>
         <li><b>Flags:</b> Unicode national flags, shown with the device's own emoji or, where it has no flags, Google's Noto Color Emoji font.</li>
+        <li><b>Jet Lap map:</b> <a href="https://www.naturalearthdata.com/">Natural Earth</a> country borders, public domain, via <a href="https://github.com/topojson/world-atlas">world-atlas</a> (ISC).</li>
         <li><b>Era Stack events:</b> widely documented events, with years from the historical record; descriptions built from Wikidata (CC0).</li>
         <li><b>Extra stats</b> (Data Duel, and after each answer in Data Rewind): obesity, tobacco use and alcohol (WHO), military spending (SIPRI) and age at first marriage (UN), all via the World Bank, <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>.</li>
         <li><b>Hours worked:</b> <a href="https://ilostat.ilo.org/">ILOSTAT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
@@ -171,12 +224,14 @@ input[type=range]{margin:0;display:block}
 <script src="shared/rules.js"></script>
 <script src="rules.js"></script>
 <script src="continents.js"></script>
+<script src="jetlap-map.js"></script>
 <script src="games/rewind.js"></script>
 <script src="games/eras.js"></script>
 <script src="games/duel.js"></script>
 <script src="games/bullseye.js"></script>
 <script src="games/impostor.js"></script>
 <script src="games/misprint.js"></script>
+<script src="games/jetlap.js"></script>
 <script>
 {
 const SC=window.SC;
@@ -198,6 +253,8 @@ SC.GAMES=[
   ic:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/><text x="52.5" y="60" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">?</text>'},
  {id:'misprint',t:'Misprint',c:'#2c5aa0',d:'A real country in a real year, and three facts about it. One number is a misprint. Fix it.',
   ic:'<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'},
+ {id:'jetlap',t:'Jet Lap',c:'#1a4b9c',time:'10 or 20 minutes',d:'Name every country in the world, or one continent, against the clock. Fly short hops for a bonus.',
+  ic:'<circle cx="36" cy="38" r="26" fill="none" stroke="#fff" stroke-width="5"/><path d="M12 50c12-14 30-22 44-20" stroke="#ff5a36" stroke-width="4" stroke-dasharray="6 5" fill="none" stroke-linecap="round"/><path transform="translate(54 24) rotate(70) scale(1.6)" d="M0,-10 L2,-3 L10,2 L10,4 L2,1 L1.5,7 L4,9 L4,10.5 L0,9.5 L-4,10.5 L-4,9 L-1.5,7 L-2,1 L-10,4 L-10,2 L-2,-3 Z" fill="#fff"/>'},
  {id:'rewind',t:'Data Rewind',c:'#1769c2',d:"See a real country's statistics and guess what year it is.",
   ic:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 22l6 10 9-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}
 ];
@@ -255,10 +312,10 @@ SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
 SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
-  app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Guess years, sort history, battle with country cards, bet on ranges, catch fake facts and fix misprints.</p></section>
+  app.innerHTML=`<section class="hero"><h1>Seven quick games, all made of real numbers</h1><p>Guess years, sort history, battle with country cards, bet on ranges, catch fake facts, fix misprints and name every country on the map.</p></section>
   <div class="cabs">${SC.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
     if(g.id===ARCADE.DAILY.yearth.game)return ARCADE.dailyCab('yearth',{cls:'cab'+(g.dark?' dark':''),style:'--c:'+g.c,icon,free:'#'+g.id});
-    const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>`;
+    const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):g.time||'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>`;
   ARCADE.dailyMount(app);
 }
 function route(){

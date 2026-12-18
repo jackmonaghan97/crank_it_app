@@ -7,7 +7,7 @@ import globals from 'globals';
 export default [
   {
     ignores: ['dist/**', 'node_modules/**', 'archive/**', 'test-results/**', 'playwright-report/**', 'mobile-check-out/**',
-      '**/data.js', '**/defs.js', '**/continents.js', 'games/site/google*.html'],
+      '**/data.js', '**/defs.js', '**/continents.js', '**/jetlap-map.js', 'games/site/google*.html'],
   },
   js.configs.recommended,
   {
