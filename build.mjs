@@ -66,7 +66,7 @@ const FEEDBACK = (CONFIG.feedbackEmail || '').trim() || EMAIL;
 if (!OWNER || !EMAIL) console.warn('Warning: site.config.json owner or contactEmail is empty; the privacy policy needs both for GDPR');
 const PRIVACY = {
   '{{OWNER}}': OWNER ? esc(OWNER) : 'the owner of Crank it!',
-  '{{CONTACT}}': EMAIL ? `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : 'use the feedback form on our <a href="/#feedback">home page</a>',
+  '{{CONTACT}}': EMAIL ? `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : 'use our <a href="/contact/#feedback">feedback form</a>',
 };
 // self-hosted fonts in games/site/fonts/: Google Fonts family name -> local stylesheet
 // (Yearth's flags use the flag part of Noto Color Emoji, loaded by the page itself only where the device has no flags.)
@@ -163,7 +163,7 @@ for (const f of files(OUT).filter(f => /\.(html|js)$/.test(f))) {
     const HOME_BAR = f === join(OUT, 'index.html') ? '' : '<script src="/home.js" defer></script>\n'; // back-to-home bar on every page but home
     s = localFonts(s, f).replace('</head>', SEO_HEAD(f) + ICON_HEAD + '<script src="/legal.js" defer></script>\n' + HOME_BAR + ADS_HEAD + '</head>');
     for (const [k, v] of Object.entries(PRIVACY)) s = s.replaceAll(k, v);
-    if (FEEDBACK && f === join(OUT, 'index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(FEEDBACK)};`); // home page feedback form
+    if (FEEDBACK && f === join(OUT, 'contact/index.html')) s = s.replace("const FEEDBACK_EMAIL='';", `const FEEDBACK_EMAIL=${JSON.stringify(FEEDBACK)};`); // contact page feedback form
   }
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(`${f} still loads Google Fonts`);
   if (s !== before) writeFileSync(f, s);

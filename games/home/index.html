@@ -19,7 +19,7 @@
    PICTURE: signs on posts in each game's colour, each holding a white panel with the game's mark, name, one line and two buttons
    COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
    LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
-   About us and Feedback side by side, black footer */
+   black footer (About us and Feedback live on /about/ and /contact/) */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#e8e0d2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#f06414;--hall:light-dark(#f06414,#c24c06);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -106,15 +106,6 @@ header nav .gmenu a:hover{background:var(--soft)}
 @media(max-width:760px){.boards{grid-template-columns:1fr;max-width:420px;gap:6px}.panel{padding:16px 18px}.panel h2{font-size:21px}.panel p{margin:8px 0 14px;font-size:18px}.board .post{height:16px}.sign{padding:10px}}
 @media(prefers-reduced-motion:reduce){.board .unit{transition:none}}
 .sec h2{font:800 clamp(30px,4.4vw,52px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.pair .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,5vw,72px);align-items:start}
-.about h2{margin-bottom:14px;font-size:clamp(28px,3.4vw,40px)}.about p{margin:0 0 12px;font-size:17px;max-width:58ch}.about .more{font-weight:700;margin:18px 0 0}
-.fb{background:var(--soft);border-radius:24px;padding:clamp(20px,3vw,32px)}.fb h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
-.fb form{display:grid;gap:14px}.fb .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fb label{display:grid;gap:6px;font-weight:600;font-size:15px}
-.fb select,.fb textarea{font:16px/1.4 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
-.fb select:focus-visible,.fb textarea:focus-visible{outline:3px solid var(--tom);outline-offset:1px}
-.fb .play{margin-top:4px;justify-self:start;border:0;cursor:pointer}.fbo{margin:0;font-weight:600}.fbo:empty{display:none}.fbo code{font:inherit;background:var(--bg);padding:2px 6px;border-radius:6px}
-@media(max-width:600px){.fb .row{grid-template-columns:1fr}}
 .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
 .fam{border-top:6px solid var(--c);padding-top:16px}
 .fam h3{font:800 22px/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
@@ -125,7 +116,6 @@ header nav .gmenu a:hover{background:var(--soft)}
 .list svg{flex:none;width:40px;height:40px;border-radius:10px;padding:5px}
 .list b{flex:1;font:700 16px/1.2 Montserrat,sans-serif}
 .list .go{font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
-h3.src{font:800 18px/1.2 Unbounded,Montserrat,sans-serif;margin:22px 0 8px}ul.src{margin:0 0 10px;padding-left:20px}ul.src li{margin:4px 0}
 .sec .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
 .play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 16px Montserrat,sans-serif;text-decoration:none;align-self:flex-start;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .play:hover{filter:brightness(1.08)}
@@ -178,7 +168,7 @@ footer [data-legal]{font-weight:600}
   <a class="brand" href="#top" aria-label="Home"><span class="word"></span></a>
   <a class="dpill" href="#daily">Daily</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="secnav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
-  <nav aria-label="Sections" id="secnav"><div class="gm daily"><button class="gmb" type="button" aria-expanded="false" aria-controls="dmenu">Daily<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="dmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Today's puzzles</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="bmenu">Badges<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="bmenu" hidden><li><a href="#badges"><span>Your trophy shelf<small>Streak, stars and badges</small></span></a></li><li><a href="#allbadges"><span>See all badges<small>What each one takes</small></span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="amenu">About us<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="amenu" hidden><li><a href="#about"><span>Who we are</span></a></li><li><a href="#sources"><span>Where our data comes from</span></a></li><li><a href="/credits/"><span>Credits<small>Every source and licence</small></span></a></li><li><a href="/about/"><span>More about us</span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="fmenu">Feedback<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="fmenu" hidden><li><a href="#feedback"><span>Send feedback<small>Bugs, wrong facts, ideas</small></span></a></li><li><a href="/contact/"><span>Contact us</span></a></li></ul></div></nav>
+  <nav aria-label="Sections" id="secnav"><div class="gm daily"><button class="gmb" type="button" aria-expanded="false" aria-controls="dmenu">Daily<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="dmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Today's puzzles</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="gmenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="gmenu" hidden><li><a class="dg" href="#daily"><span aria-hidden="true">☀</span>Daily games</a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="bmenu">Badges<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="bmenu" hidden><li><a href="#badges"><span>Your trophy shelf<small>Streak, stars and badges</small></span></a></li><li><a href="#allbadges"><span>See all badges<small>What each one takes</small></span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="amenu">About us<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="amenu" hidden><li><a href="/about/"><span>Who we are</span></a></li><li><a href="/about/#sources"><span>Where our data comes from</span></a></li><li><a href="/credits/"><span>Credits<small>Every source and licence</small></span></a></li></ul></div><div class="gm"><button class="gmb" type="button" aria-expanded="false" aria-controls="fmenu">Feedback<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="gmenu" id="fmenu" hidden><li><a href="/contact/#feedback"><span>Send feedback<small>Bugs, wrong facts, ideas</small></span></a></li><li><a href="/contact/"><span>Contact us</span></a></li></ul></div></nav>
 </div></header>
 
 <main id="main" tabindex="-1">
@@ -220,34 +210,6 @@ footer [data-legal]{font-weight:600}
 
 <div class="band" id="ad-home" hidden></div>
 
-<section class="band sec pair"><div class="in">
-  <div class="about" id="about">
-    <h2>Made by two quiz nerds</h2>
-    <p><span class="studio">Crank it</span>! was started by a couple who can't resist a good quiz or puzzle. If there's a right answer, we want to find it first.</p>
-    <p>So we started making the games we wanted to play ourselves. They're short, built on real facts with every source named, and they're more fun when you send your score to someone who thinks they know better.</p>
-    <h3 class="src" id="sources">Where our data comes from</h3>
-    <ul class="src">
-     <li><b>Yearth:</b> The World Bank's World Development Indicators (CC BY 4.0), with country facts from Wikipedia, Wikidata and mledoze/countries.</li>
-     <li><b>Stock Jock:</b> Company filings and share prices from the U.S. SEC's free EDGAR data.</li>
-     <li><b>Popularity Contest:</b> Data source: Google Trends.</li>
-    </ul>
-    <p>Every source and licence is listed on our <a href="/credits/">Credits</a> page.</p>
-    <p class="more">More games are on the way. Keep an eye out. <a href="/about/">More about us</a>.</p>
-  </div>
-  <div class="fb" id="feedback">
-    <h2>Spotted a bug? Got an idea?</h2>
-    <form id="fbf" novalidate>
-      <div class="row">
-        <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
-        <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
-      </div>
-      <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
-      <button class="play" type="submit" style="--btn:#14110f">Send feedback</button>
-      <p id="fbo" class="fbo" role="status"></p>
-    </form>
-  </div>
-</div></section>
-
 </main>
 <footer class="band"><div class="in">
   <p class="tag">Made for the know-it-all in you.</p>
@@ -262,8 +224,6 @@ footer [data-legal]{font-weight:600}
 /* Studio name: change it here and every mention on the page follows.
    The logo draws the last letter as a crank handle (K_GLYPH below, made for a k); other letters fall back to plain type. */
 const STUDIO='Crank it';
-/* Feedback inbox: TODO put the real address here once it exists, e.g. 'feedback@yourdomain.com'. Until then the form says the inbox opens soon. */
-const FEEDBACK_EMAIL='';
 
 /* The k of the wordmark is a crank: stem and leg in the type colour, the upper arm a handle with a sunshine knob that spins on hover. */
 const K_GLYPH='<svg class="k" viewBox="0 0 24 30" aria-hidden="true"><rect x="1" y="1" width="7.6" height="28" rx="1" fill="currentColor"/><path d="M10 19.5 19.5 29" stroke="currentColor" stroke-width="7.6" fill="none"/><g class="arm"><path d="M9 19.5 18 8.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="18.6" cy="7.6" r="5" fill="#ffc629" stroke="currentColor" stroke-width="2"/></g><circle cx="9" cy="19.5" r="2.4" fill="#ffc629"/></svg>';
@@ -426,15 +386,6 @@ if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
   /* mini stars on the games list */
   document.querySelectorAll('#list li[data-k]').forEach(li=>{const m=all.find(x=>x.k===li.dataset.k),n=m&&m.id?A.stars.get(m.g,m.id):null;if(n!==null&&n!==undefined)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
 }
-
-const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
-fbf.addEventListener('submit',ev=>{ev.preventDefault();
-  const g=document.getElementById('fbg').value,t=document.getElementById('fbt').value,m=document.getElementById('fbm').value.trim();
-  if(!m){fbo.textContent='Write a few words first, then hit send.';return}
-  if(!FEEDBACK_EMAIL){fbo.textContent='Thanks! Our feedback inbox opens very soon. Please check back then.';return}
-  const href='mailto:'+FEEDBACK_EMAIL+'?subject='+encodeURIComponent(t+': '+g)+'&body='+encodeURIComponent(m);
-  fbo.innerHTML='Opening your email app. If nothing happens, email us at <code>'+esc(FEEDBACK_EMAIL)+'</code>.';
-  location.href=href;});
 }
 </script>
 <!-- Ads: only on the live site (build.mjs switches them on from site.config.json; ads.js does nothing otherwise) -->

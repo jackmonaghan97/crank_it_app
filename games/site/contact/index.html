@@ -21,6 +21,13 @@ a{color:inherit}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
 th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;font:600 16px Montserrat,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;background:#1769c2;color:#fff;text-decoration:none}
+.fb{display:grid;gap:14px;margin-top:14px}.fb .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fb label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.fb select,.fb textarea{font:16px/1.4 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+.fb select:focus-visible,.fb textarea:focus-visible{outline:3px solid currentColor;outline-offset:1px}
+.fb .btn{justify-self:start;border:0;cursor:pointer}.fbo{margin:0;font-weight:600}.fbo:empty{display:none}
+#feedback{scroll-margin-top:84px}
+@media(max-width:600px){.fb .row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -32,8 +39,17 @@ th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px
 <h2>Email</h2>
 <p>Write to us at {{CONTACT}}. We usually reply within a few days.</p>
 
-<h2>Feedback form</h2>
-<p>You can also use the feedback form at the bottom of our <a href="/#feedback">home page</a>. Pick the game and what kind of feedback it is, and it goes straight to us.</p>
+<h2 id="feedback">Spotted a bug? Got an idea?</h2>
+<p>Tell us what's broken, what's wrong or what you'd add. Pick the game and what kind of feedback it is, and it goes straight to us. We read everything and fix the games from it.</p>
+<form class="fb" id="fbf" novalidate>
+  <div class="row">
+    <label>Game<select id="fbg"><option>Popularity Contest</option><option>Yearth</option><option>Stock Jock</option><option>The whole site</option></select></label>
+    <label>Type<select id="fbt"><option>Bug</option><option>Wrong fact</option><option>Suggestion</option><option>Complaint</option></select></label>
+  </div>
+  <label>Your message<textarea id="fbm" rows="5" placeholder="What happened, or what would make it better?"></textarea></label>
+  <button class="btn" type="submit">Send feedback</button>
+  <p id="fbo" class="fbo" role="status"></p>
+</form>
 
 <h2>Reporting a wrong fact</h2>
 <p>Please tell us which game, what the question or fact said, and where you found the right answer. We check every report against the source and fix the game.</p>
@@ -42,5 +58,19 @@ th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px
 <p>For questions about your data or the cookies we use, see our <a href="/privacy/">privacy policy</a>, or email us at the address above. Crank it! is run by {{OWNER}}.</p>
 <p data-legal style="margin-top:40px;font-size:14px"><a href="/about/">About us</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms of use</a> · <a href="/credits/">Credits</a> · <a href="/privacy/">Privacy policy</a> · <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
 </main>
+<script>
+{
+/* Feedback form: opens the visitor's email app with the message filled in. build.mjs fills in FEEDBACK_EMAIL from site.config.json. */
+const FEEDBACK_EMAIL='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fbf=document.getElementById('fbf'),fbo=document.getElementById('fbo');
+fbf.addEventListener('submit',ev=>{ev.preventDefault();
+  const g=document.getElementById('fbg').value,t=document.getElementById('fbt').value,m=document.getElementById('fbm').value.trim();
+  if(!m){fbo.textContent='Write a few words first, then hit send.';return}
+  if(!FEEDBACK_EMAIL){fbo.textContent='Thanks! Our feedback inbox opens very soon. Please check back then.';return}
+  fbo.innerHTML='Opening your email app. If nothing happens, email us at <code>'+esc(FEEDBACK_EMAIL)+'</code>.';
+  location.href='mailto:'+FEEDBACK_EMAIL+'?subject='+encodeURIComponent(t+': '+g)+'&body='+encodeURIComponent(m);});
+}
+</script>
 </body>
 </html>
