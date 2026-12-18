@@ -19,7 +19,7 @@
    PICTURE: signs on posts in each game's colour, each holding a white panel with the game's mark, name, one line and two buttons
    COLOUR and TYPE: tomato hall, white floor, a butter-yellow trophy shelf, each game keeps its own colour; Unbounded headlines, Montserrat text
    LAYOUT: header, tomato hero (headline and crank, then today's screens), games grouped by family, trophy shelf,
-   black footer (About us and Feedback live on /about/ and /contact/) */
+   mocha footer (About us and Feedback live on /about/ and /contact/) */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0e1024);--ink:light-dark(#14110f,#eef0ff);--soft:light-dark(#f6f0e6,#181b38);--line:light-dark(#e8e0d2,#2a2e57);--muted:light-dark(#5d6078,#a4a8cc);--tom:#f06414;--hall:light-dark(#f06414,#c24c06);--hallink:#fff;--hallsub:light-dark(#14110f,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -156,11 +156,12 @@ header nav .gmenu a:hover{background:var(--soft)}
 .badges li:not(.on) .medal{--c:#fff;--r:#e8e2d3;filter:grayscale(1);opacity:.45}
 .badges li b{display:block;font:800 16px/1.2 Montserrat,sans-serif}.badges li>span>span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
 .list .ax-mini{margin-left:6px}.list .ax-mini svg{width:15px;height:15px;padding:0;border-radius:0;background:none}
-footer{background:#14110f;color:#fff;font-size:14px}
+footer{background:#474329;color:#fff;font-size:14px}
 footer .in{display:grid;gap:14px}
 footer .tag{font:800 clamp(24px,3vw,34px)/1.1 Unbounded,Montserrat,sans-serif;letter-spacing:-.02em;color:#ffc629}
 footer p{margin:0;max-width:80ch;color:rgb(255 255 255/.88)}
 footer [data-legal]{font-weight:600}
+footer .disc{max-width:none;font-size:13px}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
@@ -201,8 +202,7 @@ footer [data-legal]{font-weight:600}
 </section>
 
 <section class="band sec all" id="all"><div class="in">
-  <h2>Every game, one tap away</h2>
-  <p class="lede" id="allnote">Twelve mini-games across three games. Play any of them as often as you like. The daily puzzle is just the start.</p>
+  <h2 style="margin-bottom:22px">Play any game, any time</h2>
   <!-- The same list in plain HTML, so visitors without JavaScript, search engines and Google's AdSense review can see and
        follow every game link. The script below replaces it with the full version (icons, ranking, press-to-play). -->
   <div class="fams" id="list">
@@ -248,7 +248,7 @@ footer [data-legal]{font-weight:600}
 </main>
 <footer class="band"><div class="in">
   <p class="tag">Made for the know-it-all in you.</p>
-  <p>Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
+  <p class="disc">Stock Jock is a quiz, not investment advice, and is not affiliated with Nasdaq or any company shown. Popularity Contest uses Google Trends data and is not affiliated with Google.</p>
   <p data-legal><a href="/about/">About us</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms of use</a> · <a href="/credits/">Credits</a> · <a href="/privacy/">Privacy policy</a> · <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></p>
 </div></footer>
 
@@ -387,9 +387,7 @@ const ranked=Object.keys(PLAYS).length>0;
 const fams=GAMES.filter(g=>!g.soon).map(g=>({g,modes:g.modes.map(m=>({n:m[0],c:m[1],svg:m[2],g:g.name,id:MODE_IDS[m[0]],href:g.url+(MODE_IDS[m[0]]?'#'+MODE_IDS[m[0]]:''),k:(MODE_IDS[m[0]]||m[0])+'@'+g.name}))}));
 if(ranked)fams.forEach(f=>f.modes.sort((a,b)=>(PLAYS[b.k]||0)-(PLAYS[a.k]||0)));
 const all=fams.flatMap(f=>f.modes);
-const NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
-const word=n=>NUM[n]||String(n);
-document.getElementById('allnote').textContent=`${word(all.length)} mini-games across ${word(fams.length).toLowerCase()} games. Play any of them as often as you like. The daily puzzle is just the start.`+(ranked?' Each game lists its most played first.':'');
+if(ranked)document.querySelector('#all h2').insertAdjacentHTML('afterend','<p class="lede">Each game lists its most played first.</p>');
 document.getElementById('dmenu').insertAdjacentHTML('beforeend',GAMES.filter(g=>!g.soon&&g.daily).map(g=>{const d=DAILY&&DAILY.DAILY[g.daily];
   return `<li><a href="${esc(g.url)}#daily"><svg viewBox="0 0 30 30" style="background:#fff" aria-hidden="true">${g.mark}</svg><span>${esc(d?d.title:g.name+' daily')}<small>${esc(g.name)}</small></span></a></li>`}).join(''));
 document.getElementById('gmenu').insertAdjacentHTML('beforeend',all.map(m=>`<li><a href="${esc(m.href)}"><svg viewBox="0 0 72 72" style="background:${esc(m.c)}" aria-hidden="true">${m.svg}</svg><span>${esc(m.n)}<small>${esc(m.g)}</small></span></a></li>`).join(''));
