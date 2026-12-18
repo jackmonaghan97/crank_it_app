@@ -281,7 +281,7 @@
     el.querySelector('[data-a=share]').onclick = () => {
       const verdict = o.mode === 'match' ? (o.result === 'win' ? 'Won' : o.result === 'draw' ? 'Drew' : 'Lost') : b.newBest ? 'New best!' : '';
       const site = A.SITE.find(x => x.brand === o.brand), p = el.querySelector('.ae-copied');
-      const txt = dy ? A.dailyShare(dy.id, {n: dy.n, grid: dy.grid, total: o.total, max: o.max, fmt: o.fmt})
+      const txt = dy ? A.dailyShare(dy.id, {n: dy.n, grid: dy.grid, right: o.right, of: o.of, total: o.total, max: o.max, fmt: o.fmt})
         : `${o.title} on ${o.brand}\n${o.share || ''} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}${verdict ? ' · ' + verdict : ''}${site && site.path ? '\n' + (A.SITE_HOST || 'crankit-game.com') + site.path + '#' + o.id : ''}`;
       if (A.share) A.share(txt, p);
       else try { navigator.clipboard.writeText(txt).then(() => p.textContent = 'Copied! Paste it anywhere.', () => p.textContent = txt); } catch (e) { p.textContent = txt; }
