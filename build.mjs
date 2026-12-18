@@ -130,18 +130,19 @@ function guideHtml(src) {
   const rules = Object.values(ctx).find(v => v && v.RULES).RULES;
   const how = Object.entries(rules).map(([id, r]) => `<h3>${esc(titles[id] || id)}: ${esc(r.headline)}</h3>
 <ol>${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-<p><strong>Scoring:</strong> ${esc(r.score)}</p>`).join('\n');
+<p><strong>Scoring:</strong> ${esc(r.score)}</p>${g.modes && g.modes[id] ? `\n<p>${esc(g.modes[id])}</p>` : ''}`).join('\n');
   return `<section class="cg-info" aria-label="About this game">
 <details class="cg-fold"><summary>About ${esc(g.name)}</summary>
 ${g.intro.map(p => `<p>${esc(p)}</p>`).join('\n')}
-<p>${esc(g.data)} <a href="/credits/">See all credits</a>.</p>
+${g.glossary ? `<h3>Words we use</h3>\n<ul>${g.glossary.map(([w, d]) => `<li><strong>${esc(w)}:</strong> ${esc(d)}</li>`).join('')}</ul>\n` : ''}<p>${esc(g.data)} <a href="/credits/">See all credits</a>.</p>
+<p>More from Crank it!: ${Object.entries(GAMES).filter(([k]) => k !== src && GUIDES[k]).map(([k, p]) => `<a href="/${p}/">${esc(GUIDES[k].name)}</a>`).join(', ')}, or <a href="/">every game and today's puzzles on the home page</a>.</p>
 </details>
 <details class="cg-fold"><summary>How to play</summary>
 ${how}
 </details>
 <details class="cg-fold"><summary>Tips</summary>
 <ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-<p>Questions, a wrong fact or an idea? <a href="/contact/">Contact us</a> or read <a href="/about/">about Crank it!</a></p>
+<p>Questions, a wrong fact or an idea? <a href="/contact/">Contact us</a> or read <a href="/about/">about Crank it!</a> <a href="/">Back to the Crank it! home page</a>.</p>
 </details>
 </section>
 `;
