@@ -127,11 +127,14 @@
   };
   A.streakText = c => c >= 2 ? `${c} days in a row` : c === 1 ? 'Day 1 of your streak' : '';
 
-  /* the share text: game, puzzle number, emoji grid, score, streak and the link. No answers. */
+  /* the share text: mini-game, puzzle number, right answers, emoji grid, streak and a link straight to today's puzzle.
+     No answers. Leads with "6/8" (right answers) rather than points, which readers can't judge; o.right / o.of come
+     from the game's end screen. Without them it falls back to the score. */
   A.dailyShare = (id, o) => {
     const g = A.DAILY[id], k = A.daily.streak(id), f = o.fmt || (v => v.toLocaleString('en-US'));
-    return [`${g.brand} Daily · ${g.title}`, `${o.grid} ${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}`,
-      k.count >= 2 ? `🔥 ${k.count} days in a row` : '', `${A.SITE_HOST}${g.path}`].filter(Boolean).join('\n');
+    const res = o.of ? `${o.right}/${o.of}` : `${f(o.total)}${o.max !== undefined ? '/' + f(o.max) : ''}`;
+    return [`${g.title} #${o.n} · ${g.brand}`, `${res} ${o.grid}`,
+      k.count >= 2 ? `🔥 ${k.count} days in a row` : '', `Beat ${res} → ${A.SITE_HOST}${g.path}#daily`].filter(Boolean).join('\n');
   };
   /* phones: the system share sheet; elsewhere (or if it fails): copy to the clipboard */
   A.share = (text, out) => {
