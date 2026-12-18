@@ -30,6 +30,10 @@
 .ar-help i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px/1 Montserrat,sans-serif;font-style:normal}
 .ar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}.ar-row>h1,.ar-row>h2{margin:0}.ar-row .ar-help{margin:0;flex:none}
 @media(max-width:370px){.ar-row{flex-wrap:nowrap;gap:8px}.ar-row>h1,.ar-row>h2{font-size:22px;white-space:nowrap}.ar-row .ar-help{font-size:13px;padding:4px 10px 4px 6px;gap:6px}.ar-row .ar-help i{width:24px;height:24px;font-size:14px}}
+/* phones: title, How to play (icon only) and All games stay on one line */
+@media(max-width:480px){.ghead:has(>.ar-help){gap:8px;flex-wrap:nowrap}.ghead:has(>.ar-help)>h1{font-size:24px;white-space:nowrap;min-width:0}.ghead:has(>.ar-help)>.back{font-size:13px;white-space:nowrap}.ghead>.ar-help{flex:none;min-height:40px;padding:4px}.ghead>.ar-help i{width:30px;height:30px}.ghead>.ar-help span{display:none}}
+@media(max-width:400px){.ghead:has(>.ar-help)>h1{font-size:22px}}
+@media(max-width:340px){.ghead:has(>.ar-help)>h1{font-size:19px}}
 .ar-help:focus-visible{outline:3px solid #f06414;outline-offset:2px}
 .ar-dim{position:fixed;inset:0;z-index:9400;background:rgb(10 8 6/.6);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,5vh) 14px;overflow-y:auto}
 .ar-dim .ar{width:100%;max-width:640px}
@@ -72,11 +76,13 @@
       start();
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ar-help'; b.style.setProperty('--c', o.c || '#14110f');
-      b.innerHTML = '<i aria-hidden="true">?</i>How to play';
+      b.innerHTML = '<i aria-hidden="true">?</i><span>How to play</span>'; b.setAttribute('aria-label', 'How to play');
       b.onclick = () => A.howTo(o);
-      /* a game that opens with a bare title (Popularity Contest) gets the button on the same line, to its right */
+      /* the button sits on the title's line, to its right; a game that opens with a bare title (Popularity Contest) gets a row for it */
       const t = app.firstElementChild;
-      if (t && /^H[12]$/.test(t.tagName)) {
+      const head = t && t.classList.contains('ghead') && t.querySelector('h1');
+      if (head) { b.style.margin = '0'; head.after(b); } /* a title row with a back link (Yearth, Bullpit): next to the title */
+      else if (t && /^H[12]$/.test(t.tagName)) {
         const row = document.createElement('div');
         row.className = 'ar-row';
         t.replaceWith(row);

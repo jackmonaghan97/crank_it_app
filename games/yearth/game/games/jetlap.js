@@ -1,5 +1,5 @@
 /* Jet Lap: name every country before the clock runs out. Each country you name lights up on the map, and a plane flies
-   there from the last one; a short flight (border to border) earns a bonus. World: 196 countries in 20 minutes.
+   there from the last one; a short flight (border to border) earns a short flight bonus. World: 196 countries in 20 minutes.
    Continents: 10 minutes each. Map and distances: jetlap-map.js (data-tools/jetlap-map.mjs). */
 window.SC = window.SC || {}; SC.G = SC.G || {};
 SC.JET = (() => {
@@ -76,7 +76,7 @@ SC.G.jetlap = function (app) {
   let timer = null, idle = null;
   addEventListener('hashchange', stop, {once: true}); // leaving the game stops the clock
 
-  app.innerHTML = SC.head('jetlap', 'Name every country before the clock runs out. Short flights between them score a bonus.') + '<div id="jl"></div>';
+  app.innerHTML = SC.head('jetlap', 'Name every country. Short flights score a bonus.') + '<div id="jl"></div>';
   const host = $('jl');
 
   function picker() {
@@ -101,7 +101,7 @@ SC.G.jetlap = function (app) {
       <ol>${byName(list(ct)).map(c => `<li data-c="${c}"></li>`).join('')}</ol></div>`).join('');
     host.innerHTML = `<div id="jlend"></div><section class="stage jl-stage" style="--c:${SC.meta('jetlap').c}">
       <div class="jl-hud"><b class="jl-tag">${mode}</b><span class="jl-s"><small>Time</small><b id="jltime">${clock(left)}</b></span>
-        <span class="jl-s"><small>Found</small><b><span id="jlfound">0</span><i>/${all.length}</i></b></span><span class="jl-s"><small>✈ Bonus</small><b id="jlbonus">+0</b></span></div>
+        <span class="jl-s"><small>Found</small><b><span id="jlfound">0</span><i>/${all.length}</i></b></span><span class="jl-s"><small>✈ Short flight bonus</small><b id="jlbonus">+0</b></span></div>
       <div class="jl-map"><svg id="jlsvg" viewBox="${vb.join(' ')}" role="img" aria-label="Map of ${mode === 'World' ? 'the world' : mode}">
         <path class="jl-other" d="${J.O}"/>${J.ORDER.map(c => `<path class="jl-c${want.has(c) ? '' : ' jl-out'}" data-c="${c}" d="${J.C[c].d}"/>`).join('')}
         ${all.filter(c => J.C[c].dot).map(c => `<circle class="jl-dot" data-c="${c}" cx="${Math.min(J.C[c].p[0], J.W - dotR)}" cy="${J.C[c].p[1]}" r="${dotR}"/>`).join('')}
@@ -202,7 +202,7 @@ SC.G.jetlap = function (app) {
       const used = M.min * 60 - Math.max(0, left);
       saveToday(mode, {found: n, total, time: used});
       const rows = (mode === 'World' ? CONTS : [mode]).map(ct => [ct, `${list(ct).filter(c => seen.has(c)).length} of ${list(ct).length}`]);
-      rows.push(['Flight bonus', '+' + f(bonusPts)], ['Time', clock(used)]);
+      rows.push(['Short flight bonus', '+' + f(bonusPts)], ['Time', clock(used)]);
       ARCADE.end($('jlend'), {brand: 'Yearth', key: 'sc_best_jetlap_' + mode.replace(/\s/g, '').toLowerCase(), title: `Jet Lap: ${mode}`, mode: 'score',
         right: n, of: all.length, detail: `${n} of ${all.length} countries${why === 'all' ? ', every one!' : why === 'time' ? ' before time ran out' : ''}`,
         total, max, rank: n === all.length ? 'World traveller' : n >= all.length * 0.75 ? 'Frequent flyer' : n >= all.length * 0.4 ? 'Weekend tripper' : 'Still at the gate',

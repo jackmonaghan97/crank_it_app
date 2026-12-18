@@ -140,6 +140,7 @@ input[type=range]{margin:0;display:block}
 @media(max-width:600px){.jl-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.jl-mode svg{height:80px}.jl-world svg{height:130px}}
 .jl-stage{padding:clamp(10px,2vw,18px)}
 .jl-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+@media(max-width:600px){.jl-hud{align-items:stretch}.jl-hud .jl-tag{flex-basis:100%}.jl-hud .jl-s{flex:1 1 0;min-width:0;padding:4px 6px;display:flex;flex-direction:column;justify-content:space-between}.jl-s small{font-size:10px;letter-spacing:.02em}.jl-hud .jl-s:last-child{flex-grow:1.8}}
 .jl-tag{flex:1;font:800 clamp(18px,3vw,24px)/1.1 Unbounded,Montserrat,sans-serif}
 .jl-s{background:color-mix(in srgb,#fff 14%,transparent);border-radius:12px;padding:4px 12px;text-align:center;min-width:76px}
 .jl-s small{display:block;font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
