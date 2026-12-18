@@ -11,20 +11,20 @@
 <meta property="og:description" content="Which was searched more? A free higher or lower game built on real search data since 2004, from Google Trends. Guess the winner, then match each search to its curve.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful pub-quiz host, quick and curious; every line on a chart is real
    IDEA: the search box itself; two queries face off, then the curves of what the world looked up
    PICTURE: two oversized search bars with a "vs" between them; big monthly line charts on reveal
    COLOUR and TYPE: white page (ink at night), tomato and electric blue for the two terms, sunshine accent; Montserrat throughout
    LAYOUT: 160px ad rail | content | 160px ad rail; rails fold into one banner under 1100px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111219);--ink:light-dark(#15161c,#f2f2f7);--soft:light-dark(#f2f3f8,#1b1d27);--line:light-dark(#e1e3ec,#2a2d3b);--muted:light-dark(#5d6070,#a3a6b8);--a:#ff5a36;--b:#2f49ff;--bl:light-dark(#2f49ff,#7d8cff);--sun:#ffc629;--ok:#14a85f;--no:#e0402a}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#111219);--ink:light-dark(#15161c,#f2f2f7);--soft:light-dark(#f6f0e6,#1b1d27);--line:light-dark(#e8e0d2,#2a2d3b);--muted:light-dark(#5d6070,#a3a6b8);--a:#f06414;--b:#2f49ff;--bl:light-dark(#2f49ff,#7d8cff);--sun:#ffc629;--ok:#14a85f;--no:#e0402a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--bl)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
 .logo{font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;min-height:44px;gap:10px}
 .logo svg{width:32px;height:32px}
@@ -38,8 +38,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .banner{display:none;margin:22px auto 0;max-width:728px;height:90px;border:2px dashed var(--line);border-radius:12px;place-items:center;color:var(--muted);font-size:13px;background:var(--soft);text-align:center;padding:0 10px}
 @media(max-width:1100px){.wrap{grid-template-columns:minmax(0,820px)}.rail{display:none}.banner{display:grid}}
 @media(max-width:600px){.banner{height:60px;max-width:340px}}
-h1{font:800 clamp(32px,5.4vw,50px)/1.05 Montserrat,sans-serif;letter-spacing:-.025em;margin:6px 0 10px;text-wrap:balance}
-h2{font:800 clamp(22px,3.4vw,28px)/1.15 Montserrat,sans-serif;margin:0 0 6px;text-wrap:balance}
+h1{font:800 clamp(32px,5.4vw,50px)/1.05 Unbounded,Montserrat,sans-serif;letter-spacing:-.025em;margin:6px 0 10px;text-wrap:balance}
+h2{font:800 clamp(22px,3.4vw,28px)/1.15 Unbounded,Montserrat,sans-serif;margin:0 0 6px;text-wrap:balance}
 .lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0 0 18px}
 /* landing */
 .hero{display:grid;gap:14px;margin-bottom:22px}
@@ -54,17 +54,21 @@ h2{font:800 clamp(22px,3.4vw,28px)/1.15 Montserrat,sans-serif;margin:0 0 6px;tex
 .sb.a{border-color:var(--a)}.sb.b{border-color:var(--b)}
 .vs{font:800 13px Montserrat,sans-serif;background:var(--sun);color:#15161c;border-radius:999px;padding:3px 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.gc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
+.gc{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:20px;border:2px solid transparent}
 .gc:hover{border-color:var(--c)}
-.gc .tt{font:800 24px/1.1 Montserrat,sans-serif;color:var(--c)}
+.gc .tt{font:800 24px/1.1 Unbounded,Montserrat,sans-serif;color:var(--c)}
 .gc p{margin:0;color:var(--muted)}
 .gc .pb{font-size:14px;font-weight:600;color:var(--ink)}
 .gc .play{margin-top:auto;padding-top:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .gc .pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:16px}
 .gc .pl svg{width:14px;height:14px}
 .gc:hover .pl{filter:brightness(1.08)}
-.gc svg{width:100%;height:70px}
-footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+/* icon on the left, the name and text to its right (as in the other games' cards); the play row spans the card */
+.gc>*{grid-column:2}.gc>.play{grid-column:1/-1}
+.gc>.gi{grid-column:1;grid-row:1/span 3;align-self:start;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--c)}
+.gc .gi svg{width:38px;height:38px}
+.gc h2.tt{margin:0}.gc.today{outline-color:var(--c);outline-offset:-3px}.gc .today-tag{background:var(--c);color:#fff}.gc .free,.gc .today-note{color:var(--ink)}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
 footer p{margin:0 0 6px}
 /* game chrome */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:14px}
@@ -78,7 +82,7 @@ footer p{margin:0 0 6px}
 .go,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:999px;padding:10px 24px;font-weight:700;background:var(--ink);color:var(--bg);text-decoration:none}
 .btn.t,.go.t{background:var(--sun);color:#15161c}
 .go[disabled]{opacity:.4;cursor:default}
-.verdict{font:800 clamp(24px,4vw,34px)/1.1 Montserrat,sans-serif;margin:0 0 4px}
+.verdict{font:800 clamp(24px,4vw,34px)/1.1 Unbounded,Montserrat,sans-serif;margin:0 0 4px}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-weight:600}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
@@ -89,7 +93,6 @@ footer p{margin:0 0 6px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);display:none;z-index:2}
 /* curves */
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .cv{border:2px solid var(--line);border-radius:16px;padding:10px 10px 4px;background:var(--bg);text-align:left;width:100%}
 .cv.sel{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
 .cv.ok{border-color:var(--ok)}.cv.no{border-color:var(--no)}
@@ -109,6 +112,10 @@ footer p{margin:0 0 6px}
 .chip{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
 .chip .dfn{font-size:12.5px;margin-top:2px}.chip.on .dfn{color:#15161c}
 .cv .lab .t{display:flex;flex-direction:column}.cv .lab .t .dfn{font-size:12.5px}
+.cv .lab .ph{display:none}
+/* Phones: keep all four terms and all four curves on about one screen, so matching needs little scrolling. */
+@media(max-width:600px){.cv .lab .ph{display:inline}.cgrid{gap:8px}.cv{padding:8px 6px 2px}.cv .fig.sm{min-height:120px}.cv .lab{font-size:14px;gap:6px}.cv .lab .pc{display:none}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.chip{width:100%;padding:6px 12px;min-height:44px;border-radius:16px}}
 .hint{font-size:14px;color:var(--muted);margin:0 0 6px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
 </style>
@@ -119,13 +126,13 @@ footer p{margin:0 0 6px}
   <nav id="nav"></nav>
 </header>
 <div class="wrap">
-  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <aside class="rail" aria-label="Advertisement space, left"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
   <main>
     <div id="app"></div>
     <div class="banner" aria-label="Advertisement space">Ad space · 728 × 90 banner (320 × 50 on phones)</div>
-    <footer id="foot"></footer>
+    <footer><details class="cg-fold"><summary>Sources</summary><div id="foot"></div></details></footer>
   </main>
-  <aside class="rail" aria-label="Advertisement space"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
+  <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
 </div>
 <script src="data.js"></script>
 <script src="defs.js"></script>
@@ -153,8 +160,8 @@ PS.VERB='searched';
 PS.term=t=>`<span class="nm">${PS.esc(t)}${PS.def(t)?`<span class="dfn">${PS.esc(PS.def(t))}</span>`:''}</span>`; /* name + its one-line definition */
 PS.GLASS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 PS.GAMES=[
-  {id:'versus',t:'Search Off',c:'#ff5a36',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
-  {id:'curves',t:'Curve Match',c:'#2f49ff',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
+  {id:'versus',t:'Search Off',c:'#8247e0',d:'Two searches, one vote. Which did the world search more? Then see both curves side by side.'},
+  {id:'curves',t:'Curve Match',c:'#4b2a96',d:'Four unlabelled interest-over-time curves and four terms. Spot the spikes and match them up.'}];
 PS.meta=id=>PS.GAMES.find(g=>g.id===id);
 PS.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Popularity Contest',key:'ps_best_'+o.id,title:PS.meta(o.id).t,mode:'score',detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:PS.GAMES,daily:o.daily});
 /* Line chart drawn at real pixel size. lines=[{v:[...],col,w}], o.norm: scale each line to its own peak = 100.
@@ -188,16 +195,17 @@ PS.mount=root=>root.querySelectorAll('.fig[data-ch]').forEach(fig=>{
   fig.onpointerleave=()=>{tip.style.display='none';const hv=s.querySelector('.hv');if(hv)hv.setAttribute('opacity',0)};
 });
 PS.foot=()=>`<p>Data source: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Worldwide monthly search interest, ${PS.span()}, exported ${PS.esc(D.meta.built)}. Interest is relative: 100 is the busiest month among the terms compared together, and “&lt;1” months count as 0.5.</p><p>Popularity Contest is an independent game and is not affiliated with or endorsed by Google. Best scores stay in this browser.</p>`;
-function spark(seed){const pts=[];let v=30;for(let i=0;i<40;i++){v+=Math.sin(i*seed)*6+(i===24?50:0)-(i===26?40:0);pts.push(v)}const mx=Math.max(...pts),mn=Math.min(...pts);return pts.map((p,i)=>(i?'L':'M')+(i*300/39).toFixed(1)+','+(64-(p-mn)/(mx-mn)*58).toFixed(1)).join('')}
+/* mini-game icons, the same glyphs as on the home page's game list */
+const ICONS={versus:'<rect x="10" y="30" width="20" height="34" rx="4" fill="#fff"/><rect x="42" y="10" width="20" height="54" rx="4" fill="#ffc629"/>',
+  curves:'<path d="M6 54c10 0 12-34 22-34s12 26 20 26 10-30 18-30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 30c12 0 16 22 30 22s16-30 30-36" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round"/>'};
 function landing(app){
   const best=id=>{try{const v=JSON.parse(localStorage.getItem('ps_best_'+id));return typeof v==='number'?v:null}catch(e){return null}};
   const ex=D.pairs.find(p=>p.a==='Cows')||D.pairs[0],ex1=ex.a,ex2=ex.b;
   app.innerHTML=`<section class="hero">
-    <div><h1>What did the world search more?</h1><p class="lede">Two quick games about ${PS.months.length/12>>0}+ years of real searches, month by month, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
-    <div id="daily-card">${ARCADE.dailyCard('searchparty','#daily')}</div>
-    <div class="cards">${PS.GAMES.map((g,k)=>`<a class="gc" href="#${g.id}" style="--c:${g.c}"><span class="tt">${g.t}</span>
-      <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="${spark(k?.7:1.3)}" fill="none" stroke="${g.c}" stroke-width="3"/>${k?'':`<path d="${spark(.45)}" fill="none" stroke="#2f49ff" stroke-width="3" opacity=".7"/>`}</svg>
-      <p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`).join('')}</div>
+    <div><h1>What did the world search more?</h1><p class="lede">${PS.months.length/12>>0}+ years of real searches, monthly, from ${PS.esc(PS.mlabel(0))} to ${PS.esc(PS.mlabel(PS.months.length-1))}.</p></div></section>
+    <div class="cards">${PS.GAMES.map(g=>{const ic=`<span class="gi" aria-hidden="true"><svg viewBox="0 0 72 72">${ICONS[g.id]||''}</svg></span>`;
+      if(g.id===ARCADE.DAILY.searchparty.game)return ARCADE.dailyCab('searchparty',{cls:'gc',style:'--c:'+g.c,icon:ic,h2:'tt',btn:'pl',free:'#'+g.id});
+      return `<a class="gc" href="#${g.id}" style="--c:${g.c}">${ic}<span class="tt">${g.t}</span><p>${g.d}</p><div class="play">${best(g.id)!==null?`<span class="pb">Your best: ${best(g.id).toLocaleString('en-US')}${ARCADE.stars&&ARCADE.stars.get('Popularity Contest',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Popularity Contest',g.id)):''}</span>`:'<span></span>'}<span class="pl">Play<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span></div></a>`}).join('')}</div>
     <section class="ex" aria-labelledby="ex-h"><h2 id="ex-h">How it works</h2><p>Every matchup is two real searches. Pick the one the world searched more, then see both curves since ${PS.esc(PS.mlabel(0).split(' ')[1])}.</p>
     <div class="row"><div class="sb a">${PS.GLASS}${PS.term(ex1)}</div><span class="vs">vs</span><div class="sb b">${PS.GLASS}${PS.term(ex2)}</div></div></section>`;
   ARCADE.dailyMount(app);

@@ -54,18 +54,14 @@ BP.ghostKit = () => {
 };
 BP.ghostYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const K = BP.ghostKit(), rs = K.dailyRounds(y.n, ARCADE.rng('ghost' + y.key)), rand = ARCADE.rng('fact' + y.key);
-  const facts = rs.map(r => {
-    const [c, m] = Math.abs(r.w.mA) >= Math.abs(r.w.mB) ? [r.a, r.w.mA] : [r.b, r.w.mB];
-    return `$1,000 in ${c.n} ${r.w.len >= 104 ? r.w.yrs : 'a year'} earlier ended up as $${Math.round(1000 * (1 + m / 100)).toLocaleString('en-US')}${c.known && c.known.length ? `. It's best known for ${c.known.slice(0, 2).join(' and ')}` : ''}.`;
-  });
-  return { n: y.n, items: rs.map(r => `A: ${r.a.n} · B: ${r.b.n}`), fact: facts[Math.floor(rand() * facts.length)] || '' };
+  const K = BP.ghostKit(), rs = K.dailyRounds(y.n, ARCADE.rng('ghost' + y.key));
+  return { n: y.n, items: rs.map(r => `A: ${r.a.n} · B: ${r.b.n}`) };
 };
 BP.G.ghost = function (app, opt) {
   const N = 5, $ = id => app.querySelector('#' + id), K = BP.ghostKit(), CA = '#ffc629', CB = '#ff6fb1';
   let daily = !!(opt && opt.daily);
   app.innerHTML = BP.head('ghost', `Two stocks, one chart. Which company drew line A?`) + `
-  <section class="stage" style="--c:#3a4fd8" aria-live="polite"><div id="body"></div></section>
+  <section class="stage" style="--c:#006c72" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Think about the story</b><p>AI boom or grocery chain? The bumpier line is usually the riskier business.</p></div><div><b>Use the market lines</b><p>Dashed lines mark market-wide events, like crashes.</p></div><div><b>Score</b><p>100 per right call. Streaks multiply it.</p></div></div>`;
   let rounds, t, score, log, cb;
   const MAX = ARCADE.comboMax(100, N);

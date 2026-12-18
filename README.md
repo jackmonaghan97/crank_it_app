@@ -8,27 +8,26 @@ Quick browser games built on real, sourced data. Each game is a static site (pla
 | `games/yearth/` | Yearth: five games built on World Bank statistics, flags and history |
 | `games/bullpit/` | Bullpit: games built on company and market data (SEC EDGAR) |
 | `games/popularsearch/` | Popularity Contest: games built on Google Trends search interest |
-| `games/haystack/` | Haystack: find the secret country in 8 yes or no questions. Reuses Yearth's country data (`/yearth/data.js`), so it has no data of its own |
 | `games/dashboard/` | Dashboard page |
 | `games/site/` | Site-wide pages and scripts copied to the site root: `/privacy/`, `/terms/` (terms of use), `/credits/` (data sources and licences) and `home.js` (the "Back to Crank it!" bar on every page but the home page, which asks before quitting a game in progress) |
-| `archive/` | Shelved games kept for later, not published (Versed). See `archive/README.md` for how to relaunch one |
+| `archive/` | Shelved games kept for later, not published (Versed, Haystack). See `archive/README.md` for how to relaunch one |
 | `games/shared/` | The shared end screen, rules screen and ad slot (`ads.js`). Edit them here, then run `sh games/shared/sync.sh` to copy them into every game. |
 
 Each game folder's `OVERVIEW.md` describes it in more detail.
 
 ## Daily puzzles, streaks and sharing
 
-Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Rewind, Stock Jock's Ghost Chart, Popularity Contest's Search Off and Haystack's Find the Needle. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
+Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Duel, Stock Jock's Ghost Chart and Popularity Contest's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
 
 - The puzzle is picked from the date, so everyone gets the same one on the same calendar date. It resets at each player's own midnight, like Wordle. Puzzle #1 was 3 Dec 2026.
-- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Rewind has 31 rounds (about every 6 days), Ghost Chart 98 companies (about every 20 days), Search Off 125 matchups (about every 16 days), Find the Needle one secret country a day from 177 (each comes back about every 6 months).
+- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Duel deals 16 of 177 country cards a day (each back about every 11 days), Ghost Chart 98 companies (about every 20 days) and Search Off 125 matchups (about every 16 days).
 - `node tools/daily-check/check.mjs` checks the next three years of puzzles for every game. The build runs it, so a deploy stops if a change breaks it.
 - Changing a game's data (adding rounds, a data refresh) re-deals the puzzles from that day on, including today's for anyone halfway through it. Deploy data changes overnight if you can.
 - If midnight passes while a daily is open, the next answer isn't saved; the page reloads with the new day's puzzle.
 - One attempt a day: progress is saved after every answer (localStorage), so reloading carries on instead of restarting.
 - Streaks ("🔥 5 days in a row"), today's result and the best streak are saved in the player's browser only.
 - The end screen shows the emoji grid, the streak, a live countdown to the next puzzle, yesterday's answers with a fun fact, and "Share my result" (the phone's share sheet, or copy on a computer). Share text has no answers in it.
-- The home page shows "Today's daily puzzles" with one-tap buttons; each game's landing page and nav have a Daily entry, and other end screens point to today's daily until it's done.
+- The home page's game boards each show today's puzzle with a one-tap button (and a link to all of that game's mini-games underneath). On each game's landing page the daily's own mini-game card carries a "Daily #N" tag and opens today's puzzle, with a "Free play" link for the ordinary game (`ARCADE.dailyCab` in `games/shared/daily.js`); Haystack, with one mini-game, keeps a separate daily card. The game nav has a Daily entry, and other end screens point to today's daily until it's done.
 - How to play shows on the first visit to each mini-game only (remembered in `arcade_rules_seen`); after that a "How to play" button at the top opens it any time.
 
 ## Rewards: combos, near misses, stars and badges
@@ -39,7 +38,7 @@ Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yeart
 - **Combos** in every mini-game: each right answer in a row multiplies its points by ×1.25, ×1.5, ×1.75, up to ×2 at five. The score bar shows "🔥 3 in a row ×1.5". Each game's maximum (`ARCADE.comboMax`) includes a full combo, so scores are higher than before this change.
 - **End screen**: the score counts up, and the finish earns 1 to 3 stars (30%, 55% and 80% of the maximum). The best stars per mini-game show on each game's cards and the home page.
 - **Streaks**: milestones at 3, 7, 14, 30, 50, 100, 200 and 365 days. Every 7 days in a row earns a streak freeze (up to 2 banked) that covers one missed day.
-- **Badges** (`ARCADE.BADGES`): unlocked with a callout during play and listed on the end screen. The home page's "Your trophy shelf" (`#badges`) shows stars, streaks and every badge. It only fills in on the live site, where the home page and games share one browser storage.
+- **Badges** (`ARCADE.BADGES`): unlocked with a callout during play and listed on the end screen. The home page's "Your trophy shelf" (`#badges`) shows the next three badges to earn, stars and streaks per game once something has been played, and every badge under "See all". It only fills in on the live site, where the home page and games share one browser storage.
 
 ## Run locally
 
@@ -48,7 +47,7 @@ cd games/yearth/game
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. Haystack loads Yearth's data from `/yearth/data.js`, so run it from a build instead (see Deploy below).
+Then open http://localhost:8000.
 
 ## Quality checks (every pull request)
 
@@ -72,7 +71,7 @@ Every Monday at 07:00 UTC, `.github/workflows/weekly-live-check.yml` runs the sa
 
 Pushing to `main` deploys the site. Cloudflare runs `npx wrangler deploy`, which runs `node build.mjs` and then uploads `dist/` (see `wrangler.jsonc`). The build:
 
-- puts the home page at `/` and each game at `/yearth/`, `/stock-jock/`, `/popularity-contest/` and `/haystack/`
+- puts the home page at `/` and each game at `/yearth/`, `/stock-jock/`, and `/popularity-contest/`
 - rewrites links to the games' claude.ai artifact versions to those paths. Add new games to `GAMES` and `LINKS` in `build.mjs`
 - leaves out the internal dashboard, the `data-tools` folders and `archive/`
 

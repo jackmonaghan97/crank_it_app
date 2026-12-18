@@ -11,13 +11,13 @@
    PICTURE: each game's logo, large, on a tile of its own colour, beside its readiness meter
    COLOUR and TYPE: cobalt title strip, white sheets, pale cobalt zones; each game brings its own logo colours; Space Grotesk + Inter
    LAYOUT: strip with studio totals, pipeline of stages, then one datasheet per game, then the empty slot */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d0f1a,#e9ecff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dcf5,#263058);--muted:light-dark(#555c78,#a3abd0);--co:#1240e0;--coText:light-dark(#1240e0,#8ea6ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0a0d18);--ink:light-dark(#0d0f1a,#e9ecff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dcf5,#263058);--muted:light-dark(#555c78,#a3abd0);--co:#1240e0;--coText:light-dark(#1240e0,#8ea6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
 a{color:var(--coText)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f06414;outline-offset:2px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .strip{background:var(--co);color:#fff}
@@ -114,7 +114,7 @@ const STAGES=['Idea','Prototype','Playable','Polished','Launched'];
 const STAGE_NOTE={Idea:'On paper',Prototype:'Core loop works',Playable:'Complete, not shipped',Polished:'Ready to launch',Launched:'Live'};
 
 /* Yearth's logo is the one already in its game: an earth as a watch face, and the wordmark. */
-const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1d2bd8"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
+const YEARTH_BARS='<rect x="10" y="0" width="10" height="6" rx="2" fill="#c8401f"/><rect x="10" y="24" width="10" height="6" rx="2" fill="#c8401f"/><rect x="26" y="12.5" width="3.2" height="5" rx="1.2" fill="#ff5a36"/><circle cx="15" cy="15" r="12" fill="#ff5a36"/><circle cx="15" cy="15" r="9.6" fill="#1769c2"/><path d="M7.4 11.5c1.6-2.6 4.6-3.2 6.2-1.6 1 1-.6 2.2.4 3.6 1 1.6-.6 3.6-2.6 3.4-1.4-.2-1.4 2-2.8 2.4-1.2-1.6-2.2-5.2-1.2-7.8z" fill="#19c37d"/><path d="M17.2 6.4c2.4.2 4.8 1.6 5.8 3.8-.8.6-2.2.2-3 1-.8.6-2.2.4-2.6-.6-.4-1.2.6-2.4-.2-4.2z" fill="#19c37d"/><path d="M18.6 17.4c1.6-.8 3.6-.4 4.2.8-.4 2-1.8 3.6-3.4 4.4-1-1.4-1.8-3.6-.8-5.2z" fill="#19c37d"/><path d="M15 15V8.2M15 15l4.6 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="1.7" fill="#fff"/>';
 
 const BULL_LINE='<path d="M3 22 10 14l6 5 11-13" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h6v6" fill="none" stroke="#19c37d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
 /* Pour to the Shade has no art yet: a simple original mark, two pours mixing into a green glass. */
@@ -127,26 +127,26 @@ const GAMES=[
   icon:`<svg viewBox="0 0 30 30" aria-hidden="true">${YEARTH_BARS}</svg>`,
   meta:{Genre:'Geography and history quiz arcade',Platform:'Web browser',Data:'World Bank, 2024 figures',Revenue:'Ads (slots not wired)'},
   modes:[
-   {name:'Data Rewind',c:'#1d2bd8',svg:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/>'},
-   {name:'Era Stack',c:'#0f7f6f',svg:'<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'},
-   {name:'Data Duel',c:'#e8452c',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/><circle cx="48" cy="32" r="7" fill="#ffc629"/>'},
-   {name:'Bullseye',c:'#f2b100',svg:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
-   {name:'Impostor',c:'#6b3fd6',svg:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'}
+   {name:'Data Rewind',c:'#1769c2',svg:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v16l11 7" stroke="#ff5a36" stroke-width="6" fill="none" stroke-linecap="round"/>'},
+   {name:'Era Stack',c:'#00516c',svg:'<rect x="6" y="44" width="12" height="20" rx="3" fill="#fff"/><rect x="22" y="32" width="12" height="32" rx="3" fill="#fff"/><rect x="38" y="20" width="12" height="44" rx="3" fill="#fff"/><rect x="54" y="8" width="12" height="56" rx="3" fill="#ff5a36"/>'},
+   {name:'Data Duel',c:'#0076cc',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#14110f" transform="rotate(10 47 34)"/><circle cx="48" cy="32" r="7" fill="#ffc629"/>'},
+   {name:'Bullseye',c:'#81daef',svg:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
+   {name:'Impostor',c:'#233d8c',svg:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/>'}
   ],
   done:['All five mini-games playable, about 3 minutes each','Data refreshed to 2024 figures','Data Rewind grown from 15 to 32 rounds, up to 2024','Fact and bug fixes (Norway, Morocco, Bullseye ranges, Era Stack)','Script built to rebuild the data for 195 countries','Responsive layout, dark mode, keyboard and reduced-motion support'],
   doing:['Running the data script to grow from 36 to 195 countries','Win or lose end screens, best scores and daily stats'],
   todo:['Grow the history events for Era Stack','Pick a host and domain','Add a README and a git repo','Decide on ads or another way to earn'],
   links:[['Data sources catalog','https://claude.ai/artifact/8kSwBgQkwGfH2n39iEdC7s']],
   files:'games/yearth/'},
- {id:'bullpit',name:'Stock Jock',tagline:'Six months of the stock market in three quick games',
+ {id:'bullpit',name:'Stock Jock',tagline:'Five years of stocks in three quick games',
   stage:'Playable',tile:'#0a0f1e',tagc:'#b9c2dc',
   logo:`<svg viewBox="0 0 150 34" role="img" aria-label="Stock Jock logo"><g transform="translate(0,2)">${BULL_LINE}</g><text x="38" y="28" font-family="Montserrat,sans-serif" font-weight="800" font-size="27" letter-spacing="-.5" fill="#ffffff">Stock Jock</text></svg>`,
   icon:`<svg viewBox="0 0 30 30" aria-hidden="true">${BULL_LINE}</svg>`,
   meta:{Genre:'Stock market quiz arcade',Platform:'Web browser',Data:'SEC filings, refreshed nightly',Revenue:'Ads (slots not wired)'},
   modes:[
-   {name:'Stock Duel',c:'#d6283e',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'},
-   {name:'Pair Trade',c:'#0c8a5f',svg:'<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
-   {name:'Ghost Chart',c:'#3a4fd8',svg:'<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+   {name:'Stock Duel',c:'#005e4a',svg:'<rect x="6" y="14" width="34" height="48" rx="6" fill="#fff" transform="rotate(-10 23 38)"/><rect x="30" y="10" width="34" height="48" rx="6" fill="#0a0f1e" transform="rotate(10 47 34)"/>'},
+   {name:'Pair Trade',c:'#25873e',svg:'<path d="M8 50 26 32l10 8 26-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22 26 36l10-6 26 26" stroke="#ffc629" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+   {name:'Ghost Chart',c:'#006c72',svg:'<rect x="6" y="10" width="60" height="50" rx="8" fill="#fff"/><path d="M12 46l12-10 8 6 10-18 8 8 10-14" stroke="#3a4fd8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
   ],
   done:['Three mini-games playable on the real Nasdaq-100 list (Bad Print removed Dec 2026)','Free SEC data only, no paid licences','Foreign companies like ASML and Arm included','Nightly refresh at midnight Central rolls the 6-month window forward','Industry hint added to Duel','No company logos, with a not-investment-advice note'],
   doing:['Win or lose end screens, best scores and daily stats'],

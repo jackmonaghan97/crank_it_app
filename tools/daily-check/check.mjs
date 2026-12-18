@@ -25,11 +25,11 @@ const load = (game, files) => {
 };
 
 const GAMES = {
-  'Yearth · Data Rewind': {
-    game: 'yearth', files: ['data.js', 'shared/daily.js', 'games/rewind.js'],
-    pool: c => c.SC.REWIND.length, perDay: 5,
-    day: (c, n) => c.SC.rewindSet(n).map(k => c.SC.REWIND[k].c + ' ' + c.SC.REWIND[k].y),
-    group: (c, n) => c.SC.rewindSet(n).map(k => c.SC.REWIND[k].c),   // no country two days running
+  'Yearth · Data Duel': {
+    game: 'yearth', files: ['data.js', 'shared/daily.js', 'games/duel.js'],
+    pool: c => c.SC.duelKit.DECK.length, perDay: 16,   // 8 rounds, two country cards each; no country two days running
+    day: (c, n) => c.SC.duelDaily(n).flatMap(r => [r.you.c, r.cpu.c]),
+    extra: (c, n) => c.SC.duelDaily(n).every(r => r.keys.some(k => c.SC.duelKit.wins(r.you, r.cpu, k))) ? '' : 'has a round with no winning stat on offer',
   },
   'Stock Jock · Ghost Chart': {
     game: 'bullpit', files: ['data.js', 'shared/daily.js', 'games/ghost.js'],
@@ -43,12 +43,6 @@ const GAMES = {
     day: (c, n) => c.PS.versusDaily(n).map(p => p.a + ' v ' + p.b),
     group: (c, n) => c.PS.versusDaily(n).flatMap(p => [p.a, p.b]),    // no search term two days running
   },
-  'Haystack · Find the Needle': {
-    game: 'haystack', files: ['../../yearth/game/data.js', '../../yearth/game/continents.js', 'shared/daily.js', 'games/needle.js'], // Haystack reuses Yearth's data
-    pool: c => c.HS.POOL.length, perDay: 1,
-    day: (c, n) => [c.HS.needleDaily(n)],
-    oneRound: true,   // the puzzle is one secret country, so it repeats when the country does: at most once a full pass of the pool
-  },
 };
 
 for (const [name, g] of Object.entries(GAMES)) {
@@ -61,6 +55,7 @@ for (const [name, g] of Object.entries(GAMES)) {
   days.forEach((d, i) => {
     if (d.length !== g.perDay) fail(`puzzle #${i + 1} has ${d.length} rounds, not ${g.perDay}`);
     if (new Set(d).size !== d.length) fail(`puzzle #${i + 1} has the same round twice`);
+    if (g.extra) { const e = g.extra(c, i + 1); if (e) fail(`puzzle #${i + 1} ${e}`); }   // a game's own rule for a fair puzzle
     const sig = [...d].sort().join('|');
     if (sigs.has(sig) && !g.oneRound) fail(`puzzle #${i + 1} is the same as #${sigs.get(sig)}`); else sigs.set(sig, i + 1);
     if (i) {

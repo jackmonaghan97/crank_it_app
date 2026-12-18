@@ -1,8 +1,8 @@
 /* Curve Match: four unlabelled curves from one Trends export, all on that export's shared 0-100 scale, and four terms; match them. */
 window.PS = window.PS || {}; PS.G = PS.G || {};
 PS.G.curves = function (app) {
-  const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#ff5a36', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
-  app.innerHTML = `<h2 style="color:var(--bl)">Curve Match</h2><p class="lede">Match each term to its search-interest curve.</p><section id="body" aria-live="polite"></section>`;
+  const D = PS.DATA, PLAN = [1, 1, 2, 2, 3], SKIP = new Set(['ChatGPT']), PER = 50, KEYS = 'ABCD', COLS = ['#f06414', '#2f49ff', '#14a85f', '#b04ad8'], $ = id => app.querySelector('#' + id);
+  app.innerHTML = `<h2 style="color:light-dark(#4b2a96,#b9a2f5)">Curve Match</h2><p class="lede">Match each term to its search-interest curve.</p><section id="body" aria-live="polite"></section>`;
 
   /* Every round is four terms from one export, so all four curves share the export's scale. Exports have four or five
      terms; from a five-term one, each round draws four. Flat, no-data terms (and SKIP) can't be picked. The four are
@@ -29,7 +29,7 @@ PS.G.curves = function (app) {
     const card = (c, i) => {
       const got = as[i], right = done && got && got[1] === c[1];
       return `<button class="cv ${done ? (right ? 'ok' : 'no') : ''}" data-c="${i}" ${done ? 'disabled' : ''} aria-label="Curve ${KEYS[i]}${got ? ', matched to ' + PS.esc(got[0]) : ''}">
-        <div class="lab"><span class="k">${KEYS[i]}</span><span class="t ${got ? 'f' : ''}">${got ? PS.term(got[0]) : 'Tap a term, then here'}</span>${done && !right ? `<span class="fix">${PS.esc(c[0])}</span>` : ''}</div>
+        <div class="lab"><span class="k">${KEYS[i]}</span><span class="t ${got ? 'f' : ''}">${got ? PS.term(got[0]) : '<span class="pc">Tap a term, then here</span><span class="ph">Tap here</span>'}</span>${done && !right ? `<span class="fix">${PS.esc(c[0])}</span>` : ''}</div>
         ${PS.chart([{ v: curve(c[1], R), col: COLS[i], w: 2.2 }], { max: 100, small: true, label: 'Curve ' + KEYS[i] })}</button>`;
     };
     const placed = new Set(as.filter(Boolean).map(x => x[1]));

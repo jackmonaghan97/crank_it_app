@@ -23,18 +23,15 @@ PS.versusRounds = (rand = Math.random, n) => {
 };
 PS.versusYesterday = () => {
   const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key), y.n), rand = ARCADE.rng('fact' + y.key), facts = [];
-  const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a, r = Math.max(sa, sb) / Math.min(sa, sb);
-    const ser = PS.ser(W[1], g), pk = ser.indexOf(Math.max(...ser));
-    if (r >= 2) facts.push(`People searched ${W[0]} ${r >= 10 ? Math.round(r) : r.toFixed(1)} times as much as ${L[0]}. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
-    else facts.push(`${W[0]} beat ${L[0]} by just ${Math.round((r - 1) * 100)}%. ${W[0]} peaked in ${PS.mlabel(pk)}.`);
+  const rs = PS.versusRounds(ARCADE.rng('versus' + y.key), y.n);
+  const items = rs.map(({ a, b, g }) => { const sa = PS.sum(a[1], g), sb = PS.sum(b[1], g), W = sa >= sb ? a : b, L = sa >= sb ? b : a;
     return `${W[0]} beat ${L[0]}`; });
-  return { n: y.n, items, fact: facts.length ? facts[Math.floor(rand() * facts.length)] : '' };
+  return { n: y.n, items };
 };
 PS.G.versus = function (app, opt) {
   const $ = id => app.querySelector('#' + id);
   let daily = !!(opt && opt.daily);
-  app.innerHTML = `<h2 style="color:#ff5a36">Search Off</h2><p class="lede">Tap the one the world searched more.</p><section id="body" aria-live="polite"></section>`;
+  app.innerHTML = `<h2 style="color:#8247e0">Search Off</h2><p class="lede">Tap the one the world searched more.</p><section id="body" aria-live="polite"></section>`;
   let rounds, t, score, log, okd, cb;
   function start(isDaily) {
     daily = isDaily === true;
@@ -64,7 +61,7 @@ PS.G.versus = function (app, opt) {
     $('body').innerHTML = head() + `<div class="pop"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? `Right call! +${pts}` : 'Not this time.'}</p>${near ? ARCADE.nearHtml(`Only ${Math.max(1, Math.round((ratio - 1) * 100))}% in it.`) : ''}
       <p style="margin:0 0 6px;font-size:17px"><b>${PS.esc(W[0])}</b> drew ${gap} ${PS.esc(Lo[0])} since ${PS.esc(PS.mlabel(0))}.</p>
       <div class="legend"><span><i style="background:var(--a)"></i>${PS.esc(a[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(a[1], g).indexOf(Math.max(...PS.ser(a[1], g)))))}</b></span><span><i style="background:var(--b)"></i>${PS.esc(b[0])} <b>peak ${PS.esc(PS.mlabel(PS.ser(b[1], g).indexOf(Math.max(...PS.ser(b[1], g)))))}</b></span></div>
-      ${PS.chart([{ v: PS.ser(a[1], g), col: '#ff5a36' }, { v: PS.ser(b[1], g), col: '#2f49ff' }], { label: `Monthly search interest in ${a[0]} and ${b[0]}` })}
+      ${PS.chart([{ v: PS.ser(a[1], g), col: '#f06414' }, { v: PS.ser(b[1], g), col: '#2f49ff' }], { label: `Monthly search interest in ${a[0]} and ${b[0]}` })}
       <p class="src">Worldwide monthly search interest, 100 = the busiest month in this comparison. Data source: Google Trends. Hover or tap the chart for any month.</p>
       <button class="go" id="nx">${t + 1 < rounds.length ? 'Next round' : 'See my score'}</button></div>`;
     PS.mount($('body'));

@@ -158,26 +158,55 @@
 .dy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-decoration:none;color:#fff;background:var(--c);border-radius:20px;padding:16px 18px;margin:0 0 18px;
  box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000);border:2px solid rgb(255 255 255/.85);font-family:Montserrat,system-ui,sans-serif}
 .dy .dt{flex:1 1 220px;min-width:0}
-.dy small{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.92}
-.dy b{display:block;font:800 clamp(21px,3.6vw,27px)/1.15 Montserrat,sans-serif}
+.dy small{display:block;font-size:14px;font-weight:700;opacity:.92}
+.dy b{display:block;font:800 clamp(21px,3.6vw,27px)/1.15 Unbounded,Montserrat,sans-serif}
 .dy .dd{display:block;font-size:15px;opacity:.95;margin-top:2px}
 .dy .ds{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:6px}
 .dy .dg{flex:none;background:#fff;color:#14110f;border-radius:999px;padding:11px 20px;font-weight:800;font-size:16px}
 .dy.done{background:color-mix(in srgb,var(--c) 14%,transparent);color:inherit;box-shadow:none;border:2px solid var(--c)}
 .dy.done .dg{background:var(--c);color:#fff}
 .dy .tm{font-variant-numeric:tabular-nums}
-@media(max-width:520px){.dy .dg{width:100%;text-align:center}}`;
+@media(max-width:520px){.dy .dg{width:100%;text-align:center}}
+.today{position:relative;outline:3px solid rgb(255 255 255/.9);outline-offset:-8px}
+.today-go::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.today-go{color:inherit;text-decoration:none}
+.today-go:focus-visible{outline:none}.today:has(.today-go:focus-visible){outline:3px solid #14110f;outline-offset:3px}
+.today-tag{align-self:flex-start;justify-self:start;margin-top:4px;background:#fff;color:#14110f;font:800 13px/1.2 Montserrat,sans-serif;padding:5px 10px;border-radius:999px}
+.today .today-note{flex:0 0 auto;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:600}.today .today-note:empty{display:none}
+.today .free{position:relative;z-index:2;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.today .tm{font-variant-numeric:tabular-nums}
+.today .play{flex-wrap:wrap;gap:4px 12px}.today .play>span:last-child{white-space:nowrap}`;
   A.dailyCss = () => { if (document.getElementById('dy-css')) return; const s = document.createElement('style'); s.id = 'dy-css'; s.textContent = CSS; document.head.appendChild(s); };
-  /* the "Today's daily puzzle" card on each game's landing page and the home page. href: where to play it. */
+  /* today's puzzle in a few words, for the cards that offer it: the home page TVs, each game's daily mini-game card and
+     A.dailyCard. tag: "Daily #14, Wed 16 Dec"; cta: the button's words; note: streak, progress or countdown (HTML, may be '') */
+  A.dailyInfo = id => {
+    const st = A.daily.status(id), k = A.daily.streak(id), d = A.day();
+    const bits = [];
+    if (k.count) bits.push(`<span>${esc(A.streakText(k.count))}</span>`);
+    if (k.count && k.atRisk && !st.done) bits.push('<span>🧊 You missed yesterday. Play today and a streak freeze saves your streak.</span>');
+    else if (k.count && k.frz) bits.push(`<span title="Each streak freeze covers one missed day">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''}</span>`);
+    if (st.done) bits.push('<span>Next puzzle in <span class="tm" data-cd></span></span>');
+    else if (st.started) bits.push('<span>Half done. Pick up where you left off.</span>');
+    return {n: d.n, done: st.done, started: st.started, grid: st.grid || '',
+      tag: st.done ? `Daily #${d.n} done ✓` : `Daily #${d.n}, ${d.label}`,
+      cta: st.done ? 'See result' : st.started ? 'Keep going' : "Play today's puzzle", note: bits.join('')};
+  };
+  /* the "Today's daily puzzle" card. href: where to play it. */
   A.dailyCard = (id, href) => {
     A.dailyCss();
-    const g = A.DAILY[id], st = A.daily.status(id), k = A.daily.streak(id), d = A.day();
-    const streak = k.count ? `<span>${esc(A.streakText(k.count))}</span>${k.atRisk && !st.done ? '<span>🧊 You missed yesterday. Play today and a streak freeze saves your streak.</span>' : k.frz ? `<span title="Each streak freeze covers one missed day">🧊 ${k.frz} streak freeze${k.frz > 1 ? 's' : ''}</span>` : ''}` : '';
-    if (st.done) return `<a class="dy done" href="${esc(href)}" style="--c:${g.c}"><span class="dt"><small>${esc(g.brand)} daily #${d.n} · done ✓</small><b>${esc(g.title)}: ${esc(st.grid || '')}</b><span class="ds">${streak}<span>Next puzzle in <span class="tm" data-cd></span></span></span></span><span class="dg">See result</span></a>`;
-    return `<a class="dy" href="${esc(href)}" style="--c:${g.c}"><span class="dt"><small>${esc(g.brand)} daily #${d.n} · ${esc(d.label)}</small><b>${esc(g.title)}</b><span class="dd">${esc(g.d)}</span>${streak || st.started ? `<span class="ds">${streak}${st.started ? '<span>Half done. Pick up where you left off.</span>' : ''}</span>` : ''}</span><span class="dg">${st.started ? 'Keep going' : "Play today's puzzle"}</span></a>`;
+    const g = A.DAILY[id], t = A.dailyInfo(id);
+    return `<a class="dy${t.done ? ' done' : ''}" href="${esc(href)}" style="--c:${g.c}"><span class="dt"><small>${esc(g.brand)} ${esc(t.tag.replace('Daily', 'daily'))}</small><b>${esc(g.title)}${t.done && t.grid ? ': ' + esc(t.grid) : ''}</b>${t.done ? '' : `<span class="dd">${esc(g.d)}</span>`}${t.note ? `<span class="ds">${t.note}</span>` : ''}</span><span class="dg">${t.cta}</span></a>`;
+  };
+  /* the daily mini-game's own card on a game's landing page, so today's puzzle isn't shown twice. The whole card opens
+     #daily (a stretched link on the title); "Free play" opens the mini-game itself. o: {cls, style, icon (HTML before the title), after (HTML after it), h2 (title class), btn (button class), free (#id)}
+     cls/style are the game's usual card class and colours; its footer must be .play with the button as the last span. */
+  A.dailyCab = (id, o) => {
+    A.dailyCss();
+    const g = A.DAILY[id], t = A.dailyInfo(id);
+    return `<div class="${o.cls} today" style="${esc(o.style || '')}">${o.icon || ''}<span class="today-tag">${esc(t.tag)}</span><h2${o.h2 ? ` class="${o.h2}"` : ''}><a class="today-go" href="#daily" aria-label="${esc(t.cta + ': ' + g.title)}">${esc(g.title)}</a></h2>${o.after || ''}<p>${t.done && t.grid ? esc(t.grid) : esc(g.d)}</p><p class="today-note">${t.note}</p><div class="play"><a class="free" href="${esc(o.free)}">Free play</a><span${o.btn ? ` class="${o.btn}"` : ''}>${t.cta}</span></div></div>`;
   };
   /* a small "Daily puzzle #N" label above the game while the daily is being played */
-  A.dailyTag = (el) => { const d = A.day(); el.insertAdjacentHTML('afterbegin', `<p class="dy-tag" style="margin:0 0 4px;font:700 14px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.85">Daily puzzle #${d.n} · ${esc(d.label)}</p>`); };
+  A.dailyTag = (el) => { const d = A.day(); el.insertAdjacentHTML('afterbegin', `<p class="dy-tag" style="margin:0 0 4px;font:700 14px Montserrat,sans-serif;opacity:.85">Daily puzzle #${d.n}, ${esc(d.label)}</p>`); };
   /* start the countdowns inside a freshly rendered card */
   A.dailyMount = root => root.querySelectorAll('[data-cd]').forEach(el => A.countdown(el, () => location.reload()));
 })();

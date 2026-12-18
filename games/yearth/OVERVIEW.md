@@ -6,11 +6,11 @@
 
 | Game | Colour | How it plays | Scoring |
 |---|---|---|---|
-| **Data Rewind** | blue | See one country's six stats for a hidden year, slide a dial to guess the year. Has a **Daily puzzle** (same set for everyone that day, seeded by date) and Practice mode. Share text uses 🟩🟨🟧🟥 squares. | 5 rounds; 1,000 for exact year, minus 40 per year off, plus 100-pt bonus question |
+| **Data Rewind** | blue | See one country's six stats for a hidden year, slide a dial to guess the year. Was the daily puzzle until Dec 2026; now an ordinary mini-game. | 5 rounds; 1,000 for exact year, minus 40 per year off, plus 100-pt bonus question |
 | **Era Stack** | teal | Historical events, shuffled; tap them oldest to newest. Rounds: 3 events from one country, 2 from two countries, 3 from one, 2 from two, 3 from three. The reveal shows the right order next to yours. | 5 rounds; 1,000 for a perfect order, else 300 per card in place, plus bonus question |
-| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. | 8 rounds, 125 per win |
+| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. **Yearth's daily puzzle** (`#daily`): the same 16 cards and stat choices for everyone that day (`SC.duelDaily`), every round winnable. Share text uses 🟩🟥⬜ squares. | 8 rounds, 125 per win |
 | **Bullseye** | yellow | Set a range on a slider for a real number (life expectancy, area, population, income…). Narrower correct range scores more, a miss scores 0. | 5 rounds |
-| **Misprint** | pink | A real country in a real year (Data Rewind snapshots) and three facts: two true, one misprint (a far-off number or an event that hadn't happened yet). Today's figure is shown under each number. No daily puzzle (`#misprint-daily` redirects to `#misprint`). | 5 rounds; 1,000 per catch with combo |
+| **Misprint** | pink | A real country in a real year (Data Rewind snapshots) and three facts. One number is a far-off misprint, marked in red; the player fixes it by picking the real figure from three choices (the real one plus two decoys, in random order). The other facts and today's figure under each number are the clues. Unlike Impostor, the player is told which fact is wrong. No daily puzzle (`#misprint-daily` redirects to `#misprint`). | 5 rounds; 1,000 per fix with combo |
 | **Impostor** | purple | Four facts about a country (numbers, flag, language, driving side, independence); one is generated fake. Find it. | 5 rounds |
 
 Most games add a **bonus question** after a round (driving side, official language, independence, which country is bigger, or pick the flag), worth +100.
@@ -24,7 +24,7 @@ Most games add a **bonus question** after a round (driving side, official langua
   - 188 Data Rewind rounds (country + year, 1962 to 2024; the guess slider runs 1960 to 2024), events for 107 countries (Era Stack: 11 hand-written, 96 generated from Wikidata), facts per country (driving side, language, independence), flags as Unicode emoji.
 - `games/*.js`: one file per game, each registers `SC.G.<id>`.
 - Fonts: Montserrat, and the flag part of Noto Color Emoji (self-hosted on the live site, loaded only on browsers that can't draw flag emoji themselves, mainly Chrome and Edge on Windows).
-- Persistence: best scores and the day's Daily Rewind result in the browser's localStorage. No accounts, no backend.
+- Persistence: best scores and the day's daily Data Duel result in the browser's localStorage. No accounts, no backend.
 
 ## How to run
 
@@ -74,3 +74,6 @@ Pick a host and domain, add a README and git repo, expand countries/rounds (espe
 
 **11 Dec 2026, Data Duel cards**
 - Data Duel cards no longer show which side of the road the country drives on; the line under the stats now shows only the official language. Driving side stays in the data for Impostor and the bonus questions.
+
+**17 Dec 2026, Data Duel is the daily puzzle**
+- Yearth's daily puzzle (`#daily`) is now Data Duel instead of Data Rewind: everyone gets the same eight duels and the same five stats on each card that day, dealt so no country comes back two days running, and every round has at least one winning stat. The end screen shows yesterday's duels with the stat that won each by the most. Streaks carry on (same `yearth` daily id). Data Rewind is now an ordinary mini-game with no Daily/Practice switch. Data Duel moves to the first card on the Yearth page and the home page board. Anyone halfway through today's Data Rewind daily when this deploys starts today's Data Duel fresh.
