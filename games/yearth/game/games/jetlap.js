@@ -174,9 +174,9 @@ SC.G.jetlap = function (app) {
       clearTimeout(idle);
       const v = input.value, m = X.match(v); if (!m) { if (final && v.trim()) nope(); return; }
       const open = m.codes.filter(c => want.has(c) && !seen.has(c));
-      if (!open.length) { if (final) nope(m.codes.some(c => seen.has(c)) ? 'Already found' : m.codes.every(c => !want.has(c)) ? `Not in ${mode}` : ''); return; }
       const t = X.norm(v);
       const longer = Object.entries(X.KEYS).some(([k, cs]) => k !== t && k.startsWith(t) && cs.some(c => want.has(c) && !seen.has(c)));
+      if (!open.length) { if (final) { nope(m.codes.some(c => seen.has(c)) ? 'Already found' : `Not in ${mode}`); input.value = ''; } else if (!longer) idle = setTimeout(() => check(true), 900); return; }
       if (!final && (!m.exact || longer)) { idle = setTimeout(() => check(true), 900); return; }
       open.forEach(take); input.value = '';
       if (seen.size === all.length) finish('all');
