@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yearth: geography quiz and country trivia games | Crank it!</title>
-<meta name="description" content="Seven free geography games on real World Bank data. Guess the year from a country's numbers, put history in order, catch the fake fact and race round the map. Daily puzzle.">
+<meta name="description" content="Six free geography games on real World Bank data. Guess the year from a country's numbers, put history in order, catch the fake fact and race round the map. Daily puzzle.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crank it!">
 <meta property="og:title" content="Yearth: geography quiz and country trivia games | Crank it!">
-<meta property="og:description" content="Seven free geography games on real World Bank data. Guess the year from a country's numbers, put history in order, catch the fake fact and race round the map. Daily puzzle.">
+<meta property="og:description" content="Six free geography games on real World Bank data. Guess the year from a country's numbers, put history in order, catch the fake fact and race round the map. Daily puzzle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cab .play span:last-child{background:#fff;color:var(--c);border-radius:999px;padding:6px 14px}
 .cab.dark{color:#14110f}.cab.dark .play span:last-child{background:#14110f;color:#fff}
 @media(max-width:700px){.cabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* phones: compact rows, icon on the left, so all seven games fit on about one screen */
+/* phones: compact rows, icon on the left, so all six games fit on about one screen */
 @media(max-width:560px){.cabs{grid-template-columns:minmax(0,1fr);gap:12px}.cab{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:3px;min-height:0;padding:14px 16px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}.cab>*{grid-column:2}.cab>svg{grid-column:1;grid-row:1/span 3;width:48px;height:48px;align-self:start}.cab h2{margin:0;font-size:20px}.cab p{font-size:14px}.cab .play{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
 footer{margin-top:24px;font-size:13px;color:var(--muted)}
@@ -106,6 +106,9 @@ button.drow{cursor:pointer}
 .dcard.dback{background:#14110f;color:#fff;border:0;padding:16px;min-height:clamp(180px,32vh,420px);display:grid;place-items:center;text-align:center}
 .dback .q{font:800 64px/1 Montserrat,sans-serif;color:#ffc629}.dback .who{margin-top:8px;opacity:.85}
 .dback .hint{margin-top:10px;font:700 18px/1.2 Montserrat,sans-serif}
+.size{display:flex;gap:8px;margin-top:10px}.size button{flex:1;min-height:50px;border-radius:12px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer}
+.size button.on{background:#fff;color:#14110f;border-color:#fff}
+.betq{margin:14px 0 0;font-weight:600}
 .dback .plays{margin-top:12px;background:#ffc629;color:#14110f;border-radius:999px;padding:4px 14px;font-weight:700}
 @media(max-width:600px){
   .dgrid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:6px}
@@ -116,7 +119,10 @@ button.drow{cursor:pointer}
   .cpu .drow .k{font-size:11px;line-height:1.2}.cpu .drow .k i{font-size:10px}.cpu .drow .v{font-size:14px;text-align:left}
   .dcard.cpu .lang{font-size:11px}
   .dcard.dback{padding:10px 6px;min-height:0;align-self:stretch}
-  .dback .q{font-size:44px}.dback .who{font-size:13px}.dback .hint{font-size:14px}.dback .plays{font-size:12px;padding:3px 8px;border-radius:10px}
+  .dback .q{font-size:44px}.dback .who{font-size:13px}.dback .hint{font-size:14px}.size{display:flex;gap:8px;margin-top:10px}.size button{flex:1;min-height:50px;border-radius:12px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer}
+.size button.on{background:#fff;color:#14110f;border-color:#fff}
+.betq{margin:14px 0 0;font-weight:600}
+.dback .plays{font-size:12px;padding:3px 8px;border-radius:10px}
 }
 .stat{background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:14px;padding:12px;text-align:left}
 .stat .k{font-size:13px;opacity:.85}
@@ -238,7 +244,7 @@ input[type=range]{margin:0;display:block}
         <li><b>Age leaving home:</b> <a href="https://ec.europa.eu/eurostat/">Eurostat</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
         <li><b>Prison rates</b> (World Prison Brief), <b>billionaires</b> (Forbes), <b>McDonald's restaurant counts</b>, <b>civilian guns</b> (Small Arms Survey, 2017) and <b>divorce rates:</b> Wikipedia lists, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
       </ul>
-      <p>Facts from Wikipedia are restated in our own words. In Impostor and Misprint, one fact per round is deliberately made up by the game and is always revealed. <a href="/credits/">All credits</a>.</p>
+      <p>Facts from Wikipedia are restated in our own words. In Impostor, one fact per round is deliberately made up by the game and is always revealed. <a href="/credits/">All credits</a>.</p>
     </details></footer>
   </main>
   <aside class="rail" aria-label="Advertisement space, right"><div><b>Ad space</b>160 × 600<br>skyscraper</div></aside>
@@ -258,7 +264,6 @@ input[type=range]{margin:0;display:block}
 <script src="games/duel.js"></script>
 <script src="games/bullseye.js"></script>
 <script src="games/impostor.js"></script>
-<script src="games/misprint.js"></script>
 <script src="games/jetlap.js"></script>
 <script>
 {
@@ -279,8 +284,6 @@ SC.GAMES=[
   ic:'<circle cx="36" cy="36" r="28" fill="#fff"/><circle cx="36" cy="36" r="19" fill="#14110f"/><circle cx="36" cy="36" r="10" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff5a36"/>'},
  {id:'impostor',t:'Impostor',c:'#233d8c',d:'Four facts about a country: numbers, flag, language, driving side, independence. One is fake. Find it.',
   ic:'<rect x="6" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="6" width="27" height="27" rx="6" fill="#fff"/><rect x="6" y="39" width="27" height="27" rx="6" fill="#fff"/><rect x="39" y="39" width="27" height="27" rx="6" fill="#ff5a36"/><text x="52.5" y="60" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">?</text>'},
- {id:'misprint',t:'Misprint',c:'#2c5aa0',d:'A real country in a real year, and three facts about it. One number is a misprint. Fix it.',
-  ic:'<rect x="10" y="8" width="52" height="56" rx="6" fill="#fff"/><path d="M18 22h36M18 34h36M18 46h20" stroke="#14110f" stroke-width="4"/><circle cx="48" cy="46" r="9" fill="none" stroke="#ff5a36" stroke-width="4"/>'},
  {id:'jetlap',t:'Jet Lap',c:'#1a4b9c',time:'10 or 20 minutes',d:'Name every country in the world, or one continent, against the clock. Fly short hops for a bonus.',
   ic:'<circle cx="36" cy="38" r="26" fill="none" stroke="#fff" stroke-width="5"/><path d="M12 50c12-14 30-22 44-20" stroke="#ff5a36" stroke-width="4" stroke-dasharray="6 5" fill="none" stroke-linecap="round"/><path transform="translate(54 24) rotate(70) scale(1.6)" d="M0,-10 L2,-3 L10,2 L10,4 L2,1 L1.5,7 L4,9 L4,10.5 L0,9.5 L-4,10.5 L-4,9 L-1.5,7 L-2,1 L-10,4 L-10,2 L-2,-3 Z" fill="#fff"/>'},
  {id:'rewind',t:'Data Rewind',c:'#1769c2',d:"See a real country's statistics and guess what year it is.",
@@ -340,7 +343,7 @@ SC.head=(id,lead)=>{const m=SC.meta(id);return `<div class="ghead"><h1>${m.t}</h
 /* end screen: shared ARCADE.end (shared/endscreen.js). mode 'match' = win/lose games, otherwise personal-best games */
 SC.end=(el,o)=>ARCADE.end(el,{right:o.right,of:o.of,brand:'Yearth',key:'sc_best_'+o.id,title:SC.meta(o.id).t,mode:o.mode||'score',result:o.result,detail:o.label,total:o.total,max:o.max,rank:o.rank,head:o.head,rows:o.rows,share:o.share,again:o.again,id:o.id,games:SC.GAMES,daily:o.daily});
 function landing(app){
-  app.innerHTML=`<section class="hero"><h1>Seven quick games, all made of real numbers</h1><p>Guess years, sort history, battle with country cards, bet on ranges, catch fake facts, fix misprints and name every country on the map.</p></section>
+  app.innerHTML=`<section class="hero"><h1>Six quick games, all made of real numbers</h1><p>Guess years, sort history, battle with country cards, bet on ranges, catch and fix fake facts, and name every country on the map.</p></section>
   <div class="cabs">${SC.GAMES.map(g=>{const icon=`<svg viewBox="0 0 72 72" aria-hidden="true">${g.ic}</svg>`;
     if(g.id===ARCADE.DAILY.yearth.game)return ARCADE.dailyCab('yearth',{cls:'cab'+(g.dark?' dark':''),style:'--c:'+g.c,icon,free:'#'+g.id});
     const b=SC.best(g.id);return `<a class="cab${g.dark?' dark':''}" href="#${g.id}" style="--c:${g.c}">${icon}<h2>${g.t}</h2><p>${g.d}</p><div class="play"><span>${b?'Your best: '+b.toLocaleString('en-US'):g.time||'About 3 minutes'}${ARCADE.stars&&ARCADE.stars.get('Yearth',g.id)!==null?' '+ARCADE.starsHtml(ARCADE.stars.get('Yearth',g.id)):''}</span><span>Play</span></div></a>`}).join('')}</div>`;
@@ -349,7 +352,7 @@ function landing(app){
 function route(){
   const id=location.hash.slice(1),app=SC.$('app');
   if(id==='daily'){const m=SC.meta(ARCADE.DAILY.yearth.game);SC.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Yearth';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:SC.RULES&&SC.RULES[m.id]},()=>{SC.G[m.id](app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
-  if(id==='misprint-daily'){location.replace('#misprint');return} /* Misprint no longer has a daily puzzle; old links open the game */
+  if(id==='misprint'||id==='misprint-daily'){location.replace('#impostor');return} /* Misprint is now Impostor's fix step; old links open Impostor */
   SC.$('nav').innerHTML='<a href="#daily">Daily</a>'+SC.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(SC.G&&SC.G[id]){document.title=SC.meta(id).t+' · Yearth';ARCADE.rules(app,{title:SC.meta(id).t,c:SC.meta(id).c,dark:SC.meta(id).dark,rules:SC.RULES&&SC.RULES[id]},()=>SC.G[id](app))}else{document.title='Yearth: geography quiz and country trivia games | Crank it!';landing(app)}
   window.scrollTo(0,0);

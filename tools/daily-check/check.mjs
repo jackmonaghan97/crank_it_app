@@ -31,10 +31,11 @@ const GAMES = {
     day: (c, n) => c.SC.duelDaily(n).flatMap(r => [r.you.c, r.cpu.c]),
     extra: (c, n) => c.SC.duelDaily(n).every(r => r.keys.some(k => c.SC.duelKit.wins(r.you, r.cpu, k))) ? '' : 'has a round with no winning stat on offer',
   },
-  'Stock Jock · Ghost Chart': {
-    game: 'bullpit', files: ['data.js', 'shared/daily.js', 'games/ghost.js'],
-    pool: c => c.BP.ghostKit().POOL.length, perDay: 10,
-    day: (c, n) => (c.K = c.K || c.BP.ghostKit()).daily(n).map(x => x.t),
+  'Stock Jock · Stock Duel': {
+    game: 'bullpit', files: ['data.js', 'shared/daily.js', 'games/duel.js'],
+    pool: c => c.BP.duelKit().DECK.length, perDay: 16,   // 8 rounds, two company cards each; no company two days running
+    day: (c, n) => c.BP.duelDaily(n).flatMap(r => [r.you.t, r.cpu.t]),
+    extra: (c, n) => { const D = c.BP.duelKit(); return c.BP.duelDaily(n).every(r => D.winnable(r.you, r.cpu)) ? '' : 'has a round your card cannot win on any stat'; },
   },
   'Popularity Contest · Search Off': {
     game: 'popularsearch', files: ['data.js', 'shared/daily.js', 'games/versus.js'],

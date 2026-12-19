@@ -1,8 +1,7 @@
 window.BP = window.BP || {}; BP.G = BP.G || {};
 /* Ghost Chart: two unlabelled lines, A and B, on one chart. Both start with $1,000 on the same day.
    The player says which of the two named companies drew line A (the other one drew B).
-   Shared by the game and the daily puzzle (shared/daily.js, id 'stockjock'): the companies with enough price history,
-   in ticker order so a date seed picks the same companies for everyone. */
+   It was Stock Jock's daily puzzle until Dec 2026; Stock Duel is now (games/duel.js). */
 BP.ghostKit = () => {
   const LG = BP.META.lgrid, weeks = c => c.pl ? c.pl.filter(v => v).length : 0;
   const POOL = BP.CO.filter(c => weeks(c) >= 60 && c.mc).sort((a, b) => a.t < b.t ? -1 : 1);
@@ -47,19 +46,10 @@ BP.ghostKit = () => {
     if (FALLEN.length) out.splice(Math.floor(rand() * (out.length + 1)), 0, collapse(FALLEN[Math.floor(rand() * FALLEN.length)], rand));
     return out;
   };
-  /* puzzle #n's ten companies, dealt so none comes back until every company has been used, and never two days running */
-  const daily = n => ARCADE.deal('ghost', n, [{ pool: POOL, count: 10 }])[0];
-  const dailyRounds = (n, rand) => { const cs = daily(n), out = []; for (let i = 0; i + 1 < cs.length; i += 2) out.push(round(cs[i], cs[i + 1], rand)); return out; };
-  return { POOL, rounds, daily, dailyRounds };
+  return { POOL, rounds };
 };
-BP.ghostYesterday = () => {
-  const y = ARCADE.day(-1); if (y.n < 1) return null;
-  const K = BP.ghostKit(), rs = K.dailyRounds(y.n, ARCADE.rng('ghost' + y.key));
-  return { n: y.n, items: rs.map(r => `A: ${r.a.n} · B: ${r.b.n}`) };
-};
-BP.G.ghost = function (app, opt) {
+BP.G.ghost = function (app) {
   const N = 5, $ = id => app.querySelector('#' + id), K = BP.ghostKit(), CA = '#ffc629', CB = '#ff6fb1';
-  let daily = !!(opt && opt.daily);
   app.innerHTML = BP.head('ghost', `Two stocks, one chart. Which company drew line A?`) + `
   <section class="stage" style="--c:#006c72" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Think about the story</b><p>AI boom or grocery chain? The bumpier line is usually the riskier business.</p></div><div><b>Use the market lines</b><p>Dashed lines mark market-wide events, like crashes.</p></div><div><b>Score</b><p>100 per right call. Streaks multiply it.</p></div></div>`;
@@ -67,16 +57,7 @@ BP.G.ghost = function (app, opt) {
   const MAX = ARCADE.comboMax(100, N);
   const fmt = m => '$' + Math.round(1000 * (1 + m / 100)).toLocaleString('en-US');
   const card = (c, k) => `<button data-o="${k}"><span class="gname">${BP.esc(c.n)}</span><small>${BP.esc(c.t)} · ${BP.esc(c.sector || '')}${c.known && c.known.length ? ` · ${BP.esc(c.known.slice(0, 2).join(', '))}` : ''}</small></button>`;
-  function start(isDaily) {
-    daily = isDaily === true;
-    const d = ARCADE.day();
-    rounds = daily ? K.dailyRounds(d.n, ARCADE.rng('ghost' + d.key)) : K.rounds(N);
-    t = 0; score = 0; log = [];
-    const saved = daily && ARCADE.daily.load('stockjock');
-    if (saved) { log = saved.res || []; t = log.length; score = log.reduce((s, l) => s + +l[2], 0); if (saved.done || t >= N) { finish(true); return; } }
-    cb = ARCADE.combo(log.map(l => l[1] !== 'Missed'));
-    draw();
-  }
+  function start() { rounds = K.rounds(N); t = 0; score = 0; log = []; cb = ARCADE.combo(); draw(); }
   function draw() {
     const { a, b, w, fall } = rounds[t], rand = ARCADE.rng('opts' + a.t + b.t);
     const opts = rand() < .5 ? [a, b] : [b, a];
@@ -96,7 +77,6 @@ BP.G.ghost = function (app, opt) {
   function answer(opts, p) {
     const { a, b, w, fall } = rounds[t], ok = p === a, h = ok ? cb.hit(100) : (cb.miss(), null), pts = h ? h.pts : 0; score += pts;
     log.push([`${a.t} vs ${b.t}`, ok ? 'Right' : 'Missed', String(pts)]);
-    if (daily) ARCADE.daily.save('stockjock', { res: log });
     app.querySelectorAll('[data-o]').forEach(btn => {
       const c = opts[+btn.dataset.o], isA = c === a; btn.disabled = true;
       btn.classList.add(c === p ? (ok ? 'ok' : 'no') : (ok ? 'dim' : 'ok'));
@@ -109,10 +89,9 @@ BP.G.ghost = function (app, opt) {
     const mine = [...app.querySelectorAll('[data-o]')].find(btn => opts[+btn.dataset.o] === p); if (h) ARCADE.fx.good(mine, '+' + pts, h); else ARCADE.fx.bad(mine);
     $('nx').onclick = () => { t++; t < N ? draw() : finish(); }; $('nx').focus();
   }
-  function finish(revisit) {
+  function finish() {
     const grid = log.map(l => l[1] === 'Right' ? '🟩' : '🟥').join(''), rank = score >= MAX * .7 ? 'Chart whisperer' : score >= MAX * .4 ? 'Technical analyst' : score >= MAX * .13 ? 'Squinting at candles' : 'Reads charts upside down';
-    BP.end($('body'), { id: 'ghost', right: log.filter(l => l[1] === 'Right').length, of: N, total: score, max: MAX, rank, head: ['Pair', 'Call', 'Points'], rows: log, share: grid, label: daily ? 'Daily puzzle #' + ARCADE.day().n : '',
-      again: () => start(false), daily: daily ? { id: 'stockjock', grid, revisit, yesterday: BP.ghostYesterday() } : null });
+    BP.end($('body'), { id: 'ghost', right: log.filter(l => l[1] === 'Right').length, of: N, total: score, max: MAX, rank, head: ['Pair', 'Call', 'Points'], rows: log, share: grid, again: start });
   }
-  start(daily);
+  start();
 };

@@ -17,10 +17,10 @@ Each game folder's `OVERVIEW.md` describes it in more detail.
 
 ## Daily puzzles, streaks and sharing
 
-Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Duel, Stock Jock's Ghost Chart and Popularity Contest's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
+Each game has one daily puzzle at `#daily` (for example `/yearth/#daily`): Yearth's Data Duel, Stock Jock's Stock Duel and Popularity Contest's Search Off. The list is `ARCADE.DAILY` in `games/shared/daily.js`.
 
 - The puzzle is picked from the date, so everyone gets the same one on the same calendar date. It resets at each player's own midnight, like Wordle. Puzzle #1 was 3 Dec 2026.
-- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Duel deals 16 of 177 country cards a day (each back about every 11 days), Ghost Chart 98 companies (about every 20 days) and Search Off 125 matchups (about every 16 days).
+- Rounds are dealt like a shuffled deck (`ARCADE.deal` in `games/shared/daily.js`): a round only comes back once the rest of its pool has been used, no round (and no Yearth country or Popularity Contest term) is used two days in a row, and a whole puzzle never repeats. How often a round comes back depends on the pool: Data Duel deals 16 of 177 country cards a day (each back about every 11 days), Stock Duel 16 of 94 company cards (each back about every 6 days) and Search Off 125 matchups (about every 16 days).
 - `node tools/daily-check/check.mjs` checks the next three years of puzzles for every game. The build runs it, so a deploy stops if a change breaks it.
 - Changing a game's data (adding rounds, a data refresh) re-deals the puzzles from that day on, including today's for anyone halfway through it. Deploy data changes overnight if you can.
 - If midnight passes while a daily is open, the next answer isn't saved; the page reloads with the new day's puzzle.
