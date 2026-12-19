@@ -256,7 +256,7 @@ BP.$('foot').innerHTML=`Data: U.S. Securities and Exchange Commission, public da
 function route(){
   if(location.hash==='#badprint')history.replaceState(null,'',location.pathname+location.search);
   const id=location.hash.slice(1),app=BP.$('app');
-  if(id==='daily'){const m=BP.meta('ghost');BP.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Stock Jock';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:BP.RULES&&BP.RULES.ghost},()=>{BP.G.ghost(app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
+  if(id==='daily'){const g=ARCADE.DAILY.stockjock.game,m=BP.meta(g);BP.$('nav').innerHTML='<a href="#daily" class="on">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');document.title='Daily puzzle · Stock Jock';ARCADE.rules(app,{title:m.t,c:m.c,dark:m.dark,rules:BP.RULES&&BP.RULES[g]},()=>{BP.G[g](app,{daily:true});ARCADE.dailyTag(app)});window.scrollTo(0,0);return}
   BP.$('nav').innerHTML='<a href="#daily">Daily</a>'+BP.GAMES.map(g=>`<a href="#${g.id}" class="${g.id===id?'on':''}">${g.t}</a>`).join('');
   if(BP.G&&BP.G[id]){document.title=BP.meta(id).t+' · Stock Jock';ARCADE.rules(app,{title:BP.meta(id).t,c:BP.meta(id).c,dark:BP.meta(id).dark,rules:BP.RULES&&BP.RULES[id]},()=>BP.G[id](app))}else{document.title='Stock Jock: stock market game and company quiz | Crank it!';landing(app)}
   window.scrollTo(0,0);

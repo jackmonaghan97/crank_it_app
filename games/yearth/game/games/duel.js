@@ -47,14 +47,16 @@ SC.duelYesterday = () => {
   });
   return {n: y.n, items};
 };
+/* each round: pick a stat, then bet 1x, 2x or 3x on it. A win pays 125 × bet (streaks multiply it), a loss costs
+   50 × bet, a tie nothing. The final score never goes below 0. */
 SC.G.duel = function (app, opt) {
   const D = SC.duelKit, N = D.N, $ = id => app.querySelector('#' + id);
   const lowerWins = k => !SC.IND[k].hi;
   const srcOf = k => SC.IND[k].src ? `${SC.IND[k].src}, ${SC.IND[k].y}` : `World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2' : SC.IND[k].code}, ${SC.SNAP_YEAR}`;
-  app.innerHTML = SC.head('duel', `Pick a stat from your card. Higher wins, except <b>infant deaths</b>.`) + `
+  app.innerHTML = SC.head('duel', `Pick a stat from your card and bet <b>1x, 2x or 3x</b>. Higher wins, except <b>infant deaths</b>.`) + `
   <section class="stage" style="--c:#0076cc" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>125 per round won. Streaks multiply it.</p></div></div>`;
-  let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys;
+  <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>Win +125 × bet, lose −50 × bet. Streaks multiply wins.</p></div></div>`;
+  let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys, stat, size;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
   function start(isDaily) {
     daily = isDaily === true; t = 0; won = 0; lost = 0; log = []; total = 0;
@@ -89,19 +91,28 @@ SC.G.duel = function (app, opt) {
       <div class="dgrid">${left}${right}</div>${below || ''}`;
   }
   function render() {
-    keys = daily ? rounds[t].keys : D.offer(you[t], cpu[t]);
-    frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}));
-    $('body').querySelectorAll('[data-k]').forEach(b => b.onclick = () => play(b.dataset.k));
+    keys = daily ? rounds[t].keys : D.offer(you[t], cpu[t]); stat = null; size = null;
+    draw();
   }
-  function play(k) {
+  /* pick a stat (you can change it until the reveal), then a bet size, then reveal */
+  function draw() {
+    frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}),
+      stat ? `<p class="betq">You picked <b>${SC.esc(SC.IND[stat].k.toLowerCase())}</b>. How sure are you?</p>
+      <div class="size" role="group" aria-label="Bet size">${[1, 2, 3].map(n => `<button data-s="${n}" class="${size === n ? 'on' : ''}" aria-pressed="${size === n}">${n}x</button>`).join('')}</div>
+      <button class="go" id="rev" ${size ? '' : 'disabled'}>Reveal</button>` : '', stat ? 'Size your bet' : 'Pick a stat');
+    $('body').querySelectorAll('[data-k]').forEach(b => { if (b.dataset.k === stat) b.classList.add('on'); b.onclick = () => { stat = b.dataset.k; draw(); }; });
+    $('body').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { size = +b.dataset.s; draw(); });
+    const r = $('rev'); if (r) { r.onclick = () => play(stat, size); if (size) r.focus({preventScroll: true}); }
+  }
+  function play(k, bet) {
     const a = you[t][k], b = cpu[t][k], w = a === b ? 'tie' : beats(k, a, b) ? 'win' : 'lose';
     if (w === 'win') won++; if (w === 'lose') lost++;
-    const h = w === 'win' ? cb.hit(125) : w === 'lose' ? (cb.miss(), null) : null; if (h) total += h.pts;
+    const h = w === 'win' ? cb.hit(125 * bet) : w === 'lose' ? (cb.miss(), null) : null, pts = h ? h.pts : w === 'lose' ? -50 * bet : 0; total += pts;
     const gap = Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9), near = w === 'lose' && gap < 0.1;
-    log.push({you: you[t].c, cpu: cpu[t].c, k, w, pts: h ? h.pts : 0});
+    log.push({you: you[t].c, cpu: cpu[t].c, k, w, bet, pts});
     if (daily) ARCADE.daily.save('yearth', {res: {log}});
     frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", cpu: true, k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
-      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? 'Computer wins' : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
+      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? `Computer wins, ${pts}` : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
       <p class="src">Source: ${SC.esc(srcOf(k))}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
     const pn = $('body').querySelector('.panel'); if (h) ARCADE.fx.good(pn, '+' + h.pts, h); else if (near) ARCADE.fx.near(pn); else if (w === 'lose') ARCADE.fx.bad(pn);
@@ -109,9 +120,9 @@ SC.G.duel = function (app, opt) {
   }
   function finish(revisit) {
     const grid = log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join('');
-    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total, max: ARCADE.comboMax(125, N),
+    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total: Math.max(0, total), max: ARCADE.comboMax(375, N),
       rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
-      head: ['Your card', 'Stat', 'Computer', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost' : 'Tie']),
+      head: ['Your card', 'Stat', 'Computer', 'Bet', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.bet ? x.bet + 'x' : '1x', x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost ' + x.pts : 'Tie']),
       share: grid, again: () => start(false),
       daily: daily ? {id: 'yearth', grid, revisit, yesterday: SC.duelYesterday()} : null});
   }

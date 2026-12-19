@@ -19,9 +19,10 @@ SC.RULES = {
   "headline": "Beat the computer",
   "steps": [
    "Pick a stat on your country card. Higher number wins the round.",
-   "Except infant deaths: lower wins."
+   "Except infant deaths: lower wins.",
+   "Bet 1x, 2x or 3x before the reveal."
   ],
-  "score": "Win more rounds than the computer."
+  "score": "Win 125 × your bet, lose 50 × your bet. Win more rounds than the computer."
  },
  "bullseye": {
   "headline": "Bet on a range",
@@ -29,14 +30,6 @@ SC.RULES = {
    "Drag to set a range you think the answer falls in."
   ],
   "score": "Narrower range, more points. A miss scores 0."
- },
- "misprint": {
-  "headline": "Fix the misprint",
-  "steps": [
-   "Three facts about a country in one year. One number is a misprint, marked in red.",
-   "Use the other facts as clues and pick the real figure from three choices."
-  ],
-  "score": "1,000 for each one you fix. Streaks multiply it."
  },
  "jetlap": {
   "headline": "Name every country",
@@ -49,8 +42,9 @@ SC.RULES = {
  "impostor": {
   "headline": "Find the fake fact",
   "steps": [
-   "Four facts about a country. One is made up. Tap it, you get one try."
+   "Four facts about a country. One is made up. Tap it, you get one try.",
+   "Then fix it: pick the real fact from the choices."
   ],
-  "score": "1,000 for each fake you catch."
+  "score": "1,000 for each fake you catch, plus 500 for each one you fix."
  }
 };
