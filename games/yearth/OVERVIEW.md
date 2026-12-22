@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Data Rewind** | blue | See one country's six stats for a hidden year, slide a dial to guess the year. Was the daily puzzle until Dec 2026; now an ordinary mini-game. | 5 rounds; 1,000 for exact year, minus 40 per year off, plus 100-pt bonus question |
 | **Era Stack** | teal | Historical events, shuffled; tap them oldest to newest. Rounds: 3 events from one country, 2 from two countries, 3 from one, 2 from two, 3 from three. The reveal shows the right order next to yours. | 5 rounds; 1,000 for a perfect order, else 300 per card in place, plus bonus question |
-| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. **Yearth's daily puzzle** (`#daily`): the same 16 cards and stat choices for everyone that day (`SC.duelDaily`), every round winnable. Share text uses 🟩🟥⬜ squares. Before each reveal you bet 1x/2x/3x. | 8 rounds, 125 per win |
+| **Data Duel** | red | Top Trumps-style card battle against the computer with country cards; pick the stat that wins (lower wins for infant deaths). You pick the stat every round; the computer never picks. **Yearth's daily puzzle** (`#daily`): the same 10 cards and stat choices for everyone that day (`SC.duelDaily`), every round winnable. Share text uses 🟩🟥⬜ squares. Before each reveal you bet 1x/2x/3x. | 5 rounds; win +125×bet, lose −50×bet, floor 0 |
 | **Bullseye** | yellow | Set a range on a slider for a real number (life expectancy, area, population, income…). Narrower correct range scores more, a miss scores 0. | 5 rounds |
 | **Impostor** | purple | Four facts about a country (numbers, flag, language, driving side, independence); one is generated fake. Find it. Then fix it: pick the real fact from three choices (two for driving side). Misprint, which had its own page until Dec 2026, is now this fix step; old `#misprint` links open Impostor. | 5 rounds |
 
@@ -87,3 +87,6 @@ Pick a host and domain, add a README and git repo, expand countries/rounds (espe
 **19 Dec 2026:** from Jack's requests.
 - Data Duel: bet 1x, 2x or 3x before each reveal. A win pays 125 × bet (combo multiplies it), a loss costs 50 × bet, the total never goes below 0; max is the full-combo 375 × 8.
 - Misprint folded into Impostor: after finding the fake, pick the real fact from three choices for +500 (`SC.misprintOptions` moved into `games/impostor.js`). Share grid: 🟩 caught and fixed, 🟨 one of the two, 🟥 neither. Misprint's page, rules, guide and home card are gone; `#misprint` opens Impostor.
+
+**22 Dec 2026:** from Jack's request.
+- Data Duel is five rounds instead of eight, in the daily and in free play (max is now the full-combo 375 × 5). "Card shark" takes 4 wins. A personal best above the new maximum is cleared the next time Data Duel opens, since five rounds can't beat it. Stock Duel stays at eight.

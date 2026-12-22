@@ -27,7 +27,7 @@ const load = (game, files) => {
 const GAMES = {
   'Yearth · Data Duel': {
     game: 'yearth', files: ['data.js', 'shared/daily.js', 'games/duel.js'],
-    pool: c => c.SC.duelKit.DECK.length, perDay: 16,   // 8 rounds, two country cards each; no country two days running
+    pool: c => c.SC.duelKit.DECK.length, perDay: 10,   // 5 rounds, two country cards each; no country two days running
     day: (c, n) => c.SC.duelDaily(n).flatMap(r => [r.you.c, r.cpu.c]),
     extra: (c, n) => c.SC.duelDaily(n).every(r => r.keys.some(k => c.SC.duelKit.wins(r.you, r.cpu, k))) ? '' : 'has a round with no winning stat on offer',
   },

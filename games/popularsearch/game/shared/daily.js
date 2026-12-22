@@ -27,7 +27,7 @@
 
   A.SITE_HOST = 'crankit-game.com';
   A.DAILY = {
-    yearth: {brand: 'Yearth', game: 'duel', title: 'Data Duel', path: '/yearth/', c: '#0076cc', d: 'Eight country cards against the computer. Pick the stat that wins.'},
+    yearth: {brand: 'Yearth', game: 'duel', title: 'Data Duel', path: '/yearth/', c: '#0076cc', d: 'Five country cards against the computer. Pick the stat that wins.'},
     stockjock: {brand: 'Stock Jock', game: 'duel', title: 'Stock Duel', path: '/stock-jock/', c: '#005e4a', d: 'Eight company cards against the computer. Pick the stat that wins, then bet on it.'},
     searchparty: {brand: 'Popularity Contest', game: 'versus', title: 'Search Off', path: '/popularity-contest/', c: '#8247e0', d: 'Eight head-to-heads. Which did the world search more?'}
   };

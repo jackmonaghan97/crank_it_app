@@ -1,5 +1,5 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
-/* Data Duel: eight rounds, your country card against the computer's. Also Yearth's daily puzzle (shared/daily.js, id
+/* Data Duel: five rounds, your country card against the computer's. Also Yearth's daily puzzle (shared/daily.js, id
    'yearth'): SC.duelDaily(n) deals puzzle #n's cards and stats from the date, so everyone gets the same duel. */
 SC.duelKit = (() => {
   const K = ['p', 'a', 'le', 'f', 'im', 'g', 'n'], FUN = Object.keys(SC.XIND || {});   /* core stats; extras: obesity, coffee, McDonald's… */
@@ -22,10 +22,10 @@ SC.duelKit = (() => {
   };
   /* swap out any computer card your card can't beat on a single stat, with one from the rest of the pile */
   const fix = (you, cpu, spare) => { for (let r = 0; r < you.length; r++) if (!winnable(you[r], cpu[r])) { const j = spare.findIndex(d => winnable(you[r], d)); if (j >= 0) cpu[r] = spare.splice(j, 1)[0]; } };
-  return {N: 8, K, FUN, DECK, mix, wins, winnable, offer, fix};
+  return {N: 5, K, FUN, DECK, mix, wins, winnable, offer, fix};
 })();
-/* puzzle #n: 16 cards dealt like a deck (no country two days running, none back until the deck is used up), the first
-   eight yours, the rest the computer's. An unwinnable pairing swaps computer cards between today's rounds. */
+/* puzzle #n: 10 cards dealt like a deck (no country two days running, none back until the deck is used up), the first
+   five yours, the rest the computer's. An unwinnable pairing swaps computer cards between today's rounds. */
 SC.duelDaily = n => {
   const D = SC.duelKit, N = D.N, pick = ARCADE.deal('duel', n, [{pool: D.DECK.map((_, k) => k), count: 2 * N}])[0].map(k => D.DECK[k]);
   const you = pick.slice(0, N), cpu = pick.slice(N), rand = ARCADE.rng('duel:' + n);
@@ -56,6 +56,7 @@ SC.G.duel = function (app, opt) {
   app.innerHTML = SC.head('duel', `Pick a stat from your card and bet <b>1x, 2x or 3x</b>. Higher wins, except <b>infant deaths</b>.`) + `
   <section class="stage" style="--c:#0076cc" aria-live="polite"><div id="body"></div></section>
   <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>Win +125 × bet, lose −50 × bet. Streaks multiply wins.</p></div></div>`;
+  if (SC.best('duel') > ARCADE.comboMax(375, N)) SC.store.set('sc_best_duel', null);   /* a best from the old eight-round game can't be beaten in five */
   let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys, stat, size;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
   function start(isDaily) {
@@ -119,9 +120,10 @@ SC.G.duel = function (app, opt) {
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }
   function finish(revisit) {
+    const of = Math.max(N, log.length);   /* longer than N only for a daily saved while the game still had eight rounds */
     const grid = log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join('');
-    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total: Math.max(0, total), max: ARCADE.comboMax(375, N),
-      rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
+    SC.end($('body'), {id: 'duel', right: won, of, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total: Math.max(0, total), max: ARCADE.comboMax(375, of),
+      rank: won > lost ? (won >= 4 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
       head: ['Your card', 'Stat', 'Computer', 'Bet', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.bet ? x.bet + 'x' : '1x', x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost ' + x.pts : 'Tie']),
       share: grid, again: () => start(false),
       daily: daily ? {id: 'yearth', grid, revisit, yesterday: SC.duelYesterday()} : null});
