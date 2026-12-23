@@ -20,9 +20,9 @@ SC.RULES = {
   "steps": [
    "Pick a stat on your country card. Higher number wins the round.",
    "Except infant deaths: lower wins.",
-   "Bet 1x, 2x or 3x before the reveal."
+   "Before the reveal, choose: no bet, or bet double."
   ],
-  "score": "Win 125 × your bet, lose 50 × your bet. Win more rounds than the computer."
+  "score": "No bet: win 125, lose nothing. Bet double: win 250, lose 100. Win more rounds than the computer."
  },
  "bullseye": {
   "headline": "Bet on a range",
