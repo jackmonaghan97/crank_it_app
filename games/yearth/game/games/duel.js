@@ -1,5 +1,5 @@
 window.SC = window.SC || {}; SC.G = SC.G || {};
-/* Data Duel: eight rounds, your country card against the computer's. Also Yearth's daily puzzle (shared/daily.js, id
+/* Data Duel: five rounds, your country card against the computer's. Also Yearth's daily puzzle (shared/daily.js, id
    'yearth'): SC.duelDaily(n) deals puzzle #n's cards and stats from the date, so everyone gets the same duel. */
 SC.duelKit = (() => {
   const K = ['p', 'a', 'le', 'f', 'im', 'g', 'n'], FUN = Object.keys(SC.XIND || {});   /* core stats; extras: obesity, coffee, McDonald's… */
@@ -22,10 +22,10 @@ SC.duelKit = (() => {
   };
   /* swap out any computer card your card can't beat on a single stat, with one from the rest of the pile */
   const fix = (you, cpu, spare) => { for (let r = 0; r < you.length; r++) if (!winnable(you[r], cpu[r])) { const j = spare.findIndex(d => winnable(you[r], d)); if (j >= 0) cpu[r] = spare.splice(j, 1)[0]; } };
-  return {N: 8, K, FUN, DECK, mix, wins, winnable, offer, fix};
+  return {N: 5, K, FUN, DECK, mix, wins, winnable, offer, fix};
 })();
-/* puzzle #n: 16 cards dealt like a deck (no country two days running, none back until the deck is used up), the first
-   eight yours, the rest the computer's. An unwinnable pairing swaps computer cards between today's rounds. */
+/* puzzle #n: 10 cards dealt like a deck (no country two days running, none back until the deck is used up), the first
+   five yours, the rest the computer's. An unwinnable pairing swaps computer cards between today's rounds. */
 SC.duelDaily = n => {
   const D = SC.duelKit, N = D.N, pick = ARCADE.deal('duel', n, [{pool: D.DECK.map((_, k) => k), count: 2 * N}])[0].map(k => D.DECK[k]);
   const you = pick.slice(0, N), cpu = pick.slice(N), rand = ARCADE.rng('duel:' + n);
@@ -47,16 +47,18 @@ SC.duelYesterday = () => {
   });
   return {n: y.n, items};
 };
-/* each round: pick a stat, then bet 1x, 2x or 3x on it. A win pays 125 × bet (streaks multiply it), a loss costs
-   50 × bet, a tie nothing. The final score never goes below 0. */
+/* each round: pick a stat, then "No bet" or "Bet double". A win pays 125, or 250 with a bet (streaks multiply it); a
+   loss costs nothing, or 100 with a bet; a tie nothing. The final score never goes below 0. */
+SC.duelBets = [{id: 'none', t: 'No bet', win: 125, lose: 0}, {id: 'double', t: 'Bet double', win: 250, lose: 100}];
 SC.G.duel = function (app, opt) {
-  const D = SC.duelKit, N = D.N, $ = id => app.querySelector('#' + id);
+  const D = SC.duelKit, N = D.N, BETS = SC.duelBets, TOP = BETS[1].win, $ = id => app.querySelector('#' + id);
   const lowerWins = k => !SC.IND[k].hi;
   const srcOf = k => SC.IND[k].src ? `${SC.IND[k].src}, ${SC.IND[k].y}` : `World Bank WDI, ${k === 'a' ? 'AG.SRF.TOTL.K2' : SC.IND[k].code}, ${SC.SNAP_YEAR}`;
-  app.innerHTML = SC.head('duel', `Pick a stat from your card and bet <b>1x, 2x or 3x</b>. Higher wins, except <b>infant deaths</b>.`) + `
+  app.innerHTML = SC.head('duel', `Pick a stat from your card, then choose <b>no bet</b> or <b>bet double</b>. Higher wins, except <b>infant deaths</b>.`) + `
   <section class="stage" style="--c:#0076cc" aria-live="polite"><div id="body"></div></section>
-  <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>Win +125 × bet, lose −50 × bet. Streaks multiply wins.</p></div></div>`;
-  let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys, stat, size;
+  <div class="tips"><div><b>Know your card</b><p>Small rich countries win on income, lose on size.</p></div><div><b>You always pick</b><p>Play the stat where your card is strongest.</p></div><div><b>Score</b><p>No bet: win +125, lose nothing. Bet double: win +250, lose −100. Streaks multiply wins.</p></div></div>`;
+  if (SC.best('duel') > ARCADE.comboMax(TOP, N)) SC.store.set('sc_best_duel', null);   /* a best from the old eight-round game can't be beaten in five */
+  let daily, rounds, you, cpu, t, won, lost, log, cb, total, keys, stat, bet;
   const beats = (k, a, b) => SC.IND[k].hi ? a > b : a < b;
   function start(isDaily) {
     daily = isDaily === true; t = 0; won = 0; lost = 0; log = []; total = 0;
@@ -91,38 +93,39 @@ SC.G.duel = function (app, opt) {
       <div class="dgrid">${left}${right}</div>${below || ''}`;
   }
   function render() {
-    keys = daily ? rounds[t].keys : D.offer(you[t], cpu[t]); stat = null; size = null;
+    keys = daily ? rounds[t].keys : D.offer(you[t], cpu[t]); stat = null; bet = null;
     draw();
   }
-  /* pick a stat (you can change it until the reveal), then a bet size, then reveal */
+  /* pick a stat (you can change it until the reveal), then no bet or bet double, then reveal */
   function draw() {
     frame(card(you[t], {who: 'Your card', click: true}), card(null, {hidden: true, from: cpu[t].i}),
-      stat ? `<p class="betq">You picked <b>${SC.esc(SC.IND[stat].k.toLowerCase())}</b>. How sure are you?</p>
-      <div class="size" role="group" aria-label="Bet size">${[1, 2, 3].map(n => `<button data-s="${n}" class="${size === n ? 'on' : ''}" aria-pressed="${size === n}">${n}x</button>`).join('')}</div>
-      <button class="go" id="rev" ${size ? '' : 'disabled'}>Reveal</button>` : '', stat ? 'Size your bet' : 'Pick a stat');
+      stat ? `<p class="betq">You picked <b>${SC.esc(SC.IND[stat].k.toLowerCase())}</b>. Bet double on it?</p>
+      <div class="size" role="group" aria-label="Your bet">${BETS.map((b, n) => `<button data-s="${n}" class="${bet === b ? 'on' : ''}" aria-pressed="${bet === b}">${b.t}<small>Win +${b.win}, lose ${b.lose ? '−' : ''}${b.lose}</small></button>`).join('')}</div>
+      <button class="go" id="rev" ${bet ? '' : 'disabled'}>Reveal</button>` : '', stat ? 'Bet double or no bet?' : 'Pick a stat');
     $('body').querySelectorAll('[data-k]').forEach(b => { if (b.dataset.k === stat) b.classList.add('on'); b.onclick = () => { stat = b.dataset.k; draw(); }; });
-    $('body').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { size = +b.dataset.s; draw(); });
-    const r = $('rev'); if (r) { r.onclick = () => play(stat, size); if (size) r.focus({preventScroll: true}); }
+    $('body').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { bet = BETS[b.dataset.s]; draw(); });
+    const r = $('rev'); if (r) { r.onclick = () => play(stat, bet); if (bet) r.focus({preventScroll: true}); }
   }
   function play(k, bet) {
     const a = you[t][k], b = cpu[t][k], w = a === b ? 'tie' : beats(k, a, b) ? 'win' : 'lose';
     if (w === 'win') won++; if (w === 'lose') lost++;
-    const h = w === 'win' ? cb.hit(125 * bet) : w === 'lose' ? (cb.miss(), null) : null, pts = h ? h.pts : w === 'lose' ? -50 * bet : 0; total += pts;
+    const h = w === 'win' ? cb.hit(bet.win) : w === 'lose' ? (cb.miss(), null) : null, pts = h ? h.pts : w === 'lose' ? -bet.lose : 0; total += pts;
     const gap = Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-9), near = w === 'lose' && gap < 0.1;
-    log.push({you: you[t].c, cpu: cpu[t].c, k, w, bet, pts});
+    log.push({you: you[t].c, cpu: cpu[t].c, k, w, bet: bet.id, pts});
     if (daily) ARCADE.daily.save('yearth', {res: {log}});
     frame(card(you[t], {who: 'Your card', k, res: w}), card(cpu[t], {who: "Computer's card", cpu: true, k, res: w === 'win' ? 'lose' : w === 'lose' ? 'win' : 'tie'}),
-      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? `Computer wins, ${pts}` : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
+      `<div class="panel pop"><div class="big" style="color:${w === 'win' ? '#1f9d55' : w === 'lose' ? '#e8452c' : '#5d6078'}">${w === 'win' ? `You win! +${h.pts}` : w === 'lose' ? `Computer wins${pts ? `, ${pts}` : ''}` : 'Tie'}</div>${near ? ARCADE.nearHtml(`Lost by just ${Math.max(1, Math.round(gap * 100))}%.`) : ''}
       <p class="msg">${SC.IND[k].k}: ${SC.esc(you[t].c)} ${SC.esc(SC.IND[k].fmt(a))} vs ${SC.esc(cpu[t].c)} ${SC.esc(SC.IND[k].fmt(b))}</p>
       <p class="src">Source: ${SC.esc(srcOf(k))}.</p><button class="go" id="nx">${t === N - 1 ? 'See the result' : 'Next card'}</button></div>`, 'Showdown');
     const pn = $('body').querySelector('.panel'); if (h) ARCADE.fx.good(pn, '+' + h.pts, h); else if (near) ARCADE.fx.near(pn); else if (w === 'lose') ARCADE.fx.bad(pn);
     $('nx').onclick = () => { t++; t >= N ? finish() : render(); }; $('nx').focus();
   }
   function finish(revisit) {
+    const of = Math.max(N, log.length);   /* longer than N only for a daily saved while the game still had eight rounds */
     const grid = log.map(x => x.w === 'win' ? '🟩' : x.w === 'lose' ? '🟥' : '⬜').join('');
-    SC.end($('body'), {id: 'duel', right: won, of: N, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total: Math.max(0, total), max: ARCADE.comboMax(375, N),
-      rank: won > lost ? (won >= 6 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
-      head: ['Your card', 'Stat', 'Computer', 'Bet', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.bet ? x.bet + 'x' : '1x', x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? 'Lost ' + x.pts : 'Tie']),
+    SC.end($('body'), {id: 'duel', right: won, of, mode: 'match', result: won > lost ? 'win' : won === lost ? 'draw' : 'lose', label: (daily ? `Daily puzzle · ` : '') + `You ${won} · Computer ${lost}`, total: Math.max(0, total), max: ARCADE.comboMax(TOP, of),
+      rank: won > lost ? (won >= 4 ? 'Card shark' : 'Victory!') : won === lost ? 'A draw' : 'The computer wins this time',
+      head: ['Your card', 'Stat', 'Computer', 'Bet', 'Result'], rows: log.map(x => [x.you, SC.IND[x.k].k, x.cpu, x.bet === 'double' ? 'Double' : x.bet > 1 ? x.bet + 'x' : 'No bet', x.w === 'win' ? 'Won +' + x.pts : x.w === 'lose' ? x.pts ? 'Lost ' + x.pts : 'Lost' : 'Tie']),
       share: grid, again: () => start(false),
       daily: daily ? {id: 'yearth', grid, revisit, yesterday: SC.duelYesterday()} : null});
   }
