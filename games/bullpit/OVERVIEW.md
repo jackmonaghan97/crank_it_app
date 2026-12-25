@@ -6,7 +6,7 @@
 
 | Game | Colour | How it plays | Data window | Scoring |
 |---|---|---|---|---|
-| **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop). You pick the stat every round; the computer never picks. Before every reveal you size your bet 1x/2x/3x. **Stock Jock's daily puzzle** (`#daily`) since 19 Dec 2026: the same 16 cards for everyone that day (`BP.duelDaily`), every round winnable on at least one stat. | Last 6 months + latest annual report | 8 rounds; win +100×bet, lose −50×bet, floor 0; max 2,400 |
+| **Bullpit Duel** | red | Data Duel with company cards (6-month move, market cap, revenue, profit margin, revenue growth, worst drop; lower wins for worst drop), 4 of the 6 shown each round. You pick the stat every round; the computer never picks. Before every reveal you choose "No bet" or "Bet double". **Stock Jock's daily puzzle** (`#daily`) since 19 Dec 2026: the same 16 cards for everyone that day (`BP.duelDaily`), every round winnable on at least one stat. | Last 6 months + latest annual report | 8 rounds; no bet +100 / 0, bet double +200 / −100, floor 0 |
 | **Pair Trade** | green | Two companies (same sector half the time); go long one, short the other, $10,000 a side. Reveal shows both 6-month charts. | Last 6 months | Book = total P&L in dollars; best possible book shown |
 | **Ghost Chart** | blue | Two unlabelled lines, A and B, on one chart: what $1,000 in each of two companies became over the same one to five years, with a dollar axis and numbered market-event lines. The player gets both names and taps the one that drew line A. Was the daily puzzle until 19 Dec 2026. | Up to 5 years | 5 charts; 100 per right call, combo up to ×2 |
 
@@ -64,3 +64,9 @@ No logos. Company names and tickers used only as text facts, with a non-affiliat
 
 **19 Dec 2026:** from Jack's requests.
 - Stock Duel replaces Ghost Chart as the daily puzzle: Ghost Chart was close to a coin flip for players who don't follow these companies, while Stock Duel has a bet and a beatable opponent. The daily deals 16 of the 94 companies with every stat (ticker order, `ARCADE.deal`), swaps computer cards so every round has a winning stat, and lists yesterday's best winning stat per round. The streak carries over; a half-played Ghost Chart daily from before the switch starts fresh.
+
+**25 Dec 2026:** from Jack's request.
+- Stock Duel's bet is two choices in words instead of 1x, 2x or 3x, like Yearth's Data Duel. "No bet": win 100, lose nothing. "Bet double": win 200, lose 100. Max is the full-combo 200 × 8; a personal best above it is cleared the next time Stock Duel opens. Each saved round now stores its result, since a lost round with no bet scores 0 like a tie.
+- Each round shows 4 of the 6 stats (`offer` in `games/duel.js`), the same four for everyone in the daily, with at least one that wins.
+- Free play now swaps computer cards too, so every round can be won.
+- Players see the computer as "Opponent" here, in Data Duel, on the end screen and on the badge (was "Beat the machine").

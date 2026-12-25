@@ -93,3 +93,7 @@ Pick a host and domain, add a README and git repo, expand countries/rounds (espe
 
 **23 Dec 2026:** from Jack's request.
 - Data Duel's bet is two choices in words instead of 1x, 2x or 3x. "No bet": win 125, lose nothing. "Bet double": win 250, lose 100. Stock Duel keeps 1x/2x/3x.
+
+**25 Dec 2026:** from Jack's request.
+- Data Duel shows 4 stats a round instead of 5: 2 core and 2 extra, still with at least one that wins. Stock Duel now has the same bet choices.
+- Players see the computer as "Opponent".

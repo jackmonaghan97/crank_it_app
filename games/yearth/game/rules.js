@@ -16,13 +16,13 @@ SC.RULES = {
   "score": "1,000 for a perfect order."
  },
  "duel": {
-  "headline": "Beat the computer",
+  "headline": "Beat your opponent",
   "steps": [
    "Pick a stat on your country card. Higher number wins the round.",
    "Except infant deaths: lower wins.",
    "Before the reveal, choose: no bet, or bet double."
   ],
-  "score": "No bet: win 125, lose nothing. Bet double: win 250, lose 100. Win more rounds than the computer."
+  "score": "No bet: win 125, lose nothing. Bet double: win 250, lose 100. Win more rounds than your opponent."
  },
  "bullseye": {
   "headline": "Bet on a range",

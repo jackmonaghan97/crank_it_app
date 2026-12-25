@@ -14,7 +14,7 @@
      title: 'Data Duel',         // game name
      mode: 'match' | 'score',
      result: 'win'|'lose'|'draw',// match mode only
-     detail: 'You 5 · Computer 3', // optional line under the headline
+     detail: 'You 3 · Opponent 2', // optional line under the headline
      right: 3, of: 5,            // answers right out of how many: half or more says "Congratulations!" with the celebration,
                                  // some right "Keep going", none "Better luck next time"
      total, max,                 // score; max optional
@@ -227,7 +227,7 @@
     if (o.mode === 'match') {
       win = o.result === 'win';
       h = win ? 'Congratulations!' : 'Try again';
-      sub = o.detail || (win ? 'You beat the computer.' : o.result === 'draw' ? 'A draw. So close.' : 'The computer won this time.');
+      sub = o.detail || (win ? 'You beat your opponent.' : o.result === 'draw' ? 'A draw. So close.' : 'Your opponent won this time.');
     } else {
       win = b.newBest;
       h = win ? 'Congratulations!' : b.first ? 'Score on the board' : 'Try again';
