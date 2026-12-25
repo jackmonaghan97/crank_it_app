@@ -169,7 +169,7 @@
     {id: 'combo8', t: 'Unstoppable', d: 'Get 8 right in a row, across any games.'},
     {id: 'stars3', t: 'Three stars', d: 'Earn 3 stars in any game.'},
     {id: 'perfect', t: 'Flawless', d: 'Score the maximum in any game.'},
-    {id: 'victory', t: 'Beat the machine', d: 'Win a card battle against the computer.'},
+    {id: 'victory', t: 'Beat the opponent', d: 'Win a card battle against your opponent.'},
     {id: 'stars10', t: 'Star collector', d: 'Collect 10 stars in total.'},
     {id: 'stars33', t: 'Constellation', d: 'Earn all 3 stars in every game on the site.'},
     {id: 'explorer', t: 'Explorer', d: 'Play Yearth, Stock Jock and Popularity Contest.'},

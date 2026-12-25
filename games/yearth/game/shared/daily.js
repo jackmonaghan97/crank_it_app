@@ -27,8 +27,8 @@
 
   A.SITE_HOST = 'crankit-game.com';
   A.DAILY = {
-    yearth: {brand: 'Yearth', game: 'duel', title: 'Data Duel', path: '/yearth/', c: '#0076cc', d: 'Five country cards against the computer. Pick the stat that wins.'},
-    stockjock: {brand: 'Stock Jock', game: 'duel', title: 'Stock Duel', path: '/stock-jock/', c: '#005e4a', d: 'Eight company cards against the computer. Pick the stat that wins, then bet on it.'},
+    yearth: {brand: 'Yearth', game: 'duel', title: 'Data Duel', path: '/yearth/', c: '#0076cc', d: 'Five country cards against your opponent. Pick the stat that wins.'},
+    stockjock: {brand: 'Stock Jock', game: 'duel', title: 'Stock Duel', path: '/stock-jock/', c: '#005e4a', d: 'Eight company cards against your opponent. Pick the stat that wins, then bet double or not.'},
     searchparty: {brand: 'Popularity Contest', game: 'versus', title: 'Search Off', path: '/popularity-contest/', c: '#8247e0', d: 'Eight head-to-heads. Which did the world search more?'}
   };
   A.dailyFor = brand => Object.keys(A.DAILY).find(k => A.DAILY[k].brand === brand) || null;

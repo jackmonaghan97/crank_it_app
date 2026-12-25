@@ -2,12 +2,12 @@
 window.BP = window.BP || {};
 BP.RULES = {
  "duel": {
-  "headline": "Beat the computer",
+  "headline": "Beat your opponent",
   "steps": [
    "Pick a stat on your company card. Higher number wins (worst drop: smaller wins).",
-   "Bet 1x, 2x or 3x before each reveal."
+   "Before each reveal, choose: no bet, or bet double."
   ],
-  "score": "Win 100 × your bet, lose 50 × your bet."
+  "score": "No bet: win 100, lose nothing. Bet double: win 200, lose 100."
  },
  "pair": {
   "headline": "Long one, short the other",
