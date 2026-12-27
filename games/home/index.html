@@ -172,6 +172,10 @@ footer .tag{font:800 clamp(24px,3vw,34px)/1.1 Unbounded,Montserrat,sans-serif;le
 footer p{margin:0;max-width:80ch;color:rgb(255 255 255/.88)}
 footer [data-legal]{font-weight:600}
 footer .disc{max-width:none;font-size:13px}
+/* Soft rise: parts of the page fade in and lift a little as you scroll to them (script below adds and removes the classes).
+   Only on screens and only when motion is welcome, so print, reduced motion and no JavaScript always show everything. */
+@media screen and (prefers-reduced-motion:no-preference){.rise-wait{opacity:0}.rise-in{animation:rise .6s var(--rise-delay,0ms) cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}}
 /* phones: Daily stays as a button, the other links fold into the Menu drawer */
 @media(max-width:600px){header{padding:8px 12px}header .in{gap:8px}.brand{font-size:22px;padding:11px 0}.hero p{font-size:16px}
  .dpill,.menu{display:inline-flex}header nav{display:none;margin:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:4px 0 6px}
@@ -431,6 +435,26 @@ if(window.ARCADE&&ARCADE.BADGES&&ARCADE.daily){
   sh.hidden=false;
   /* mini stars on the games list */
   document.querySelectorAll('#list li[data-k]').forEach(li=>{const m=all.find(x=>x.k===li.dataset.k),n=m&&m.id?A.stars.get(m.g,m.id):null;if(n!==null&&n!==undefined)li.querySelector('b').insertAdjacentHTML('beforeend',A.starsHtml(n))});
+}
+
+/* Soft rise: anything below the first screen waits unseen, then fades in and lifts as it scrolls into view, once per visit.
+   Parts that arrive together follow each other 70ms apart. What is on screen at load is left alone, so the page opens at once. */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const STEP=70,LONGEST=420;
+  const seen=new IntersectionObserver(entries=>{
+    entries.filter(e=>e.isIntersecting).forEach((e,i)=>{
+      const el=e.target;
+      seen.unobserve(el);
+      el.style.setProperty('--rise-delay',`${Math.min(i*STEP,LONGEST)}ms`);
+      el.addEventListener('animationend',ev=>{if(ev.target===el)el.classList.remove('rise-in')});
+      el.classList.replace('rise-wait','rise-in');
+    });
+  },{rootMargin:'0px 0px -60px'});
+  document.querySelectorAll('.boards>li,.crankbox,.sec h2,.sec .lede,.fam h3,.fam>p,.list li,.tstat,.shelf li,.ball,.fold').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight)return;
+    el.classList.add('rise-wait');
+    seen.observe(el);
+  });
 }
 }
 </script>
