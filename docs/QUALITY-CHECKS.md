@@ -49,6 +49,7 @@ Runs on the entire site every time, whatever the change touched.
   - sideways scrolling
   - readable text squeezed into a strip narrower than 180px
   - a game guide that isn't under the game at full width
+- **Mouse effects:** the home page spotlight follows the mouse on desktop, and is off on touch devices and with reduced motion.
 - **GDPR in a real browser:** before any consent choice, no cookies, nothing stored that looks like a visitor ID, and no outside requests except Google's AdSense loader and consent message.
 - **Where:** `tests/` and `playwright.config.mjs`. Run with `npm test`.
 
