@@ -26,7 +26,12 @@ BP.duelDaily = n => {
   const you = pick.slice(0, N), cpu = pick.slice(N), rand = ARCADE.rng('stockduel:' + n);
   for (let r = 0; r < N; r++) if (!D.winnable(you[r], cpu[r])) {
     const j = cpu.findIndex((c, q) => q !== r && D.winnable(you[r], c) && D.winnable(you[q], cpu[r]));
-    if (j >= 0) [cpu[r], cpu[j]] = [cpu[j], cpu[r]];
+    if (j >= 0) { [cpu[r], cpu[j]] = [cpu[j], cpu[r]]; continue; }
+    /* no computer card fits: try swapping your own cards between rounds */
+    const m = you.findIndex((c, q) => q !== r && D.winnable(c, cpu[r]) && D.winnable(you[r], cpu[q]));
+    if (m >= 0) { [you[r], you[m]] = [you[m], you[r]]; continue; }
+    /* still stuck (the computer's card beats yours on every stat): swap the two cards in this round, so it's winnable */
+    [you[r], cpu[r]] = [cpu[r], you[r]];
   }
   return you.map((c, r) => ({ you: c, cpu: cpu[r], keys: D.offer(c, cpu[r], rand) }));
 };
